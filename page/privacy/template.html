@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<!--
+PQ0X {{VERSION}} privacy policy. One file without any script, and nothing is loaded from another site. The wallet shows the same text under Privacy.
+
+SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+Required Notice: Copyright 2026 Decentralized Science Labs LLC
+License terms: https://polyformproject.org/licenses/noncommercial/1.0.0
+Parts by others keep their own licenses: the fonts are Geist, Copyright 2024 The Geist Project Authors, under the SIL Open Font License 1.1.
+-->
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#ffffff">
+<meta name="author" content="Decentralized Science Labs LLC">
+<meta name="description" content="PQ0X does not track you at all. It is a standalone web3 dapp that runs from any server, also from your own device.">
+<title>PQ0X privacy policy</title>
+<link rel="icon" href="data:image/svg+xml,{{ICON}}">
+<style>
+@font-face{font-family:Geist;font-weight:100 900;font-display:swap;src:url(data:font/woff2;base64,{{FONT}}) format("woff2")}
+{{STYLE}}
+body{padding-bottom:0}
+.bar .page{width:min(680px,100% - 4rem)}
+main.doc h1{margin:22px 0 6px;color:var(--ink)}
+main.doc{width:min(680px,100% - 4rem);margin-inline:auto;gap:16px;min-height:0;padding-bottom:20px}
+main.doc h2{font-size:1.25rem;color:var(--ink);margin-top:18px}
+footer{width:min(680px,100% - 4rem)!important}
+@media (max-width:960px){main.doc,footer,.bar .page{width:calc(100% - 40px)!important}}
+</style>
+</head>
+<body>
+<header class="bar"><div class="page"><a class="brand" href="{{WALLET}}" aria-label="PQ0X, to the wallet">PQ0X</a></div></header>
+<main class="page doc">
+{{TEXT}}
+</main>
+<footer class="page"><div><span>© 2026 Decentralized Science Labs LLC</span><span>The source code is public. Anyone can read, check and run it, free for noncommercial use.</span><span>PQ0X {{LABEL}}. Experimental scientific software, subject to security audit. It comes as is, without warranty of any kind, and can have bugs and security flaws, even after audits. Use it at your own risk, with test amounts only.</span><span class="fees">Service fee: none on GenesisL1. On every other network, 0.1% of the amount or 1 wL1 per transaction.</span><span class="fees">The PQ0X protocol uses <a href="https://www.coingecko.com/en/coins/genesisl1" target="_blank" rel="noopener noreferrer">wL1 coins</a> across EVM networks to lower service fees.</span></div></footer>
+</body>
+</html>

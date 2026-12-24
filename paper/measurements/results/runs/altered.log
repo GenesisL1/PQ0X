@@ -1,0 +1,340 @@
+# The altered contracts, 23 and 24 December 2026. src/PQ0X.sol, SHA-256: 7fee83003e83b2015e6e6c0efc0517f2ae84163e337f2a3d37b11aa070398ea5
+# Python 3.13, py-evm 0.12.1b1, Solidity 0.8.26, anvil 1.7.1, on a machine with two cores. For each change a copy of the release was compiled. Then came the test that had noticed the same
+# change in an earlier contract, and if it passed, the tests of the part that was changed, up to the first one that failed.
+# In 13 rows a test failed at first that has nothing to do with the change, because the machine was busy or the run was stopped. They were run again on their own, and what came out then counts.
+# Columns: the row of mutations.csv, what the tests said, seconds (not written down for the 78 changes of the parts that set the service fee), what an earlier run had said, the change
+1	noticed by test_a_lookalike_deployer_is_not_enough	7		L131 InvalidBootstrap: without `msg.sender.codehash != DEPLOYER_HASH`
+2	not noticed	131	noticed by test_two_networks_at_once	L146 InvalidAccount: without `address(this) == SELF`
+3	not noticed	141	noticed by test_two_networks_at_once	L146 InvalidAccount: without `epoch == 0`
+4	noticed by test_reentry_finds_everything_closed	44		L147 Busy: without `entered`
+5	noticed by test_freeze_stops_everything_the_daily_key_does	18		L153 Frozen: without `frozen`
+6	noticed by test_a_chain_with_id_zero_is_refused	7		L165 InvalidProof: without `block.chainid == 0`
+7	not noticed	169	noticed by test_two_networks_at_once	L174 InvalidProof: without `used >= path.siblings.length`
+8	noticed by test_local_address_matches_contract	7		L176 InvalidProof: without `y == 0`
+9	noticed by test_local_address_matches_contract	7		L190 InvalidProof: without `used != path.siblings.length`
+10	not noticed	156	noticed by test_two_networks_at_once	L207 InvalidAccount: without `address(this) != SELF`
+11	not noticed	205	noticed by test_two_networks_at_once	L214 InvalidAccount: without `msg.sender != SELF`
+12	not noticed	211	noticed by test_two_networks_at_once	L214 InvalidAccount: without `address(this) == SELF`
+13	not noticed	164	noticed by test_two_networks_at_once	L214 InvalidAccount: without `epoch != 0`
+14	noticed by test_a_thief_cannot_open_the_address	7		L214 InvalidAccount: without `address(this) != predict(accountRoot(g, backups, path, deadline))`
+15	noticed by test_certificate_expires_and_stays_on_its_chain	13		L218 InvalidTerms: without `block.timestamp > deadline`
+16	noticed by test_listed_chain_cannot_be_opened_another_way	11		L220 InvalidProof: without `pair.i != 0`
+17	noticed by test_listed_chain_cannot_be_opened_another_way	11		L220 InvalidProof: without `pair.j != 0`
+18	noticed by test_listed_chain_cannot_be_opened_another_way	11		L220 InvalidProof: without `pair.a.length != 0`
+19	noticed by test_listed_chain_cannot_be_opened_another_way	11		L220 InvalidProof: without `pair.b.length != 0`
+20	noticed by test_a_thief_cannot_open_the_address	10		L241 InvalidSignature: without `IChecker(by).verify(abi.encodePacked(key), digest, signature) != IChecker.verify.selector`
+21	noticed by test_a_thief_cannot_open_the_address	14		L245 InvalidKey: without `p.i >= p.j`
+22	noticed by test_stolen_backup_key	11		L245 InvalidKey: without `p.j > 2`
+23	noticed by test_bad_starting_keys_are_refused	7		L252 InvalidKey: without `d == 0`
+24	noticed by test_bad_starting_keys_are_refused	7		L252 InvalidKey: without `b[0] == 0`
+25	noticed by test_bad_starting_keys_are_refused	7		L252 InvalidKey: without `b[1] == 0`
+26	noticed by test_bad_starting_keys_are_refused	7		L252 InvalidKey: without `b[2] == 0`
+27	noticed by test_bad_new_keys_are_refused	37		L252 InvalidKey: without `d == b[0]`
+28	noticed by test_bad_starting_keys_are_refused	7		L252 InvalidKey: without `d == b[1]`
+29	noticed by test_bad_new_keys_are_refused	42		L252 InvalidKey: without `d == b[2]`
+30	noticed by test_bad_starting_keys_are_refused	9		L252 InvalidKey: without `b[0] == b[1]`
+31	noticed by test_bad_starting_keys_are_refused	8		L252 InvalidKey: without `b[0] == b[2]`
+32	noticed by test_bad_starting_keys_are_refused	7		L252 InvalidKey: without `b[1] == b[2]`
+33	noticed by test_guarded_account_needs_two_keys_for_everything	10		L260 InvalidKey: without `a.k > 2`
+34	noticed by test_guarded_account_needs_two_keys_for_everything	9		L260 InvalidKey: without `keccak256(abi.encode(a.backups)) != backupSet`
+35	noticed by test_padding_cannot_inflate_the_repayment	16		L262 InvalidTerms: without `a.k != 0`
+36	noticed by test_padding_cannot_inflate_the_repayment	15		L262 InvalidTerms: without `a.backups[0] | a.backups[1] | a.backups[2] != 0`
+37	noticed by test_garbage_is_refused_quietly	10		L262 InvalidTerms: without `a.backupSignature.length != 0`
+38	noticed by test_terms_that_do_not_fit_together	9		L277 InvalidTerms: without `calls.length == 0`
+39	noticed by test_deadline_and_named_submitter	10		L277 InvalidTerms: without `block.timestamp > t.deadline`
+40	noticed by test_deadline_and_named_submitter	11		L277 InvalidTerms: without `(t.submitter != address(0) && t.submitter != msg.sender)`
+41	noticed by test_same_address_on_two_chains_whoever_installs	9		L277 InvalidTerms: `(t.submitter != address(0) && t.submitter != msg.sender)` without `t.submitter != address(0)`
+42	noticed by test_guarded_account_needs_two_keys_for_everything	31		L277 InvalidTerms: `(t.submitter != address(0) && t.submitter != msg.sender)` without `t.submitter != msg.sender`
+43	noticed by test_terms_that_do_not_fit_together	10		L277 InvalidTerms: without `paid != (t.maxGasPrice != 0)`
+44	noticed by test_terms_that_do_not_fit_together	10		L277 InvalidTerms: without `(paid && t.submitter == address(0))`
+45	noticed by test_same_address_on_two_chains_whoever_installs	9		L277 InvalidTerms: `(paid && t.submitter == address(0))` without `paid`
+46	noticed by test_guarded_account_needs_two_keys_for_everything	33		L277 InvalidTerms: `(paid && t.submitter == address(0))` without `t.submitter == address(0)`
+47	noticed by test_padding_cannot_inflate_the_repayment	11		L279 InvalidTerms: without `paid && !_canonical(calls, t, auth)`
+48	noticed by test_padding_cannot_inflate_the_repayment	12		L279 InvalidTerms: `paid && !_canonical(calls, t, auth)` without `paid`
+49	noticed by test_guarded_account_needs_two_keys_for_everything	34		L279 InvalidTerms: `paid && !_canonical(calls, t, auth)` without `!_canonical(calls, t, auth)`
+50	noticed by test_forbidden_targets	12		L286 InvalidTerms: without `c.target == address(this)`
+51	noticed by test_forbidden_targets	14		L286 InvalidTerms: without `c.target == address(0)`
+52	noticed by test_forbidden_targets	14		L286 InvalidTerms: without `c.minGas < 2300`
+53	noticed by test_a_token_behind_a_proxy_is_a_token	15		L287 ApprovalTooLarge: without `!_withinBalance(c)`
+54	noticed by test_a_call_gets_at_least_the_gas_that_was_signed	10		L295 InsufficientGas: without `gasleft() < c.minGas + (uint256(c.minGas) + 62) / 63 + 45000`
+55	noticed by test_a_batch_happens_completely_or_not_at_all	12		L296 CallFailed: without `!_call(c.target, c.value, data, gasleft())`
+56	noticed by test_a_submitter_that_cannot_be_paid	10		L303 RefundFailed: without `!ok`
+57	noticed by test_forbidden_targets	13		L338 InvalidAccount: without `tx.origin != address(0)`
+58	noticed by test_the_fee_from_the_beginning			the first fee: also on GenesisL1 (L137)
+59	noticed by test_the_fee_from_the_beginning			the first fee: whoever installs PQ0X gets it (L137)
+60	noticed by test_the_fee_from_the_beginning			the first fee: never (L137)
+61	noticed by test_the_fee_from_the_beginning			the first fee: the creator is recognized by the sender (L137)
+62	noticed by test_the_fee_from_the_beginning			the first fee: a price without looking at the token (L140)
+63	noticed by test_no_price_without_the_token			the first fee: any token that names decimals is good for the price (L140)
+64	noticed by test_the_fee_from_the_beginning			the first fee: never a price (L140)
+65	noticed by test_the_fee_from_the_beginning			the first fee: no share where there is no token (L140)
+66	noticed by test_the_fee_from_the_beginning			the first fee: the deployer gets it (L140)
+67	noticed by test_the_fee_from_the_beginning			the first fee: 0.2% (L94)
+68	noticed by test_the_fee_from_the_beginning			the first fee: 2 wL1 (L95)
+69	noticed by test_the_fee_from_the_beginning			the first fee: no event for the receiver (L141)
+70	noticed by test_the_fee_from_the_beginning			the first fee: no event for the fee (L142)
+71	noticed by test_the_fee_from_the_beginning			the first fee: its event names a start a day later (L142)
+72	noticed by test_the_fee_from_the_beginning			the first fee: no wL1 on Base (L410)
+73	noticed by test_the_fee_from_the_beginning			the first fee: no wL1 on Robinhood Chain (L411)
+74	noticed by test_the_fee_from_the_beginning			the first fee: no wL1 on Arc (L411)
+75	noticed by test_the_fee_from_the_beginning			the first fee: no wL1 on Ethereum (L412)
+76	noticed by test_the_fee_from_the_beginning			the first fee: no wL1 on OP Mainnet (L412)
+77	noticed by test_the_fee_from_the_beginning			the first fee: no wL1 on BNB Smart Chain (L412)
+78	noticed by test_the_fee_from_the_beginning			the first fee: no wL1 on Polygon (L412)
+79	noticed by test_the_fee_from_the_beginning			the first fee: no wL1 on Monad (L412)
+80	noticed by test_the_fee_from_the_beginning			the first fee: no wL1 on Arbitrum One (L412)
+81	noticed by test_the_fee_from_the_beginning			the first fee: no wL1 on Avalanche (L412)
+82	noticed by test_the_fee_from_the_beginning			anybody counts as the creator (L403)
+83	noticed by test_the_fee_from_the_beginning			nobody counts as the creator (L403)
+84	not noticed FIRST			setServiceFee: NotFeeReceiver without `address(this) != SELF` (L379)
+85	not noticed FIRST			setServiceFee: NotFeeReceiver without `block.chainid == 29` (L379)
+86	noticed by test_somebody_else_installs			setServiceFee: NotFeeReceiver without `to == address(0)` (L379)
+87	noticed by test_a_new_receiver_at_once			setServiceFee: NotFeeReceiver without `msg.sender != to` (L379)
+88	noticed by test_somebody_else_installs			setServiceFee: without NotFeeReceiver (L379)
+89	noticed by test_a_new_receiver_at_once			setServiceFee: the creator may as well (L379)
+90	noticed by test_somebody_else_installs			setServiceFee: the receiver may not (L379)
+91	noticed by test_only_within_the_limits			setServiceFee without `rate > MAX_FEE_RATE` (L381)
+92	noticed by test_the_token_of_the_price			setServiceFee without `(price == 0) != (token == address(0))` (L381)
+93	noticed by test_only_within_the_limits			setServiceFee without `(price != 0 && (places == 0 || places > 18 || price > MAX_FEE_UNITS * 10 ** places))` (L381)
+94	noticed by test_only_within_the_limits			setServiceFee: a price without `places == 0` (L382)
+95	noticed by test_the_token_of_the_price			setServiceFee: a price without `places > 18` (L382)
+96	noticed by test_only_within_the_limits			setServiceFee: a price without `price > MAX_FEE_UNITS * 10 ** places` (L382)
+97	noticed by test_the_token_of_the_price			setServiceFee: a token without a price is allowed (L381)
+98	not noticed FIRST			setServiceFee: a price without a token is allowed (L381)
+99	noticed by test_only_within_the_limits			the price may be 11 whole units (L90)
+100	noticed by test_only_within_the_limits			the share may be 0.51% (L88)
+101	noticed by test_the_token_of_the_price			the price limit ignores the decimals of its token (L382)
+102	not noticed FIRST			decimals are asked also without a price (L380)
+103	noticed by test_a_new_receiver_at_once			the fee in force is not kept for the day (L383)
+104	noticed by test_a_change_starts_a_day_later			the fee in force is forgotten when a new one is announced twice (L383)
+105	noticed by test_a_change_starts_a_day_later		not noticed by the first twelve tests	the fee in force counts one second longer when another one is announced (L383)
+106	noticed by test_somebody_else_installs			the announced fee is not stored (L384)
+107	noticed by test_a_new_receiver_at_once			the announced fee goes to whoever announces it, and nobody else is asked (L384)
+108	noticed by test_somebody_else_installs			a change starts at once (L385)
+109	noticed by test_somebody_else_installs			the start is never set (L385)
+110	noticed by test_a_change_starts_a_day_later			the announcement names no token (L386)
+111	noticed by test_a_change_starts_a_day_later			no event for a fee (L386)
+112	noticed by test_somebody_else_installs			the coming fee counts now (L372)
+113	noticed by test_a_change_starts_a_day_later			the old fee counts one second longer (L372)
+114	noticed by test_only_within_the_limits			setFeeReceiver: without `address(this) != SELF` (L394)
+115	noticed by test_genesisl1_is_free_for_ever			setFeeReceiver: without `block.chainid == 29` (L394)
+116	noticed by test_somebody_else_installs			setFeeReceiver: without NotFeeReceiver (L394)
+117	noticed by test_somebody_else_installs			setFeeReceiver: anybody may (L394)
+118	noticed by test_somebody_else_installs			setFeeReceiver: anybody names the first one (L394)
+119	noticed by test_the_fee_from_the_beginning			setFeeReceiver: nobody names the first one (L394)
+120	noticed by test_somebody_else_installs			setFeeReceiver: the creator may always (L394)
+121	noticed by test_somebody_else_installs			setFeeReceiver: only the creator may (L394)
+122	noticed by test_somebody_else_installs			setFeeReceiver: whoever does not get the fee may as well (L394)
+123	noticed by test_a_token_gets_no_fee		not noticed by the first twelve tests	setFeeReceiver without `to == address(0)` (L395)
+124	noticed by test_somebody_else_installs			setFeeReceiver without `to == SELF` (L395)
+125	noticed by test_somebody_else_installs			setFeeReceiver without `to == DEPLOYER` (L395)
+126	noticed by test_somebody_else_installs			setFeeReceiver without `to == CHECKER` (L395)
+127	noticed by test_a_token_gets_no_fee			setFeeReceiver without `to == feeBefore.token` (L395)
+128	noticed by test_a_token_gets_no_fee			setFeeReceiver without `to == feeAfter.token` (L395)
+129	noticed by test_somebody_else_installs			setFeeReceiver: without InvalidTerms (L395)
+130	noticed by test_a_new_receiver_at_once			the fee in force still goes to the receiver before (L396)
+131	noticed by test_somebody_else_installs			the fee that is announced still goes to the receiver before (L397)
+132	noticed by test_a_new_receiver_at_once			a new receiver begins without a fee (L397)
+133	noticed by test_a_new_receiver_at_once			a new receiver starts the announced fee at once (L397)
+134	noticed by test_somebody_else_installs			no event for a receiver (L398)
+135	noticed by test_somebody_else_installs			the event has the receivers the wrong way round (L398)
+136	noticed by test_a_new_token_for_the_price	18		L423 InvalidTerms: without `f.token != t.feeToken`
+137	noticed by test_never_more_than_the_signer_accepts	15		L423 InvalidTerms: without `f.price > t.feePrice`
+138	noticed by test_a_new_token_for_the_price	19		L423 InvalidTerms: without `!_call(f.token, 0, abi.encodeWithSelector(0xa9059cbb, f.to, f.price), gasleft())`
+139	noticed by test_never_more_than_the_signer_accepts	12		L427 InvalidTerms: without `f.rate > t.feeRate`
+140	noticed by test_freeze_needs_a_real_backup_key	11		L515 InvalidTerms: without `block.timestamp > deadline`
+141	noticed by test_freeze_needs_a_real_backup_key	9		L516 InvalidKey: without `k > 2`
+142	noticed by test_freeze_needs_a_real_backup_key	10		L516 InvalidKey: without `keccak256(abi.encode(backups)) != backupSet`
+143	noticed by test_reset_expires	12		L531 InvalidTerms: without `block.timestamp > n.deadline`
+144	noticed by test_bad_new_keys_are_refused	43		L532 InvalidKey: without `keccak256(abi.encode(backups)) != backupSet`
+145	noticed by test_all_keys_can_be_replaced_at_once	33		L548 InvalidProof: without `used != proofs.length`
+146	noticed by test_bad_new_keys_are_refused	70		L560 InvalidKey: without `retired[key]`
+147	noticed by test_all_keys_can_be_replaced_at_once	23		L561 InvalidProof: without `at >= proofs.length`
+148	noticed by test_login_works_whoever_checks	13		L582 InvalidAccount: without `msg.sender != address(this)`
+149	not noticed	652		L584 InvalidTerms: without `at > signature.length`
+150	noticed by test_login_works_whoever_checks	13		L584 InvalidTerms: without `block.timestamp > deadline`
+151	noticed by test_signature_for_one_contract	15		L584 InvalidTerms: without `(caller != address(0) && caller != sender)`
+152	noticed by test_freeze_stops_everything_the_daily_key_does	13		L584 InvalidTerms: `(caller != address(0) && caller != sender)` without `caller != address(0)`
+153	noticed by test_signature_for_one_contract	13		L584 InvalidTerms: `(caller != address(0) && caller != sender)` without `caller != sender`
+154	not noticed	178	noticed by test_two_networks_at_once	account constructor without `root != 0` (L32)
+155	not noticed	179	noticed by test_two_networks_at_once	account constructor without `kernel == msg.sender` (L32)
+156	not noticed	189	noticed by test_two_networks_at_once	account constructor without `kernel.code.length != 0` (L32)
+157	not noticed	195	noticed by test_two_networks_at_once	account constructor without `kernel.codehash == kernelHash` (L32)
+158	noticed by test_freeze_stops_everything_the_daily_key_does	21		no `live` on , Terms calldata t, Auth calldata auth) external active live (L274)
+159	noticed by test_shared_contract_cannot_be_used_as_an_account	8		no `active` on , Terms calldata t, Auth calldata auth) external active live (L274)
+160	noticed by test_freeze_stops_everything_the_daily_key_does	23		no `live` on t64 deadline, bytes calldata signature) external active live (L514)
+161	noticed by test_reentry_finds_everything_closed	52		no `active` on t64 deadline, bytes calldata signature) external active live (L514)
+162	noticed by test_reentry_finds_everything_closed	44		no `active` on Pair calldata pair, bytes[] calldata proofs) external active (L530)
+163	noticed by test_reentry_finds_everything_closed	41		entered is never set (L148)
+164	noticed by test_freeze_stops_everything_the_daily_key_does	25		without `++backupNonce;` (L535)
+165	noticed by test_bad_new_keys_are_refused	62		without `if (n.daily != daily) retired[daily] = true;` (L539)
+166	noticed by test_a_reset_signed_in_advance_survives_everything_but_another_reset	25		without `frozen = false;` (L552)
+167	noticed by test_moving_to_another_signature_scheme	17		without `frozen = true;` (L518)
+168	noticed by test_guarded_account_needs_two_keys_for_everything	47		without `guarded = n.guarded;` (L551)
+169	noticed by test_freeze_stops_everything_the_daily_key_does	22		without `++epoch;` (L554)
+170	noticed by test_stolen_daily_key	22		without `nonce = 0;` (L555)
+171	noticed by test_same_address_on_two_chains_whoever_installs	8		without `epoch = 1;` (L225)
+172	noticed by test_guarded_account_needs_two_keys_for_everything	8		without `guarded = g.guarded;` (L226)
+173	noticed by test_moving_to_another_signature_scheme	12		without `backupSet = keccak256(abi.encode(n.backups));` (L550)
+174	noticed by test_same_address_on_two_chains_whoever_installs	8		without `backupSet = keccak256(abi.encode(backups));` (L224)
+175	noticed by test_moving_to_another_signature_scheme	11		without `daily = n.daily;` (L549)
+176	noticed by test_same_address_on_two_chains_whoever_installs	8		without `daily = g.daily;` (L223)
+177	noticed by test_a_checker_that_does_not_work_is_refused	25		without `checker = n.checker;` (L538)
+178	noticed by test_bad_starting_keys_are_refused	7		without `_distinct(g.daily, backups);` (L216)
+179	noticed by test_bad_new_keys_are_refused	14		without `_distinct(n.daily, n.backups);` (L536)
+180	noticed by test_a_thief_cannot_open_the_address	9		without `_pair(CHECKER, backups, openHash(address(this), g, deadline), pair);` (L219)
+181	noticed by test_stolen_backup_key	13		without `_check(by, backups[p.i], digest, p.a);` (L246)
+182	noticed by test_a_thief_cannot_open_the_address	11		without `_check(by, backups[p.j], digest, p.b);` (L247)
+183	noticed by test_stolen_backup_key	12		without `_pair(_checker(), backups, digest, pair);` (L534)
+184	noticed by test_moving_to_another_signature_scheme	14		without `_check(by, daily, digest, a.signature);` (L258)
+185	noticed by test_guarded_account_needs_two_keys_for_everything	13		without `_check(by, a.backups[a.k], digest, a.backupSignature);` (L261)
+186	noticed by test_moving_to_another_signature_scheme	16		without `_authorize(digest, auth);` (L281)
+187	noticed by test_backup_signatures_stay_on_their_chain	17		without `_check(_checker(), backups[k], freezeHash(deadline), signature);` (L517)
+188	noticed by test_a_checker_that_does_not_work_is_refused	24		without `_check(_checker(), key, accept, proofs[at]);` (L562)
+189	noticed by test_freeze_stops_everything_the_daily_key_does	22		without `_authorize(messageHash(hash, caller, deadline), a);` (L587)
+190	noticed by test_gas_is_repaid_once_and_within_the_cap	14		without `if (refund > t.maxRefund) refund = t.maxRefund;` (L301)
+191	noticed by test_targets_without_code	8		without `if (size == 0 && target.code.length == 0) ok = false;` (L327)
+192	noticed by test_moving_to_another_signature_scheme	11		without `if (all || n.daily != daily) _prove(n.daily, accept, proofs, used++);` (L546)
+193	noticed by test_moving_to_another_signature_scheme	11		without `for (uint256 i; i < 3; ++i) if (all || n.backups[i] != backups[i]) _prove(n.backups[i], accept, proofs, used++);` (L547)
+194	noticed by test_a_submitter_that_cannot_be_paid	11		nonce does not move in execute (L282)
+195	noticed by test_bad_new_keys_are_refused	91		old backups are not retired (L542)
+196	noticed by test_the_same_checker_at_another_address	30		old backups are retired although they stay (L542)
+197	noticed by test_the_same_checker_at_another_address	32		place 0 not looked at before retiring (L542)
+198	noticed by test_the_same_checker_at_another_address	21		place 1 not looked at before retiring (L542)
+199	noticed by test_the_same_checker_at_another_address	31		place 2 not looked at before retiring (L542)
+200	noticed by test_a_checker_that_does_not_work_is_refused	30		a new checker needs only the new keys (L537)
+201	noticed by test_the_same_checker_at_another_address	32		a new checker needs no daily key (L546)
+202	noticed by test_the_same_checker_at_another_address	33		a new checker needs no backup keys (L547)
+203	noticed by test_a_checker_that_does_not_work_is_refused	32		the built-in checker is always used (L237)
+204	noticed by test_guarded_account_needs_two_keys_for_everything	17		guarded ignored (L259)
+205	noticed by test_a_batch_happens_completely_or_not_at_all	9		token answers ignored (L330)
+206	noticed by test_a_batch_happens_completely_or_not_at_all	7		any token answer of 32 bytes is fine (L330)
+207	noticed by test_tokens_that_say_no	18		the length of a token answer is ignored (L330)
+208	noticed by test_a_batch_happens_completely_or_not_at_all	13		a token that says nothing fails (L330)
+209	noticed by test_a_batch_happens_completely_or_not_at_all	12		token function not looked at: f == 0xa9059cbb ||  (L330)
+210	noticed by test_tokens_that_say_no	19		token function not looked at: f == 0x23b872dd ||  (L330)
+211	noticed by test_tokens_that_say_no	14		token function not looked at:  || f == 0x095ea7b3 (L330)
+212	noticed by test_targets_without_code	9		code-less precompiles refused (L327)
+213	noticed by test_a_batch_happens_completely_or_not_at_all	11		contracts that return nothing refused (L327)
+214	noticed by test_same_address_on_two_chains_whoever_installs	9		plain payments are judged like calls (L324)
+215	noticed by test_more_gas_than_signed_is_no_failure	11		a failed call counts as good (L324)
+216	noticed by test_a_call_gets_at_least_the_gas_that_was_signed	16		gas margin too small (L295)
+217	noticed by test_a_call_gets_at_least_the_gas_that_was_signed	11		1/64 rule forgotten (L295)
+218	noticed by test_unlisted_chain_opens_with_any_two_backup_keys	44		the value is not sent (L320)
+219	noticed by test_the_repaid_price_is_the_lower_one	12		price not capped (L299)
+220	noticed by test_the_repaid_price_is_the_lower_one	21		the highest price is always paid (L299)
+221	noticed by test_guarded_account_needs_two_keys_for_everything	59		calldata not repaid (L300)
+222	noticed by test_padding_cannot_inflate_the_repayment	21		padding is allowed (L279)
+223	not noticed	504		memory for the comparison is not given back (L313)
+224	noticed by test_a_thief_cannot_open_the_address	18		listed chains open like unlisted ones (L167)
+225	noticed by test_a_thief_cannot_open_the_address	13		unlisted chains open like listed ones (L167)
+226	noticed by test_account_code_is_the_expected_forwarder	11		the chain is not part of the leaf (L167)
+227	noticed by test_a_thief_cannot_open_the_address	15		the backup keys are not part of the root (L191)
+228	noticed by test_a_thief_cannot_open_the_address	14		left and right are always the same (L181)
+229	not noticed	506		simulate counts below zero (L346)
+230	noticed by test_a_simulation_gives_a_call_exactly_the_gas_it_is_told	12		simulate ignores the given gas (L343)
+231	noticed by test_unlisted_chain_opens_with_any_two_backup_keys	18		OPEN does not sign `block.chainid` (L200)
+232	noticed by test_unlisted_chain_opens_with_any_two_backup_keys	17		OPEN does not sign `account` (L200)
+233	noticed by test_unlisted_chain_opens_with_any_two_backup_keys	13		OPEN does not sign `g` (L200)
+234	noticed by test_unlisted_chain_opens_with_any_two_backup_keys	13		OPEN does not sign `deadline` (L200)
+235	noticed by test_same_address_on_two_chains_whoever_installs	10		SPEND does not sign `block.chainid` (L270)
+236	noticed by test_same_address_on_two_chains_whoever_installs	10		SPEND does not sign `address(this)` (L270)
+237	noticed by test_same_address_on_two_chains_whoever_installs	9		SPEND does not sign `epoch` (L270)
+238	noticed by test_same_address_on_two_chains_whoever_installs	9		SPEND does not sign `nonce` (L270)
+239	noticed by test_same_address_on_two_chains_whoever_installs	10		SPEND does not sign `keccak256(abi.encode(calls))` (L270)
+240	noticed by test_same_address_on_two_chains_whoever_installs	10		SPEND does not sign `t` (L270)
+241	noticed by test_a_reset_signed_in_advance_survives_everything_but_another_reset	21		FREEZE does not sign `block.chainid` (L509)
+242	noticed by test_a_reset_signed_in_advance_survives_everything_but_another_reset	23		FREEZE does not sign `address(this)` (L509)
+243	noticed by test_a_reset_signed_in_advance_survives_everything_but_another_reset	29		FREEZE does not sign `backupNonce` (L509)
+244	noticed by test_a_reset_signed_in_advance_survives_everything_but_another_reset	28		FREEZE does not sign `deadline` (L509)
+245	noticed by test_a_checker_that_does_not_work_is_refused	34		RESET does not sign `block.chainid` (L523)
+246	noticed by test_a_checker_that_does_not_work_is_refused	37		RESET does not sign `address(this)` (L523)
+247	noticed by test_a_checker_that_does_not_work_is_refused	34		RESET does not sign `backupNonce` (L523)
+248	noticed by test_a_checker_that_does_not_work_is_refused	38		RESET does not sign `n` (L523)
+249	noticed by test_freeze_stops_everything_the_daily_key_does	21		MESSAGE does not sign `block.chainid` (L570)
+250	noticed by test_freeze_stops_everything_the_daily_key_does	20		MESSAGE does not sign `address(this)` (L570)
+251	noticed by test_freeze_stops_everything_the_daily_key_does	21		MESSAGE does not sign `epoch` (L570)
+252	noticed by test_freeze_stops_everything_the_daily_key_does	20		MESSAGE does not sign `hash` (L570)
+253	noticed by test_freeze_stops_everything_the_daily_key_does	13		MESSAGE does not sign `caller` (L570)
+254	noticed by test_freeze_stops_everything_the_daily_key_does	9		MESSAGE does not sign `deadline` (L570)
+255	noticed by test_signature_for_one_contract	10		messages of one caller work for another (L584)
+256	noticed by test_a_thief_cannot_open_the_address	14		the same backup key counts twice (L245)
+257	noticed by test_shared_contract_cannot_be_used_as_an_account	7		the shared contract can act as an account
+258	noticed by test_reentry_finds_everything_closed	92		anyone can start an open account again
+259	not noticed	185	noticed by test_two_networks_at_once	only the epoch check is left in initialize
+260	noticed by test_all_keys_can_be_replaced_at_once	35		used count of proofs not checked at all
+261	noticed by test_bad_new_keys_are_refused	131		replaced keys can come back
+262	noticed by test_same_address_on_two_chains_whoever_installs	26		the code after a payment runs on without the event (L305)
+263	not noticed	754		GenesisL1 pays too (L420)
+264	noticed by test_a_change_starts_a_day_later	18		the creator is not known (L133)
+265	noticed by test_never_more_than_the_signer_accepts	51		a price although the signer wants the share (L422)
+266	noticed by test_no_way_around_the_share	29		a price of nothing (L422)
+267	noticed by test_a_price_instead	29		the price and the share (L424)
+268	noticed by test_never_more_than_the_signer_accepts	56		the signed price is taken, not the one of the day (L424)
+269	noticed by test_a_signed_payment_is_safe_from_changes	48		the signed share is taken, not the one of the day (L428)
+270	noticed by test_a_fee_that_does_not_fit_into_the_balance	30		no share at all (L288)
+271	noticed by test_a_share_of_coins_and_tokens	30		the share goes to the sender (L288)
+272	not noticed	810	not noticed	a share of nothing is sent too (L437)
+273	noticed by test_receivers_that_get_in_the_way	244		the receiver of the share gets all the gas (L437)
+274	noticed by test_receivers_that_get_in_the_way	30		a share that cannot be delivered stops the payment (L437)
+275	noticed by test_a_share_of_coins_and_tokens	22		no share of tokens (L438)
+276	noticed by test_what_is_free	25		a share of every call that is long enough (L438)
+277	noticed by test_calls_that_only_look_like_a_transfer	22		short data is read (L438)
+278	noticed by test_what_is_free	23		a share of NFT numbers (L440)
+279	not noticed	805	noticed by test_the_creator_has_no_other_power	a token share of nothing (L440)
+280	noticed by test_calls_that_only_look_like_a_transfer	22		the share overflows (L444)
+281	noticed by test_small_amounts_round_down	23		the share is rounded up (L444)
+282	noticed by test_a_fee_that_does_not_fit_into_the_balance	26		the small part is left out (L444)
+283	noticed by test_a_change_starts_a_day_later	14		an hour of notice (L92)
+284	noticed by test_a_fee_that_does_not_fit_into_the_balance	22		the fee is looked up in the account (L421)
+285	noticed by test_a_new_token_for_the_price	37		a price in another token than the signed one (L423)
+286	noticed by test_a_new_token_for_the_price	41		a price that does not arrive (L423)
+287	not noticed	1228		the price is paid in the signed token (L424)
+288	noticed by test_a_price_instead	34		a share on top of the price (L425)
+289	noticed by test_a_short_approval	22		execute does not check approvals (L287)
+290	noticed by test_the_program_says_so_before_signing	19		simulate does not check approvals (L343)
+291	noticed by test_a_token_that_does_not_say_what_it_holds	47		increaseAllowance is not looked at (L460)
+292	noticed by test_more_on_top_counts_with_what_was_allowed	67		increaseApproval is not looked at (L460)
+293	noticed by test_a_short_approval	21		approve is not looked at (L463)
+294	noticed by test_at_most_the_balance	55		approveAndCall(address,uint256) is not looked at (L463)
+295	noticed by test_at_most_the_balance	87		approveAndCall(address,uint256,bytes) is not looked at (L463)
+296	noticed by test_a_token_that_does_not_say_what_it_holds	54		increaseAllowance and increaseApproval are judged alone (L460)
+297	noticed by test_a_short_approval	39		approvals of NFTs are judged too (L464)
+298	noticed by test_a_short_approval	29		a short approval passes (L467)
+299	noticed by test_a_token_that_does_not_say_what_it_holds	24		an approval of nothing is judged too (L469)
+300	noticed by test_more_on_top_counts_with_what_was_allowed	32		what was allowed before does not count (L476)
+301	noticed by test_a_token_that_does_not_say_what_it_holds	74		an allowance that cannot be read counts as nothing (L475)
+302	noticed by test_more_on_top_counts_with_what_was_allowed	46		an overflow is not caught (L475)
+303	noticed by test_a_token_that_does_not_say_what_it_holds	28		a balance that cannot be read counts (L479)
+304	noticed by test_at_most_the_balance	26		an approval of all of the balance is refused (L479)
+305	noticed by test_more_on_top_counts_with_what_was_allowed	32		the allowance is asked for the wrong spender (L474)
+306	noticed by test_a_token_that_does_not_say_what_it_holds	57		an answer of any size is a number (L487)
+307	noticed by test_a_login_works_as_before	29		decimals of any size count (L498)
+308	noticed by test_no_token_gets_a_yes	23		a token gets a yes (L577)
+309	noticed by test_a_login_works_as_before	18		only a token gets a yes (L577)
+310	noticed by test_a_submitter_cannot_hide_a_token	54		a question gets 30,000 gas (L99)
+311	noticed by test_a_submitter_cannot_hide_a_token	55		a question gets 100,000 gas (L99)
+312	noticed by test_a_token_that_is_slow_to_answer	299		the question about decimals gets all the gas (L497)
+313	noticed by test_a_balance_that_takes_long	56		the question about a balance gets all the gas (L486)
+314	noticed by test_a_receiver_that_a_token_calls	248		the share of tokens gets all the gas (L440)
+315	noticed by test_a_share_of_coins_and_tokens	22		the share of tokens gets 30,000 gas (L440)
+316	noticed by test_large_data_takes_nothing_off_the_signed_gas	28		the data goes to memory after the gas was counted
+317	noticed by test_a_call_gets_at_least_the_gas_that_was_signed	29		nothing is kept back for the call (L295)
+318	noticed by test_the_dearest_call_that_runs_code	28		20,000 gas are kept back for the call (L295)
+319	noticed by test_no_gas_limit_uses_the_operation_up_without_doing_the_job	60		the minimum of a call is not kept (L295)
+320	noticed by test_everything_without_an_amount	34		approve(address) is not looked at (L461)
+321	noticed by test_everything_without_an_amount	45		authorizeOperator(address) is not looked at (L461)
+322	noticed by test_everything_without_an_amount	65		setOperator(address,bool) is not looked at (L462)
+323	noticed by test_everything_without_an_amount	101		setApprovalForAll(address,bool) is not looked at (L462)
+324	noticed by test_everything_without_an_amount	49		approve(address) with a zero behind it passes (L467)
+325	noticed by test_everything_without_an_amount	68		a yes for everything passes within the balance (L470)
+326	noticed by test_everything_without_an_amount	111		a no is refused too (L469)
+327	noticed by test_everything_without_an_amount	97		a yes for everything is refused for NFTs too (L464)
+328	noticed by test_a_call_gets_at_least_the_gas_that_was_signed	63		a call gets only the signed gas (L296)
+329	noticed by test_freeze_stops_everything_the_daily_key_does	46		a frozen account signs messages (L577)
+330	not noticed	1093		an account that is not open answers for messages (L577)
+331	not noticed	618		PQ0X itself answers for messages (L577)
+332	noticed by test_a_token_that_blocks_the_receiver	46		a token that refuses the share stops the payment (L440)
+333	noticed by test_only_a_token_that_names_its_decimals_pays	40		every contract counts as a token (L503)
+334	noticed by test_a_share_of_coins_and_tokens	39		no contract counts as a token (L503)
+335	noticed by test_only_a_token_that_names_its_decimals_pays	59		a contract that refuses to name its decimals names some (L498)

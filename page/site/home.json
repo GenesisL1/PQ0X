@@ -1,0 +1,29 @@
+{
+ "title": "PQ0X: Post Quantum Non-Custodial Web3 Wallet for Any EVM",
+ "description": "Your keys – your coins. Make any asset on any EVM quantum secure right now, without waiting for a network update. Public source code, no tracking.",
+ "share": "PQ0X: post quantum web3 wallet",
+ "pitch": "Non-custodial. Your keys – your coins. Make any asset on any EVM quantum secure right now, without waiting for a network update.",
+ "points": [
+  ["Made for the quantum age", "Ordinary wallets sign with elliptic curves, which a large quantum computer would break. PQ0X signs with SLH-DSA (FIPS 205), the NIST standard that rests on a hash function alone."],
+  ["On the networks of today", "Your wallet is a smart contract that checks these signatures itself. So no network has to change first. It works with coins, tokens and NFTs, and swaps tokens through Uniswap, PancakeSwap and Aerodrome."],
+  ["Only you hold the keys", "Nobody else can move what is in your wallet, freeze it or change it. There is no administrator and no upgrade."],
+  ["A stolen key is not the end", "The daily key on your device pays. Three backup keys stay on paper: one can freeze the wallet, and two can replace any key."],
+  ["One address everywhere", "It is the same on every network that you choose. The wallet pays its own gas, so it needs no browser extension."],
+  ["Public code, no tracking", "The source code of the contracts and of the wallet is public. Anyone can read, check and run it, free for noncommercial use. The whole wallet is one HTML file, and it needs no account."]
+ ],
+ "questions": [
+  ["What is a post quantum wallet?", "A wallet whose signatures are made to withstand quantum computers. Ordinary crypto wallets use the elliptic curve secp256k1. A large quantum computer could work out the private key from the public key, and every ordinary transaction shows the public key. PQ0X uses SLH-DSA-SHA2-128s instead, a NIST standard (FIPS 205) that rests on the hash function SHA-256 alone."],
+  ["How can it work on Ethereum and other EVM networks today?", "Your wallet is a small smart contract. It moves nothing without a valid post quantum signature, and it checks that signature on chain. The network itself does not have to know the new signatures."],
+  ["Who can move my coins?", "Only you. PQ0X is non-custodial: your keys – your coins. There is no administrator, and nobody can change or stop the contract."],
+  ["What happens if a key is stolen or lost?", "One backup key freezes the wallet, which pauses its payments and signatures. Two backup keys set new keys, and from then on the stolen key is worthless. Permissions that you gave to other contracts before stay until you take them back. Each network is done on its own. You can lose any one key and go on."],
+  ["What does a payment cost?", "The network's fee for about a million units of gas, because the signature is checked on chain, and the service fee of PQ0X: none on GenesisL1, and on every other network 0.1% of the amount or 1 wL1 per transaction. The wallet shows both before you sign. The contract caps the service fee at 0.5% of what is sent, or at a price of 10 whole units of a token that you can choose to pay instead."],
+  ["Do I need wL1?", "No. Without it the service fee is 0.1% of what you send, in the same coin or token. wL1 is L1, the coin of GenesisL1, on other networks. Whoever has some can pay 1 wL1 per transaction instead, which is less for every payment worth more than 1,000 wL1. It has to be in the same wallet, on the network of the payment."],
+  ["Can I swap tokens in the wallet?", "Yes. Swap asks Uniswap (v2, v3 and v4) on Ethereum, Base, OP Mainnet, Arbitrum, Polygon, BNB Chain, Avalanche, Monad and Robinhood Chain, PancakeSwap on BNB Chain and Base, and Aerodrome on Base, for their pools of the two tokens, and picks the best direct way, or one through another token where that gives over 0.05% more. The tokens go to the exchange inside the same signed payment, so no app gets a permission, and the review shows the least that you get before you sign. The service fee is the same as for any payment, taken once."],
+  ["Do I need MetaMask or another extension?", "No. The wallet has a small gas account of its own that pays the network. You can let a browser wallet pay instead."],
+  ["Does PQ0X track me?", "No. There are no analytics, no cookies and no sign-up. The page talks to the networks that you use, and to CoinGecko or Chainlist only after you press their buttons."],
+  ["Can I run it myself?", "Yes. Press Run locally and you have the whole wallet as one HTML file. It opens from your disk, also offline."],
+  ["Is PQ0X open source?", "The source code is public: the smart contracts, and the whole wallet page with everything that it does. Anyone can read it, check it, change it and run it for noncommercial purposes, under the PolyForm Noncommercial License 1.0.0. Commercial use is reserved to Decentralized Science Labs LLC. An open source license in the strict sense would allow that to everybody, so we call it public source code."],
+  ["What is not post quantum?", "The networks themselves, whose validators still sign with ordinary keys, the small gas account, token contracts and bridges."],
+  ["Was PQ0X audited?", "The security audit is still to come, and nobody has certified PQ0X. Use test amounts only."]
+ ]
+}

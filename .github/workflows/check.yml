@@ -1,0 +1,28 @@
+# Whether the published files are what the sources give. It uses no action by anybody, and has no rights in this repository.
+name: Check
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions: {}
+jobs:
+  sources:
+    name: The files are what the sources give
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Get the source
+        run: |
+          git init --quiet .
+          git fetch --quiet --depth 1 "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" "$GITHUB_SHA"
+          git checkout --quiet FETCH_HEAD
+      - name: Every file has the sum in the list
+        run: sha256sum --quiet -c SHA256SUMS
+      - name: The compiler gives the same contracts
+        run: python3 tools/build.py --check
+      - name: The wallet and the website can be built
+        run: |
+          python3 tools/make_page.py
+          python3 tools/make_page.py --check
+          python3 tools/make_site.py --creator 0x5406C4a847E5F0764F08465eDf1E3f0ACD40B859 --to site
+          python3 tools/make_site.py --creator 0x5406C4a847E5F0764F08465eDf1E3f0ACD40B859 --to site --check

@@ -1,0 +1,833 @@
+[
+ {
+  "operation": "Open the account",
+  "chain": 29,
+  "transaction": "0x28a942f058aa7e9eeeb3760b368422798f745a442666d54d3b7164c8d147804f",
+  "block": 9,
+  "to": "0x940d0658B31FC5B4aAdEf5a9D2A981362Dd37e50",
+  "calldata bytes": 789,
+  "zero bytes": 548,
+  "gas used": 212070,
+  "checks": [],
+  "rest": 212070
+ },
+ {
+  "operation": "Send coins",
+  "chain": 29,
+  "transaction": "0xb10ca33f70b4946dd873023f9b25ee2c9266807c63d4e06b2c0bd118b45d33c9",
+  "block": 15,
+  "to": "0x511e2Fb07Df21A8f10c31daA98AC6B7785D44Ba8",
+  "calldata bytes": 8644,
+  "zero bytes": 771,
+  "gas used": 957428,
+  "checks": [
+   769328
+  ],
+  "rest": 188100
+ },
+ {
+  "operation": "Send a token",
+  "chain": 29,
+  "transaction": "0x97b8d39bf26dcd9ce41eb1429a222eace895863c4d1ba9ed8c528e823024c126",
+  "block": 16,
+  "to": "0x511e2Fb07Df21A8f10c31daA98AC6B7785D44Ba8",
+  "calldata bytes": 8740,
+  "zero bytes": 834,
+  "gas used": 954669,
+  "checks": [
+   758119
+  ],
+  "rest": 196550
+ },
+ {
+  "operation": "Send coins, the gas is paid back",
+  "chain": 29,
+  "transaction": "0x3f9918eac8f08cfff26ea1f9ebbe4046f2e0b5aba1752c72bcf4e0ca8070602e",
+  "block": 17,
+  "to": "0x511e2Fb07Df21A8f10c31daA98AC6B7785D44Ba8",
+  "calldata bytes": 8644,
+  "zero bytes": 750,
+  "gas used": 980078,
+  "checks": [
+   746683
+  ],
+  "rest": 233395
+ },
+ {
+  "operation": "Send a token, the gas is paid back",
+  "chain": 29,
+  "transaction": "0x64a578fb2637eccb3df7a88321aee7109dd3738883433f087a8211948a53447a",
+  "block": 18,
+  "to": "0x511e2Fb07Df21A8f10c31daA98AC6B7785D44Ba8",
+  "calldata bytes": 8740,
+  "zero bytes": 812,
+  "gas used": 986855,
+  "checks": [
+   744607
+  ],
+  "rest": 242248
+ },
+ {
+  "operation": "Send coins from a guarded account",
+  "chain": 29,
+  "transaction": "0x7bd9feab69d060b9c056922d00e5f402f228a239a227eb3edc81057e332511ae",
+  "block": 20,
+  "to": "0x907b6B6B218637C44ab9863B454f9f9e0ED36C92",
+  "calldata bytes": 16516,
+  "zero bytes": 722,
+  "gas used": 1762627,
+  "checks": [
+   746869,
+   695050
+  ],
+  "rest": 320708
+ },
+ {
+  "operation": "Send coins from a guarded account, the gas is paid back",
+  "chain": 29,
+  "transaction": "0x73f24373564ac62a5fee114248a69402813e65f73db92d1e04b444517f9b2d72",
+  "block": 21,
+  "to": "0x907b6B6B218637C44ab9863B454f9f9e0ED36C92",
+  "calldata bytes": 16516,
+  "zero bytes": 688,
+  "gas used": 1918702,
+  "checks": [
+   773601,
+   745467
+  ],
+  "rest": 399634
+ },
+ {
+  "operation": "Freeze",
+  "chain": 29,
+  "transaction": "0x0a65b26f58b38837d30b2224a970a7d8e1926deb0718ebcfbb1d216ada201ef9",
+  "block": 22,
+  "to": "0x511e2Fb07Df21A8f10c31daA98AC6B7785D44Ba8",
+  "calldata bytes": 8100,
+  "zero bytes": 162,
+  "gas used": 955304,
+  "checks": [
+   784057
+  ],
+  "rest": 171247
+ },
+ {
+  "operation": "Unfreeze, all keys stay",
+  "chain": 29,
+  "transaction": "0x214d1a81199734e4615b5009d08b7519c41c83fde31617941ad687698c5bb233",
+  "block": 23,
+  "to": "0x511e2Fb07Df21A8f10c31daA98AC6B7785D44Ba8",
+  "calldata bytes": 16356,
+  "zero bytes": 465,
+  "gas used": 1831973,
+  "checks": [
+   789723,
+   729804
+  ],
+  "rest": 312446
+ },
+ {
+  "operation": "Set a new daily key",
+  "chain": 29,
+  "transaction": "0x842e26020dbfb721eb893ea3c20f1d52260df440b9c9fef3ca9efff8264b3f8f",
+  "block": 24,
+  "to": "0x511e2Fb07Df21A8f10c31daA98AC6B7785D44Ba8",
+  "calldata bytes": 24292,
+  "zero bytes": 556,
+  "gas used": 2783070,
+  "checks": [
+   766303,
+   797715,
+   749120
+  ],
+  "rest": 469932
+ },
+ {
+  "operation": "Replace the signature checker",
+  "chain": 29,
+  "transaction": "0x6003108fd508533548596a8e5ccf457424c859e79ba3f00f8daa93972a89b426",
+  "block": 25,
+  "to": "0x511e2Fb07Df21A8f10c31daA98AC6B7785D44Ba8",
+  "calldata bytes": 48100,
+  "zero bytes": 856,
+  "gas used": 5431120,
+  "checks": [
+   752570,
+   783467,
+   739811,
+   766020,
+   763283,
+   760136
+  ],
+  "rest": 865833
+ },
+ {
+  "operation": "Open on a chain that the address does not list",
+  "chain": 29,
+  "transaction": "0x3b79a9ddf5f783e447966f39530b8391e9d9c31a2720c66b7ff6984a6f9972c5",
+  "block": 26,
+  "to": "0x940d0658B31FC5B4aAdEf5a9D2A981362Dd37e50",
+  "calldata bytes": 16565,
+  "zero bytes": 616,
+  "gas used": 1995534,
+  "checks": [
+   765430,
+   752024
+  ],
+  "rest": 478080
+ },
+ {
+  "operation": "Open the account",
+  "chain": 29,
+  "transaction": "0x964bcad71630bb412098f29a9c8e498d07237571dcb62aa8264c1809459368c3",
+  "block": 27,
+  "to": "0x940d0658B31FC5B4aAdEf5a9D2A981362Dd37e50",
+  "calldata bytes": 789,
+  "zero bytes": 547,
+  "gas used": 212082,
+  "checks": [],
+  "rest": 212082
+ },
+ {
+  "operation": "Send coins",
+  "chain": 29,
+  "transaction": "0x2d125f97955dbf85fe4b0c4305da3ef6509c034a83240ff45d91ced4ee2ca3ac",
+  "block": 33,
+  "to": "0xB76abC08Bceb20FA39d6Ab49b8Ca7f91Dd109F9B",
+  "calldata bytes": 8644,
+  "zero bytes": 774,
+  "gas used": 917519,
+  "checks": [
+   729455
+  ],
+  "rest": 188064
+ },
+ {
+  "operation": "Send a token",
+  "chain": 29,
+  "transaction": "0x8cd8c682897c7748267f6804d5f3afa5c4617ae7d0014488270374e82b1312b7",
+  "block": 34,
+  "to": "0xB76abC08Bceb20FA39d6Ab49b8Ca7f91Dd109F9B",
+  "calldata bytes": 8740,
+  "zero bytes": 852,
+  "gas used": 970958,
+  "checks": [
+   774624
+  ],
+  "rest": 196334
+ },
+ {
+  "operation": "Send coins, the gas is paid back",
+  "chain": 29,
+  "transaction": "0x3e34fe34fb9d8a48aa8c7c2a82b012d172868da23e227575e8f83453bd60839a",
+  "block": 35,
+  "to": "0xB76abC08Bceb20FA39d6Ab49b8Ca7f91Dd109F9B",
+  "calldata bytes": 8644,
+  "zero bytes": 738,
+  "gas used": 994642,
+  "checks": [
+   761103
+  ],
+  "rest": 233539
+ },
+ {
+  "operation": "Send a token, the gas is paid back",
+  "chain": 29,
+  "transaction": "0x5616eec96b7d90516f2d025d8159857b7901f4b5f3dd5dcdd106b47e4ad5129b",
+  "block": 36,
+  "to": "0xB76abC08Bceb20FA39d6Ab49b8Ca7f91Dd109F9B",
+  "calldata bytes": 8740,
+  "zero bytes": 814,
+  "gas used": 1008138,
+  "checks": [
+   765914
+  ],
+  "rest": 242224
+ },
+ {
+  "operation": "Send coins from a guarded account",
+  "chain": 29,
+  "transaction": "0x56f0af39076dab7bc0786dc25a97e9088102b9e25619ff3050af17c14462e992",
+  "block": 38,
+  "to": "0x85aF37234e19a0a7bc0E990c767E7Eb6B5877093",
+  "calldata bytes": 16516,
+  "zero bytes": 729,
+  "gas used": 1881888,
+  "checks": [
+   776500,
+   784764
+  ],
+  "rest": 320624
+ },
+ {
+  "operation": "Send coins from a guarded account, the gas is paid back",
+  "chain": 29,
+  "transaction": "0x92f42aa38f80659c2f0bc94cc47c0e5f3d2ab76ad1e69a92d00f0e47a5b99ddd",
+  "block": 39,
+  "to": "0x85aF37234e19a0a7bc0E990c767E7Eb6B5877093",
+  "calldata bytes": 16516,
+  "zero bytes": 692,
+  "gas used": 1905797,
+  "checks": [
+   742343,
+   763868
+  ],
+  "rest": 399586
+ },
+ {
+  "operation": "Freeze",
+  "chain": 29,
+  "transaction": "0xfa0dbbfd6c1b1d347c7c851f9ff5b7ebe1941d79d6dc2fbc72483ddd3216ef82",
+  "block": 40,
+  "to": "0xB76abC08Bceb20FA39d6Ab49b8Ca7f91Dd109F9B",
+  "calldata bytes": 8100,
+  "zero bytes": 158,
+  "gas used": 921087,
+  "checks": [
+   749792
+  ],
+  "rest": 171295
+ },
+ {
+  "operation": "Unfreeze, all keys stay",
+  "chain": 29,
+  "transaction": "0xe376cbedc1e1be0109965fcd673cda5518426d5ee822cf272d423ab5ae91dd4e",
+  "block": 41,
+  "to": "0xB76abC08Bceb20FA39d6Ab49b8Ca7f91Dd109F9B",
+  "calldata bytes": 16356,
+  "zero bytes": 452,
+  "gas used": 1800440,
+  "checks": [
+   727684,
+   760154
+  ],
+  "rest": 312602
+ },
+ {
+  "operation": "Set a new daily key",
+  "chain": 29,
+  "transaction": "0xfcd7b79a39730dd035ceea7af473c865c44df406fc97a1ebcebfe0da006d912c",
+  "block": 42,
+  "to": "0xB76abC08Bceb20FA39d6Ab49b8Ca7f91Dd109F9B",
+  "calldata bytes": 24292,
+  "zero bytes": 590,
+  "gas used": 2745595,
+  "checks": [
+   781342,
+   773522,
+   721207
+  ],
+  "rest": 469524
+ },
+ {
+  "operation": "Replace the signature checker",
+  "chain": 29,
+  "transaction": "0x85dbd689ee9e7bf53d8e1593b1b2e74dca8ae5bd6cd5d637b763831c529c76f6",
+  "block": 43,
+  "to": "0xB76abC08Bceb20FA39d6Ab49b8Ca7f91Dd109F9B",
+  "calldata bytes": 48100,
+  "zero bytes": 880,
+  "gas used": 5349837,
+  "checks": [
+   749817,
+   739991,
+   751688,
+   756543,
+   773013,
+   713240
+  ],
+  "rest": 865545
+ },
+ {
+  "operation": "Open on a chain that the address does not list",
+  "chain": 29,
+  "transaction": "0xdb153aa02ac6245d298f76355282ae2a2a91f315f489d8282a385f1566dfbadd",
+  "block": 44,
+  "to": "0x940d0658B31FC5B4aAdEf5a9D2A981362Dd37e50",
+  "calldata bytes": 16565,
+  "zero bytes": 627,
+  "gas used": 2001477,
+  "checks": [
+   781711,
+   741818
+  ],
+  "rest": 477948
+ },
+ {
+  "operation": "Open the account",
+  "chain": 29,
+  "transaction": "0x5c253597d66392bd62b3f90598c066d2a2d013cef7aa3bf502c12c2e6d576c64",
+  "block": 45,
+  "to": "0x940d0658B31FC5B4aAdEf5a9D2A981362Dd37e50",
+  "calldata bytes": 789,
+  "zero bytes": 547,
+  "gas used": 212082,
+  "checks": [],
+  "rest": 212082
+ },
+ {
+  "operation": "Send coins",
+  "chain": 29,
+  "transaction": "0x06104a3d6c5f8dc36eb742bd43be91f7fac79aa160c4758e2fea2fe797bb61b2",
+  "block": 51,
+  "to": "0x5BfdaD8d896575d833274eda3Fd09bf58B1D8759",
+  "calldata bytes": 8644,
+  "zero bytes": 775,
+  "gas used": 949443,
+  "checks": [
+   761391
+  ],
+  "rest": 188052
+ },
+ {
+  "operation": "Send a token",
+  "chain": 29,
+  "transaction": "0xd33d7fc4d87786e85b9ad3032a70c9e6363917d9c816f96bee916e5c178b3ed9",
+  "block": 52,
+  "to": "0x5BfdaD8d896575d833274eda3Fd09bf58B1D8759",
+  "calldata bytes": 8740,
+  "zero bytes": 840,
+  "gas used": 950225,
+  "checks": [
+   753747
+  ],
+  "rest": 196478
+ },
+ {
+  "operation": "Send coins, the gas is paid back",
+  "chain": 29,
+  "transaction": "0xd2075fcfa205191186a48feca2cdf51e36241c32d68ff50d506e5ed580de70c3",
+  "block": 53,
+  "to": "0x5BfdaD8d896575d833274eda3Fd09bf58B1D8759",
+  "calldata bytes": 8644,
+  "zero bytes": 742,
+  "gas used": 978678,
+  "checks": [
+   745187
+  ],
+  "rest": 233491
+ },
+ {
+  "operation": "Send a token, the gas is paid back",
+  "chain": 29,
+  "transaction": "0xb482bb382db9bc13a82e5baf5af399631d28f1ed9db8c1a60e62f4b4d896cadf",
+  "block": 54,
+  "to": "0x5BfdaD8d896575d833274eda3Fd09bf58B1D8759",
+  "calldata bytes": 8740,
+  "zero bytes": 812,
+  "gas used": 1039557,
+  "checks": [
+   797309
+  ],
+  "rest": 242248
+ },
+ {
+  "operation": "Send coins from a guarded account",
+  "chain": 29,
+  "transaction": "0xc8b3ca39915eedd16282860a0eeed7c9edf8c123e6d6ce1f56cc95777b16f10b",
+  "block": 56,
+  "to": "0x152fBEe9F77Bb30E1A1172D80AdC233d5912cf60",
+  "calldata bytes": 16516,
+  "zero bytes": 726,
+  "gas used": 1878756,
+  "checks": [
+   808936,
+   749160
+  ],
+  "rest": 320660
+ },
+ {
+  "operation": "Send coins from a guarded account, the gas is paid back",
+  "chain": 29,
+  "transaction": "0x78d218295261c679b7c157972dd418745111ddfaba6a51cfaa78a459728c499a",
+  "block": 57,
+  "to": "0x152fBEe9F77Bb30E1A1172D80AdC233d5912cf60",
+  "calldata bytes": 16516,
+  "zero bytes": 690,
+  "gas used": 1918428,
+  "checks": [
+   768913,
+   749905
+  ],
+  "rest": 399610
+ },
+ {
+  "operation": "Freeze",
+  "chain": 29,
+  "transaction": "0xcd4cf50d5f26a078c44145a5f6086e4476b444d53da7b1a2176e7abab185fb6b",
+  "block": 58,
+  "to": "0x5BfdaD8d896575d833274eda3Fd09bf58B1D8759",
+  "calldata bytes": 8100,
+  "zero bytes": 166,
+  "gas used": 936463,
+  "checks": [
+   765264
+  ],
+  "rest": 171199
+ },
+ {
+  "operation": "Unfreeze, all keys stay",
+  "chain": 29,
+  "transaction": "0x0ec726a0702885f50e50dcad7496de69f1ceb44d73900b719851df412b73df76",
+  "block": 59,
+  "to": "0x5BfdaD8d896575d833274eda3Fd09bf58B1D8759",
+  "calldata bytes": 16356,
+  "zero bytes": 468,
+  "gas used": 1855743,
+  "checks": [
+   745266,
+   798067
+  ],
+  "rest": 312410
+ },
+ {
+  "operation": "Set a new daily key",
+  "chain": 29,
+  "transaction": "0x6d77cefdb14039936e24d455946cd9d4f8bf177a58511b62639a7dc27aae590e",
+  "block": 60,
+  "to": "0x5BfdaD8d896575d833274eda3Fd09bf58B1D8759",
+  "calldata bytes": 24292,
+  "zero bytes": 582,
+  "gas used": 2754414,
+  "checks": [
+   788837,
+   742540,
+   753417
+  ],
+  "rest": 469620
+ },
+ {
+  "operation": "Replace the signature checker",
+  "chain": 29,
+  "transaction": "0xaef2dca5ba2f40f064bcc5d7bfad3fa5982275d21a54e239c01bc0c067471a3c",
+  "block": 61,
+  "to": "0x5BfdaD8d896575d833274eda3Fd09bf58B1D8759",
+  "calldata bytes": 48100,
+  "zero bytes": 865,
+  "gas used": 5448904,
+  "checks": [
+   725248,
+   764827,
+   781905,
+   771154,
+   770113,
+   769932
+  ],
+  "rest": 865725
+ },
+ {
+  "operation": "Open on a chain that the address does not list",
+  "chain": 29,
+  "transaction": "0x53a8cc615099810f2e0a107ca45b53382fc92eb5959c705035e2bb744ad30185",
+  "block": 62,
+  "to": "0x940d0658B31FC5B4aAdEf5a9D2A981362Dd37e50",
+  "calldata bytes": 16565,
+  "zero bytes": 624,
+  "gas used": 1975735,
+  "checks": [
+   737217,
+   760534
+  ],
+  "rest": 477984
+ },
+ {
+  "operation": "Send coins, with a service fee",
+  "chain": 1,
+  "transaction": "0xdf7fac8f9d4bb1a1ff187de71449c997b6e6a37cfc4f78687b1dae503a1594e8",
+  "block": 24,
+  "to": "0x6d6884D6889AbA8808D5Cb1C42dCb2ec00c9B0a9",
+  "calldata bytes": 8644,
+  "zero bytes": 773,
+  "gas used": 937104,
+  "checks": [
+   728893
+  ],
+  "rest": 208211
+ },
+ {
+  "operation": "Send a token, with a service fee",
+  "chain": 1,
+  "transaction": "0xeba540037973bf6ec8ea8b451c0f27c7329224c0b1e9bda6fb83f8bdd3caf066",
+  "block": 25,
+  "to": "0x6d6884D6889AbA8808D5Cb1C42dCb2ec00c9B0a9",
+  "calldata bytes": 8740,
+  "zero bytes": 845,
+  "gas used": 988323,
+  "checks": [
+   772709
+  ],
+  "rest": 215614
+ },
+ {
+  "operation": "Send a token, paying the price instead of the share",
+  "chain": 1,
+  "transaction": "0x3867e8bb9a1cd523019297f22f9d2ebe34a022571a24d156033278292a0237a0",
+  "block": 26,
+  "to": "0x6d6884D6889AbA8808D5Cb1C42dCb2ec00c9B0a9",
+  "calldata bytes": 8740,
+  "zero bytes": 826,
+  "gas used": 981833,
+  "checks": [
+   767829
+  ],
+  "rest": 214004
+ },
+ {
+  "operation": "Send coins, with a service fee",
+  "chain": 1,
+  "transaction": "0x5661b7da4847b684c1d5e0ab934ba4a4b2d2dc05752872384f3b21b9d23f27e0",
+  "block": 31,
+  "to": "0x290f8c40C8bE6E5925e1379F57A6E21b4CD1ce41",
+  "calldata bytes": 8644,
+  "zero bytes": 771,
+  "gas used": 1002169,
+  "checks": [
+   793934
+  ],
+  "rest": 208235
+ },
+ {
+  "operation": "Send a token, with a service fee",
+  "chain": 1,
+  "transaction": "0x64bd32fc4c667e84cf1bcbea3edb4fb8b34c510a1eb21a07d0aee37ce388c31d",
+  "block": 32,
+  "to": "0x290f8c40C8bE6E5925e1379F57A6E21b4CD1ce41",
+  "calldata bytes": 8740,
+  "zero bytes": 848,
+  "gas used": 951984,
+  "checks": [
+   736406
+  ],
+  "rest": 215578
+ },
+ {
+  "operation": "Send a token, paying the price instead of the share",
+  "chain": 1,
+  "transaction": "0xdd01133cf5d05051c78409c61e0c40f1e5ddf55ee1130e4961f14dc7aa54fd15",
+  "block": 33,
+  "to": "0x290f8c40C8bE6E5925e1379F57A6E21b4CD1ce41",
+  "calldata bytes": 8740,
+  "zero bytes": 831,
+  "gas used": 978578,
+  "checks": [
+   764634
+  ],
+  "rest": 213944
+ },
+ {
+  "operation": "Send coins, with a service fee",
+  "chain": 1,
+  "transaction": "0x62f5073676f4682e76cda575aa00afbf6e94f884e27812b60cb42ed9886fa183",
+  "block": 38,
+  "to": "0xdb72d3cAB5017F9fa1Ff1E4B2987Dff51534DCA1",
+  "calldata bytes": 8644,
+  "zero bytes": 776,
+  "gas used": 973200,
+  "checks": [
+   765025
+  ],
+  "rest": 208175
+ },
+ {
+  "operation": "Send a token, with a service fee",
+  "chain": 1,
+  "transaction": "0x33692ae4037b1b21344c2aaf44ebd705323587df2b4f3b79ea437eda2ae079e4",
+  "block": 39,
+  "to": "0xdb72d3cAB5017F9fa1Ff1E4B2987Dff51534DCA1",
+  "calldata bytes": 8740,
+  "zero bytes": 845,
+  "gas used": 973279,
+  "checks": [
+   757665
+  ],
+  "rest": 215614
+ },
+ {
+  "operation": "Send a token, paying the price instead of the share",
+  "chain": 1,
+  "transaction": "0x0aab0208022ffcd1e3b4fb6cc49d51a0bbdb402a8093e034c14233f559ef816c",
+  "block": 40,
+  "to": "0xdb72d3cAB5017F9fa1Ff1E4B2987Dff51534DCA1",
+  "calldata bytes": 8740,
+  "zero bytes": 830,
+  "gas used": 991919,
+  "checks": [
+   777963
+  ],
+  "rest": 213956
+ },
+ {
+  "operation": "Change the service fee",
+  "chain": 8453,
+  "transaction": "0xcb74a631bb90c690a11daab6e8ab790ae8797364a9cc7fa45bb679f732a056e8",
+  "block": 9,
+  "to": "0x1c81e24c4f2594B1512151386066a02F9C6b451A",
+  "calldata bytes": 8772,
+  "zero bytes": 861,
+  "gas used": 1010782,
+  "checks": [
+   761532
+  ],
+  "rest": 249250
+ },
+ {
+  "operation": "Pass the service fee on",
+  "chain": 8453,
+  "transaction": "0x3016f78cecda1435b9b0bb5a8dd07171df21ccd5bf559fd47d7ee5702b1706e7",
+  "block": 10,
+  "to": "0x1c81e24c4f2594B1512151386066a02F9C6b451A",
+  "calldata bytes": 8708,
+  "zero bytes": 824,
+  "gas used": 967614,
+  "checks": [
+   763402
+  ],
+  "rest": 204212
+ },
+ {
+  "operation": "Change the service fee",
+  "chain": 8453,
+  "transaction": "0x86566baac90bc297d73c43757c77c308a4b3c785f369fbf63c882e67ef4feed8",
+  "block": 9,
+  "to": "0x5771F81f20483C56821B00ed85C99C61501f704d",
+  "calldata bytes": 8772,
+  "zero bytes": 868,
+  "gas used": 1001783,
+  "checks": [
+   752617
+  ],
+  "rest": 249166
+ },
+ {
+  "operation": "Pass the service fee on",
+  "chain": 8453,
+  "transaction": "0x637f533f2b679c1457ed4a724822a6021e307ced79f279d5a72ff1dbe07e5847",
+  "block": 10,
+  "to": "0x5771F81f20483C56821B00ed85C99C61501f704d",
+  "calldata bytes": 8708,
+  "zero bytes": 811,
+  "gas used": 977760,
+  "checks": [
+   773392
+  ],
+  "rest": 204368
+ },
+ {
+  "operation": "Change the service fee",
+  "chain": 8453,
+  "transaction": "0x84a1868bfd850bd8331f898a9fe0593ab44dfd57327a9bc49605b7cabb87082d",
+  "block": 9,
+  "to": "0x4F02833BD59c55da08Dd20d05e272bfe9f082F3B",
+  "calldata bytes": 8772,
+  "zero bytes": 863,
+  "gas used": 1034006,
+  "checks": [
+   784780
+  ],
+  "rest": 249226
+ },
+ {
+  "operation": "Pass the service fee on",
+  "chain": 8453,
+  "transaction": "0x0332a8dd14da94b18fb57668ae05afabe49d52f34adc12c3bff784af68a44aa8",
+  "block": 10,
+  "to": "0x4F02833BD59c55da08Dd20d05e272bfe9f082F3B",
+  "calldata bytes": 8708,
+  "zero bytes": 820,
+  "gas used": 921194,
+  "checks": [
+   716934
+  ],
+  "rest": 204260
+ },
+ {
+  "operation": "Change the service fee from a guarded account",
+  "chain": 8453,
+  "transaction": "0x8708d55810b196c5a47356ac1dfadb6be8c9cba034d5ab0e9effb2a5abe6f474",
+  "block": 9,
+  "to": "0x67A1A8B01C395fF7c51409bfef456F3D0A91b3b8",
+  "calldata bytes": 16644,
+  "zero bytes": 819,
+  "gas used": 1821352,
+  "checks": [
+   719007,
+   720567
+  ],
+  "rest": 381778
+ },
+ {
+  "operation": "Pass the service fee on from a guarded account",
+  "chain": 8453,
+  "transaction": "0x241729cde8a38d0fa72f313630acf8e87a601b08446858404cc422afd449e006",
+  "block": 10,
+  "to": "0x67A1A8B01C395fF7c51409bfef456F3D0A91b3b8",
+  "calldata bytes": 16580,
+  "zero bytes": 761,
+  "gas used": 1835672,
+  "checks": [
+   753299,
+   745383
+  ],
+  "rest": 336990
+ },
+ {
+  "operation": "Change the service fee from a guarded account",
+  "chain": 8453,
+  "transaction": "0xb70956d240a21e180b880aafd5f354ec7f088ecdcec4ba2872f2360751797013",
+  "block": 9,
+  "to": "0x6fD80E9FF38994d1e8Da1937b1fb939218354E87",
+  "calldata bytes": 16644,
+  "zero bytes": 808,
+  "gas used": 1836550,
+  "checks": [
+   737242,
+   717398
+  ],
+  "rest": 381910
+ },
+ {
+  "operation": "Pass the service fee on from a guarded account",
+  "chain": 8453,
+  "transaction": "0x1e41d7a1d35463f8e066ccb7a1ea48c8955b6dd09f9daafd81dc92373f518e29",
+  "block": 10,
+  "to": "0x6fD80E9FF38994d1e8Da1937b1fb939218354E87",
+  "calldata bytes": 16580,
+  "zero bytes": 765,
+  "gas used": 1893161,
+  "checks": [
+   770368,
+   785851
+  ],
+  "rest": 336942
+ },
+ {
+  "operation": "Change the service fee from a guarded account",
+  "chain": 8453,
+  "transaction": "0xd92f6c6941e3d2de67b2c50cc9fa819e77987867cd86b8cf70ca0e0131138ebf",
+  "block": 9,
+  "to": "0xd064Cf566B664Efe57B6315F6f8601F7Ff6d9037",
+  "calldata bytes": 16644,
+  "zero bytes": 823,
+  "gas used": 1850080,
+  "checks": [
+   738749,
+   729601
+  ],
+  "rest": 381730
+ },
+ {
+  "operation": "Pass the service fee on from a guarded account",
+  "chain": 8453,
+  "transaction": "0x1ad36f6918f5a8f9cbff9585782ccf76342d25079c65810b981f0cb2a418c600",
+  "block": 10,
+  "to": "0xd064Cf566B664Efe57B6315F6f8601F7Ff6d9037",
+  "calldata bytes": 16580,
+  "zero bytes": 761,
+  "gas used": 1865482,
+  "checks": [
+   761206,
+   767286
+  ],
+  "rest": 336990
+ }
+]

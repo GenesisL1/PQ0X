@@ -1,0 +1,716 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage[margin=27mm,top=25mm,bottom=27mm]{geometry}
+\usepackage{etoolbox,microtype,amsmath,amssymb,amsthm,booktabs,tabularx,array,enumitem,xcolor,graphicx,fancyhdr,caption}
+\usepackage{tikz,pgfplots}
+\pgfplotsset{compat=1.17}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\definecolor{ink}{HTML}{2F5488}\definecolor{sky}{HTML}{5E95E0}\definecolor{pale}{HTML}{EDF3FB}\definecolor{greyish}{HTML}{667080}\definecolor{amber}{HTML}{B7791F}
+\hypersetup{pdftitle={PQ0X: Post Quantum Authorization for Non-Custodial Wallets on Unmodified EVM Networks},pdfauthor={Decentralized Science Labs LLC},pdfsubject={Post quantum signatures, smart contract wallets},pdfkeywords={post quantum, SLH-DSA, FIPS 205, EVM, smart contract wallet, account recovery}}
+\input{numbers}
+\newtheorem{claim}{Claim}
+\AtBeginEnvironment{claim}{\interlinepenalty=10000 }
+\widowpenalty=10000 \clubpenalty=10000
+\setlist{leftmargin=*,itemsep=2pt,topsep=4pt}
+\captionsetup{font=small,labelfont=bf}
+\AtBeginDocument{\captionsetup{width=.94\textwidth}}
+\urlstyle{same}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\small\color{greyish}PQ0X: post quantum authorization for non-custodial wallets}\fancyhead[R]{\small\color{greyish}24 December 2026}\fancyfoot[C]{\small\thepage}
+\setlength{\headheight}{14pt}
+\fancypagestyle{first}{\fancyhf{}\fancyfoot[L]{\footnotesize\color{greyish}\copyright{} 2026 Decentralized Science Labs LLC}\fancyfoot[R]{\footnotesize\color{greyish}Preprint. Not peer reviewed.}\fancyfoot[C]{\small\thepage}}
+\newcommand{\h}{\mathsf{K}}\newcommand{\enc}{\mathsf{enc}}\newcommand{\ptag}[1]{\mathtt{#1}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\title{\vspace{-8mm}\textbf{PQ0X: Post Quantum Authorization for\\ Non-Custodial Wallets on Unmodified EVM Networks}}
+\author{Decentralized Science Labs LLC}
+\date{24 December 2026}
+\begin{document}
+\maketitle
+\thispagestyle{first}
+
+\begin{abstract}
+\noindent Accounts on Ethereum and on the many networks that run its virtual machine (EVM) are controlled by elliptic curve signatures, which a sufficiently large quantum computer could forge. Networks can replace these signatures only through protocol changes that are still being designed. We describe PQ0X, a non-custodial smart contract wallet that does not wait for them. Every payment, message and change of keys is authorized by SLH-DSA-SHA2-128s signatures (FIPS~205), which a contract checks with SHA-256, a part of the EVM since 2015. The wallet needs no new precompile, no change of the network and no relayer. Of the 14~EVM networks that we consider here, three do not meet its needs: Linea, HyperEVM and Filecoin. One address, the same on every network, commits to three backup keys on paper and, through a sparse hash tree over network identifiers, to a separate daily key for each network. On each network one backup key can freeze the account, and two can replace any key, against the will of whoever holds the daily key. This returns control of the account, and not what was spent before. We give the cost of checking a signature as a function of the number of hash chain steps, compute the exact distribution of that number, and confirm both with 1{,}000 signatures. One check costs about 756{,}000 gas on average. On the same signatures this is \lessGlaux{}\,\%, \lessQloak{}\,\% and \lessSobol{}\,\% less than three other public implementations, as they were in December 2026 and compiled by us. A payment of coins costs about \coinsRound{} gas, and about \coinsBackRound{} if the account pays the sender back, which covers all but about 20{,}000~gas. Two rules keep a signature from reaching further than a payment: an approval through the usual functions covers at most what the account holds of a token when it is given, and no contract that reports decimals, as tokens do, can use the account's signatures. A symbolic prover confirms \proofCount{}~statements about these rules within stated bounds. We also show that an amount of gas that is fixed in a contract is an assumption about every network on which the contract will run: a limit that looks generous on Ethereum would switch both rules off on a network that prices reading differently, and none of the usual tools would notice. What stays exposed to a quantum computer is the networks' own consensus, token contracts, and the ordinary account that pays the gas, which has no rights in the wallet. PQ0X is experimental and awaits an independent security audit. The costs of transactions reported here come from local chains. Read-only calls on the nodes of 12~networks, made with the contract as it was before its last changes, gave the same ones wherever a network has the prices of today's Ethereum. Since 24~December 2026 PQ0X is installed at one address on the 11~networks where it works, and the first payment on GenesisL1 took the same gas as on a local chain.
+
+\medskip\noindent\textbf{Keywords:} post quantum signatures, SLH-DSA, FIPS~205, Ethereum virtual machine, smart contract wallet, account recovery
+\end{abstract}
+
+\section{Introduction}
+
+Whoever can compute discrete logarithms on the curve secp256k1 can sign for every Ethereum account whose public key is known, and the public key of an account is known as soon as it has sent one transaction. Shor's algorithm~\cite{shor} does this in polynomial time on a quantum computer. Such a machine does not exist today, but estimates of what it would take have fallen. Babbush et al.~\cite{babbush} give circuits for 256-bit curves with fewer than 1{,}200 logical qubits and 90~million Toffoli gates, which could run in minutes on fewer than half a million physical qubits. H\"aner et al.~\cite{haner} estimate 26~days on a trapped-ion machine with about 20{,}000 physical qubits.
+
+Networks react. Ethereum's developers discuss transactions whose validity is defined by contract code~\cite{eip8141} and precompiles for lattice and hash based signatures~\cite{eip8051,eip8052,eip8355,eip8538}. All of these are drafts. After one is adopted, each of the many other EVM networks has to adopt it as well, and then every owner has to move. Meanwhile assets sit at addresses that depend on an elliptic curve alone.
+
+This paper takes the opposite end. It asks what an owner can do now, on networks as they are. A smart contract can hold assets and can decide by its own rules who may move them. If it checks post quantum signatures itself, the authority over the assets does not rest on an elliptic curve any more, and the owner needs nobody's permission for that. That this is possible in principle has been shown~\cite{poqeth}, and several authors have published verifier contracts (Section~\ref{sec:related}). Between a verifier and something that a person can rely on lie other questions: what an address commits to, how the same address works on many networks, what happens when a device is stolen, who pays the gas, and what the owner sees before signing. PQ0X answers them in one design.
+
+\paragraph{Contributions.}
+\begin{enumerate}
+\item A wallet contract in which every authorization is an SLH-DSA-SHA2-128s signature (Section~\ref{sec:contracts}). It has no administrator and no upgrade path, and it needs no change of the network. An approval cannot cover more of a token than the account holds when it is given, and no token can use the account's signatures, so a signed permit cannot move its assets (Section~\ref{sec:reach}). Exchanges of tokens through public routers work without any approval (Section~\ref{sec:swaps}).
+\item An address that is the same on every network and commits to three backup keys and to the starting state on each network that the owner lists, with a proof of membership for listed networks and a proof of absence for others (Section~\ref{sec:address}).
+\item A recovery scheme with three signers on paper in which a thief of the daily key cannot delay the owner, and a thief of one backup key can only freeze (Section~\ref{sec:recovery}). The same contract can move to another signature scheme, also to one with longer keys (Section~\ref{sec:migration}).
+\item A cost model for checking SLH-DSA-SHA2-128s in the EVM with an exact distribution, and a verifier of 3{,}619 bytes that follows it closely (Section~\ref{sec:verifier}), measured against three other public ones on the same inputs (Section~\ref{sec:evaluation}).
+\item Machine-checked statements about the rules of the contract, and tests of the tests: 31~faults that a random model has to notice and \mutAll{}~changed contracts (Sections~\ref{sec:proofs} and~\ref{sec:evaluation}).
+\item An account of what is not protected, and of two lessons from building the wallet: what a fixed amount of gas assumes, and why the words on the screen belong to the security argument (Sections~\ref{sec:fixed}, \ref{sec:security} and~\ref{sec:discussion}).
+\end{enumerate}
+
+\paragraph{Scope of the claims.} The text describes PQ0X~\releaseName{}, whose contract has the number~0.15: the contract, the wallet page and the command line program.
+\begin{itemize}
+\item \emph{Post quantum} means here that nobody can move the assets of an account, change its keys or sign for it without an SLH-DSA signature. It does not mean the network, the tokens, the gas account or the creator's account (Table~\ref{tab:quantum}).
+\item The comparison of gas is about one parameter set, messages of 32~bytes, and four contracts at the versions and with the settings in Table~\ref{tab:builds}. It says nothing about other sets, later versions, or verifiers that we do not know of, and nothing about the quality of the other contracts. We do not claim that no better one exists.
+\item What is protected is the \emph{authorization}: who can make the account act. That is not the same as the value of what it holds.
+\item The arguments in Section~\ref{sec:security} concern the contract, and so do the machine-checked statements in Section~\ref{sec:proofs}, which hold within the bounds that are given there. Neither covers the wallet page, on which an owner depends just as much.
+\item Everything was measured by the makers of PQ0X, on local chains, except for three things: read-only calls on the nodes of real networks, with the contract of the day before its last changes (Table~\ref{tab:nodes}), the installations on the public networks (Table~\ref{tab:installed}), and one real payment (Section~\ref{sec:installed}). No study says how people get along with the wallet. \textbf{A security audit is still to come.}
+\end{itemize}
+
+\section{Background}
+
+\subsection{Accounts on EVM networks}
+
+An EVM network knows two kinds of accounts. An \emph{externally owned account} is controlled by a secp256k1 key, and only such an account can start a transaction. A \emph{contract account} is controlled by its code. Contracts can be created at an address that is known in advance: with \code{CREATE2}~\cite{eip1014} it depends only on the creating contract, a salt and the hash of the creation code. Applications ask a contract through ERC-1271~\cite{erc1271} whether it accepts a signature, and ERC-6492~\cite{erc6492} extends this to contracts that do not exist yet. Precompiled contracts offer some functions at a fixed price. SHA-256 is at address~2 and costs $60+12\lceil \ell/32\rceil$ gas for $\ell$~bytes~\cite{yellow}.
+
+\subsection{What a quantum computer changes}
+
+Shor's algorithm breaks signatures that rest on discrete logarithms or factoring. Against hash functions and symmetric ciphers the best known general attack is Grover's search~\cite{grover}. It finds one of $2^n$ keys with about $2^{n/2}$ evaluations, but these have to run one after the other, and distributing them over many machines loses most of the advantage~\cite{zalka}. NIST therefore measures its categories by the cost of attacks with a limited depth. Category~1 asks for at least the work of finding an AES-128 key.
+
+\subsection{SLH-DSA}\label{sec:slhdsa}
+
+SLH-DSA, standardized in FIPS~205~\cite{fips205} and derived from SPHINCS\textsuperscript{+}~\cite{sphincsplus}, is a stateless signature scheme that rests on properties of a hash function alone. A public key is the root of a hypertree of Merkle trees. A signature reveals leaves of a few-time scheme (FORS) that signs the message digest, and one Winternitz one-time signature (WOTS\textsuperscript{+}~\cite{wotsplus}) with an authentication path for each layer of the hypertree. Table~\ref{tab:params} has the parameters of the set that PQ0X uses. It is the smallest signature of category~1 in the standard that uses SHA-2, and the cheapest one to check, at the price of slow signing.
+
+\begin{table}[t]\centering\small
+\begin{tabular}{@{}lr@{\qquad}lr@{\qquad}lr@{}}
+\toprule
+Node size $n$ & 16 bytes & FORS trees $k$ & 14 & Public key & 32 bytes\\
+Hypertree height $h$ & 63 & FORS height $a$ & 12 & Signature & 7{,}856 bytes\\
+Layers $d$ & 7 & Winternitz $w$ & 16 & Signatures per key & $2^{64}$\\
+Height per layer $h'$ & 9 & Chains per layer & 35 & NIST category & 1\\
+\bottomrule
+\end{tabular}
+\caption{SLH-DSA-SHA2-128s. The signature has $16 + 14\cdot 13\cdot 16 + 7\cdot(35+9)\cdot 16 = 7{,}856$ bytes.}\label{tab:params}
+\end{table}
+
+\section{Overview}\label{sec:overview}
+
+\paragraph{Keys.} PQ0X knows four kinds of keys (Figure~\ref{fig:overview}).
+\begin{itemize}
+\item One \emph{daily key} per network. It pays and signs messages. All daily keys come from one random seed of 32~bytes, which the owner's device stores encrypted with a passphrase.
+\item Three \emph{backup keys} for the whole address. Each one is 24~words on its own sheet of paper and is never stored on a device.
+\item A \emph{gas account} for each seed. It is an ordinary account, because only such an account can start a transaction. It has no rights in the wallet.
+\item The \emph{creator} of an installation is the ordinary account that installed the contract on a network. It gets the service fee until it names another account for it, and then it has no power left. Whoever gets the fee can change it within fixed limits and pass it on, and nothing else. That can be a PQ0X account.
+\end{itemize}
+The owner also chooses a \emph{security level}. With \emph{Standard} the daily key pays alone. With \emph{High} every payment and message also needs one backup key, which is meant to be used on a second device that is offline.
+
+\begin{figure}[t]\centering
+\begin{tikzpicture}[font=\small,>=Latex,box/.style={draw=ink,rounded corners=3pt,align=center,inner sep=6pt,fill=white,minimum height=14mm}]
+\node[box,fill=pale,minimum width=34mm] (dev) at (0,0) {\textbf{Device}\\daily keys, encrypted\\gas account};
+\node[box,fill=pale,minimum width=34mm] (pap) at (0,-31mm) {\textbf{Paper}, three sheets\\backup keys 1, 2 and 3};
+\node[box,minimum width=32mm] (acc) at (58mm,0) {\textbf{Account}\\51 bytes of code,\\holds the assets};
+\node[box,minimum width=31mm] (ker) at (115mm,0) {\textbf{PQ0X}\\all rules,\\16{,}434 bytes};
+\node[box,minimum width=31mm] (chk) at (115mm,-31mm) {\textbf{Checker}\\SLH-DSA-SHA2-128s,\\3{,}619 bytes};
+\node[box,minimum width=32mm] (sha) at (58mm,-31mm) {\textbf{SHA-256}\\part of the EVM};
+\draw[->,ink] (dev) -- node[above]{payment}node[below,align=center,color=greyish]{sent by the\\gas account} (acc);
+\draw[->,ink] (pap.north east) -- node[sloped,below]{freeze, reset} ($(acc.south west)+(9mm,0)$);
+\draw[->,ink] (acc) -- node[above]{\code{delegatecall}} (ker);
+\draw[->,ink] (ker) -- node[left]{\code{staticcall}} (chk);
+\draw[->,ink] (chk) -- node[above]{about 2{,}125}node[below]{calls} (sha);
+\end{tikzpicture}
+\caption{The parts of PQ0X. Every account forwards its calls to one shared contract, which asks one shared checker. Nobody can change the code of any of them.}\label{fig:overview}
+\end{figure}
+
+\paragraph{A payment, step by step.}
+\begin{enumerate}
+\item The wallet asks a node for the state of the account, and compares the code of all three contracts with the expected hashes.
+\item It lets the node simulate the calls of the payment as if the account made them, and fixes the least gas that each call has to get.
+\item It computes the digest of the payment on the device and shows in words what leaves the account and what it may cost. With the level High one backup phrase signs first, typed on another device. The daily key signs after the owner's consent, when the payment is sent, or at once for a payment that a named account is to send.
+\item The gas account sends the transaction. Another account can do this as well if the terms of the payment allow it.
+\item The contract checks the terms, computes the digest again from its own state, and asks the checker about each signature. Then it moves its counter, so that the same signatures are worth nothing from now on.
+\item It pays a price for the service fee before the first call, if the owner chose one. Before each call it checks that the call approves no more of a token than the account holds, and pays the share of that call if there is one. Then it makes the call.
+\item It pays the gas back to the sender if the terms say so, up to the signed maximum, and logs the digest.
+\end{enumerate}
+
+\paragraph{Adversaries.} We consider someone who can forge signatures of any elliptic curve key whose public key is known, including the gas account's and the creator's; who steals the device and learns its passphrase; who steals one sheet of paper; who submits the owner's transactions and chooses their gas and order; who runs the node that the owner's device asks; the creator; and whoever gets the service fee.
+
+\paragraph{Goals.} Only the keys described above can move assets, change keys or make the account sign (\emph{authorization}). Two backup keys can always replace every other key of an open account, and nobody else can prevent or delay that (\emph{recovery}). Recovery means control of the account. What a thief has moved before is gone. A request that changes the account is valid for one network, one account and one use (\emph{no replay}). A signed message can be checked again until it expires, like any signature. Nobody can stop an account from working or change its rules (\emph{no custody}). A signature reaches no further than what it says: no approval through the functions of Section~\ref{sec:reach} covers more of a token than the account holds when it is given, and no contract that reports decimals can use a signature of the account (\emph{bounded reach}).
+
+\paragraph{Not in scope.} The consensus of the network, the code of tokens and bridges, what other contracts do with permissions that an owner has given them within these limits, and malware on the device that holds the daily key under the level Standard.
+
+\section{The contracts}\label{sec:contracts}
+
+Let $\h$ be Keccak-256, $\enc$ the ABI encoding of Solidity and $c$ the chain identifier. Every digest starts with its own purpose. We write $\langle\ptag{X}\rangle$ for $\h(\text{``\code{PQ0X/0.15/X}''})$.
+
+\subsection{Installation}
+
+The first transaction of a creator on a network creates a \emph{deployer}, a known contract of 69~bytes that offers \code{CREATE2} to everybody~\cite{arachnid}. Its address depends only on the creator's address and the transaction number~0. The deployer then installs PQ0X with \code{CREATE2} and salt~0, and the constructor of PQ0X creates the checker. So the addresses of all three are the same on every network, and they follow from the creator's address and the code. The wallet computes them on the device and compares the code on the network with the expected hash before it uses anything. Nobody else can occupy these addresses, because that would take the creator's first transaction. Once there is a deployer, anybody can install PQ0X through it, and the addresses come out the same. Only the first service fee depends on who does it (Section~\ref{sec:fee}).
+
+\subsection{The address as a commitment}\label{sec:address}
+
+The address of an account commits to three backup public keys $b_1,b_2,b_3$ and to a set of listed networks. For a listed network $c$ the owner fixes the starting state $g_c=(\textit{daily}_c,\textit{guarded}_c)$ and the leaf
+\[ L_c=\h(\enc(\langle\ptag{LEAF}\rangle,c,g_c)). \]
+The leaves stand in a binary tree of depth~256, each one at the position $c$. An empty half has the value~0, two empty halves have an empty parent, and any other node is $\h(x\,\|\,y)$. With the root $T$ of this tree the account's root is
+\[ R=\h(\enc(\langle\ptag{ROOT}\rangle,T,(b_1,b_2,b_3))). \]
+PQ0X creates the account with \code{CREATE2}, with $R$ as the salt and as an argument of the creation code. The account's code is a forwarder of 51~bytes that names PQ0X and nothing else. So the address is a function of $R$ and of the installation, and it is known before anything exists on a network (Figure~\ref{fig:tree}). The daily keys differ from network to network, and $R$ still is the same, because it contains all of them.
+
+\begin{figure}[t]\centering
+\begin{tikzpicture}[font=\small,>=Latex,n/.style={draw=ink,circle,inner sep=1.4pt,minimum size=6mm},e/.style={draw=greyish!60,circle,dashed,inner sep=1pt,minimum size=6mm,text=greyish},l/.style={draw=ink,rounded corners=2pt,fill=pale,inner sep=4pt,align=center}]
+\node[n](t) at (0,0) {$T$};
+\node[n](x) at (-27mm,-11mm) {}; \node[n](y) at (27mm,-11mm) {};
+\node[l](a) at (-43mm,-25mm) {Ethereum (1)\\$L_{1}$}; \node[l](b) at (-12mm,-25mm) {GenesisL1 (29)\\$L_{29}$};
+\node[l](c) at (17mm,-25mm) {Base (8453)\\$L_{8453}$}; \node[e](d) at (39mm,-25mm) {0};
+\draw[ink] (t)--(x) (t)--(y) (x)--(a) (x)--(b) (y)--(c); \draw[greyish,dashed] (y)--(d);
+\node[l](r) at (48mm,0) {$R$}; \node[l](k) at (48mm,12mm) {backup keys $b_1,b_2,b_3$}; \node[l](z) at (82mm,0) {address};
+\draw[->,ink](t)--(r);\draw[->,ink](k)--(r);\draw[->,ink](r)--node[above]{\code{CREATE2}}(z);
+\end{tikzpicture}
+\caption{What an address commits to (the tree is shortened, the real one has 256 levels). A network that is not listed has an empty position, and the same path proves that.}\label{fig:tree}
+\end{figure}
+
+\subsection{Opening an account}
+
+Anybody can pay for opening. For a listed network the caller shows $g_c$, the backup keys and the neighbours on the path. The contract computes $R$ and the address and compares it with its own. No signature is needed, since the address fixes everything. For a network that is not listed the caller shows that the position is empty, and two backup keys sign the starting state. The same function computes both, with an empty leaf in the second case.
+
+The transaction that opens an account carries the whole list of starting states and the creator behind the arguments of the call. The contract ignores this part. It makes it possible to rebuild the wallet from the network, with nothing but the address and two sheets of paper (Section~\ref{sec:papers}).
+
+\subsection{What is signed}
+
+\begin{table}[t]\centering\small
+\begin{tabularx}{\linewidth}{@{}l>{\hsize=.82\hsize}Y>{\hsize=1.18\hsize}Yl@{}}
+\toprule
+Purpose & Signers & Further fields & Valid\\
+\midrule
+\code{OPEN}, network not listed & two of the first backup keys & starting state, deadline & once\\
+\code{SPEND} & daily key, with High one backup key as well & epoch, nonce, hash of all calls, terms & once\\
+\code{MESSAGE} & as for \code{SPEND} & epoch, hash of the message, contract that may use it, deadline & to the deadline\\
+\code{FREEZE} & one backup key & backup nonce, deadline & to the deadline or a reset\\
+\code{RESET} & two backup keys, every new key & backup nonce, all four keys, level, checker, deadline & once\\
+\bottomrule
+\end{tabularx}
+\caption{The requests of an account. A signature is made over $\h(\enc(\langle\text{purpose}\rangle,c,\textit{account},\dots))$, 32~bytes that go into pure SLH-DSA with an empty context. On a network that its address lists, an account opens without a signature, with the starting state that the address commits to and its proof (Section~\ref{sec:address}).}\label{tab:digests}
+\end{table}
+
+Table~\ref{tab:digests} lists all requests. Two counters separate the daily key from the backup keys. The \emph{nonce} moves with every payment. The \emph{backup nonce} moves only when two backup keys act. The \emph{epoch} moves with every change of keys and ends all signatures of the daily key that are still around.
+
+\paragraph{Payments.} A payment is a list of calls that succeeds or fails as a whole. Its terms name a deadline, optionally the only account that may submit it, the highest gas price and the highest amount that the account gives back for gas, and the highest service fee, with the token of a price (Section~\ref{sec:fee}). Three details matter.
+\begin{itemize}
+\item \emph{Gas starvation.} A submitter who offers little gas could make an inner call fail in a contract that hides this failure, and still use up the signature. So every call has a signed minimum of gas. Before each call the contract checks that the minimum is there, under the rule that a call receives at most 63/64 of what is left. Otherwise everything reverts. The data of the call goes to memory before that, so its size takes nothing off the minimum.
+\item \emph{Repayment.} The account pays the submitter for calldata and computation, up to the signed maximum. The contract cannot see the way to its own first line and not the repayment itself, so about 20{,}000~gas of a payment stay with the submitter, 22{,}000 with the level High, more on networks that charge more for the first look at an account, and on rollups the fee for data. A submitter who is repaid has to use the canonical encoding, since otherwise padding would be paid for as well.
+\item \emph{False success.} A call with data to an address without code counts as a failure, and so does a token transfer that returns false.
+\end{itemize}
+
+\subsection{Freezing and resetting}\label{sec:recovery}
+
+\begin{figure}[t]\centering
+\begin{tikzpicture}[font=\small,>=Latex,s/.style={draw=ink,rounded corners=10pt,inner xsep=11pt,inner ysep=7pt,align=center,fill=pale}]
+\node[s](n) at (0,0) {not open};\node[s](a) at (63mm,0) {active\\[-1pt]\footnotesize pays and signs};\node[s](f) at (125mm,0) {frozen\\[-1pt]\footnotesize signs nothing};
+\draw[->,ink](n)--node[above]{anybody, if listed}node[below]{two backup keys, if not}(a);
+\draw[->,ink](a) to[bend left=16]node[above]{one backup key}(f);
+\draw[->,ink](f) to[bend left=16]node[below]{two backup keys}(a);
+\draw[->,ink](a) to[out=120,in=60,looseness=5]node[above]{two backup keys: new keys, level or checker}(a);
+\end{tikzpicture}
+\caption{The states of an account on one network, and who can change them.}\label{fig:states}
+\end{figure}
+
+Figure~\ref{fig:states} shows the states of an account. One backup key freezes it. This signature can be made in advance and kept outside of the safe, because it can do nothing else. Two backup keys set the account to exactly the keys that the request names, and start it again. Every key that is new to the account signs as well, so a mistyped key cannot be installed. A key that was replaced can never come back.
+
+Neither request contains the nonce or the epoch of the daily key. So a thief who holds the daily key cannot invalidate a reset by paying, and since freezing and resetting depend on the backup nonce, a holder of one backup key cannot either. The owner's signatures, made on an offline device, stay good until their deadline, whatever a thief does in the meantime.
+
+Both requests count for one network. After a theft the owner has to freeze and reset every network on which the account is open. On a listed network on which it is not open yet, the stolen daily key is still the starting state, and anybody can open the account there. So the owner has to open it and set a new key before anything is sent to it. The contract cannot know that a key was stolen. The wallet knows where a newer daily key is in use, and marks every network where an older one still counts.
+
+\subsection{Moving to another scheme}\label{sec:migration}
+
+A reset can also name another checker. Then all four keys have to show that they work with it. This is the way out if a fault is found in the checker or in the scheme.
+
+\paragraph{Longer keys.} An account keeps 32~bytes for each key. A public key of SLH-DSA-SHA2-128s has exactly this length and stands there itself. The larger sets of FIPS~205 have public keys of 48 and 64~bytes, and those of lattice schemes are much longer. For them the field holds
+\[ \h(\enc(\langle\ptag{KEY}\rangle,\h(\textit{name of the scheme}),\textit{public key})), \]
+and every signature brings the public key along. The checker compares the hash and then checks the signature. This takes no change of the contract. We tested it with a checker that asks for two signatures by two keys of SLH-DSA-SHA2-128s, so that public keys have 64~bytes. An account moved to it, paid, signed a message, was frozen, and moved back. The checker refused another key, a changed key and a change in either signature.
+
+\paragraph{Size.} Such a move carries two old and four new signatures. With SLH-DSA-SHA2-256s these are 135~kB, and go-ethereum's transaction pool takes at most 128~KiB. A checker that accepts both kinds of keys until a certain day avoids this. The account moves to it with its old keys and then replaces one key at a time. We tested this way as well.
+
+\paragraph{Limits.} The old checker has to accept the two backup signatures for a last time, so the move has to come before the old scheme falls. It counts for one network. Where the account is not open yet, the address still names the first keys and the first checker, so these networks have to be opened and moved too. The network needs an affordable way to check the new scheme. The larger SHA-2 sets use SHA-512, which the EVM does not offer, and wait for a precompile such as EIP-8538~\cite{eip8538}. And the wallet programs have to learn the scheme.
+
+\subsection{Messages}
+
+\code{isValidSignature} accepts a signature that names its deadline and the only contract that may use it, or any contract, as website logins need it. A login from an account that is not open on a listed network carries the opening along as ERC-6492 describes. Not every website can check that: in our test the library viem~2.58 could, and a plain call of ERC-1271 could not. So the wallet asks its owner to open the account first. A token never gets a yes (Section~\ref{sec:reach}).
+
+\subsection{What a signature can reach}\label{sec:reach}
+
+A payment says what it sends, and the wallet shows that before the owner signs. Two other ways would let somebody take tokens later, out of the owner's sight. The contract closes both.
+
+\paragraph{Approvals.} An approval lets another contract take a token from the account later. A call of \code{approve}, of \code{increaseAllowance} or \code{increaseApproval}, which add to an allowance, or of either form of \code{approveAndCall} may cover at most what the account holds of the token at that moment, counted after the calls before it in the same payment. The two that add count the allowance that is there already. Anything larger, also an approval without limit, makes the whole payment revert. The limit holds when an approval is given, and not afterwards: what the spender has not taken stays in the token until it is used up or taken back, and it can then also take tokens that arrive later, up to that amount. So an owner gives an application what it needs and takes the rest back. An approval of nothing always works, so an owner can always take one back. Four functions of some tokens name no amount and give everything, now and later: \code{approve(address)}, \code{authorizeOperator}, \code{setOperator} and \code{setApprovalForAll}. At a token they never work, except to take such a permission back. A contract counts as a token here if it names more than 0~decimals when it is asked with 200{,}000~gas (Section~\ref{sec:fixed}). An NFT, where the second argument of \code{approve} is the number of an item, is not affected, and neither is a token that names no decimals. At a token the contract also refuses an approval with fewer than 68~bytes of data, because an old token reads the missing bytes as zeros, and these can stand for a far larger amount than the bytes show.
+
+\paragraph{Signatures for tokens.} \code{isValidSignature} never says yes to a contract that names more than 0~decimals. Otherwise a signed permit~\cite{eip2612}, or a signed transfer~\cite{eip3009} that USDC accepts from contract accounts since its version 2.2~\cite{usdc22}, could move the account's tokens with a message alone, outside the rules for payments and beyond the limit on approvals. Logins, and orders that other contracts check, work as before. An order is then paid through an approval, which the first rule limits.
+
+\paragraph{Cost.} The checks ask the token for its decimals and its balance. A payment with an approval takes about \approveExtra{}~gas more for that. Other payments only pass the comparison of the function selector.
+
+\paragraph{Left out.} A contract can have functions of its own that let somebody take or borrow something, and nobody can know all of them. The wallet has words for the common ones and shows the bytes of every other call. Approvals that end with each payment would protect more, and would break every application that takes the amount later, such as an order that waits for its price.
+
+\subsection{The service fee}\label{sec:fee}
+
+A service fee is in force from the installation on: 0.1\,\% of what a payment sends, or 1~wL1 for the whole payment. wL1 is L1, the coin of GenesisL1, on other networks. Whoever gets the fee can change it. It can be at most 0.5\,\% of the coins and tokens that a payment sends, or, as a choice of the payer, a fixed price of at most 10~whole units of a token that the fee names on each network, for example USDC. The token has to name 1 to 18~decimals. These limits are constants. A change starts a day after its announcement, also a change of the token. Every payment names the highest fee that its signer accepts, and a payment that pays the price also names its token, so nobody pays in a token that the owner has not seen. On GenesisL1 the contract takes none. A share that cannot be delivered is left out, and its gas is limited, so neither the receiver of the fee nor a token can stop a payment. A price has to arrive.
+
+The constructor sets the first fee and gives it to the creator. It recognizes the creator as the origin of the transaction, whose first contract has the deployer's address. It cannot look at its caller, because that is the deployer, which anybody can use. No other function that changes something looks at the origin. The addresses of wL1 stand in the source, and the constructor asks the one of its network for the decimals before it uses it. Where there is no wL1, the share stands alone. If somebody else than the creator installs PQ0X, there is no fee until the creator names who gets one.
+
+Whoever gets the fee, and nobody else, can announce another fee, and can name another receiver. The two differ in time. A change of the fee concerns those who pay, so it starts a day later. A change of the receiver does not concern them, because they sign the highest fee and not who gets it. So it holds from the next payment on, for the fee in force and for one that is announced. Nobody can undo it, and the receiver before has no say any more. The creator, an ordinary account, is therefore needed only for a short time. If the receiver is a PQ0X account, a post quantum signature stands behind every later change, as a payment whose one call goes to PQ0X. Once there is a receiver there is always one, so the right never falls back to the creator, and the contract refuses the addresses that could never use what they get: its own ones and the tokens of the prices. It does not check what else the receiver is. If nobody has its keys, the fee stays as it is. With the level Standard, whoever steals the daily key of the receiver could give the fee away for good. So the account that gets the fee should have the level High.
+
+PQ0X uses wL1 to lower the service fee: the price is less than the share for every payment that is worth more than 1{,}000~wL1.
+
+Where the two can be compared and the lower one is signed, they act as a share with a ceiling: for a payment of USDC alone, 0.1\,\% or 5~USDC then means at most 5~USDC. The contract does not see to that. It takes the kind of fee that the owner has signed, so for a large payment a share that somebody chooses can be more than the price. When both fees are in the same asset, the wallet page compares the highest amounts that each can come to before the request expires, and by itself takes the lower one. A higher share that is announced to start within that time counts with its higher rate, so the page can choose the price although the share of the moment would be less, and it shows both. The price can be chosen only if its token stays the same until the request expires. The page asks nobody what a coin or a token is worth. In all other cases it takes the share, and the owner can choose the price where it is available. A share of every movement of tokens, measured by the balances before and after each call, was considered and left out. It would make every payment more expensive, tokens that change balances by themselves would confuse it, and an honest exchange of one token for another would pay twice.
+
+\subsection{Fixed amounts of gas}\label{sec:fixed}
+
+The two rules of Section~\ref{sec:reach} and the service fee rest on one question, whether a contract names its decimals. The contract has to limit the gas for it, since anybody can write a contract that answers slowly. How much is enough? On Ethereum 30{,}000~gas would seem plenty: USDC, which stands behind a proxy that looks at its administrator first, needs 9{,}543. But networks set their own prices. On Monad the first look at an account costs 10{,}100~gas in place of 2{,}600, and the first look at a page of its storage 8{,}100 in place of 2{,}100 for one place~\cite{monad}. There USDC takes 35{,}022~gas to name its decimals, as Monad's own node says. So with a limit of 30{,}000 the contract would take USDC on Monad for something that is no token. It would let approvals of any amount through, say yes to signed permits, and take no share.
+
+Such a mistake is hard to see. Tests and altered contracts run at Ethereum's prices, static analyzers and symbolic provers do not count gas at all, and a contract that is installed cannot be changed any more. It shows only if one asks of every constant in the contract on which assumption it rests, and then asks the networks.
+
+So a question gets 200{,}000~gas, and a token that needs more is not recognized. The share of the service fee gets at most 1{,}000{,}000~gas, because some tokens call the one who receives them. For each call the contract keeps 45{,}000~gas back, which covers the most expensive one at Monad's prices, 44{,}100. A submitter who gives too little gas cannot make use of these limits: a question that ran out of gas leaves about a 64th of it for each contract that it went through, 6{,}300 behind a proxy, and the call that follows needs more than 47{,}000, so the whole payment fails. Part of the tests run at the prices of Monad and of Polygon, where the first look at a place of storage costs 5{,}460. An amount of gas that is written into a contract is an assumption about every network on which it will ever run, and about their future.
+
+\section{Checking SLH-DSA in the EVM}\label{sec:verifier}
+
+\subsection{A cost model}
+
+All hash functions of SLH-DSA-SHA2-128s are SHA-256, cut to 16~bytes. The EVM offers SHA-256 as a whole and not its compression function. So a verifier makes one call for each hash, and the number of calls is a lower bound for its work.
+
+One signature takes 14 leaves, 168 nodes and one compression of the roots in FORS. Each of the seven layers takes 9 nodes and one compression of the 35 chain ends, and its chains take some number $S_i$ of steps. The message digest takes two hashes. With $S=\sum S_i$ these are $S+255$ calls. A warm call costs 100~gas. The inputs of chain steps, leaves and nodes have 102 or 118~bytes, so each of these hashes costs 108~gas. The compressions have 310 and 646~bytes and cost 180 and 312~gas, the two hashes of the digest 96 each. Together the calls cost
+\begin{equation}\label{eq:model} 100\,(S+255) + 108\,(S+245) + 180 + 7\cdot 312 + 192 \;=\; 208\,S + 54{,}516 .\end{equation}
+
+\subsection{The distribution of the chain steps}
+
+In each layer 32 digits of four bits come from a node of 16~bytes, and three more digits encode the checksum $C=\sum_{j=1}^{32}(15-d_j)$. Checking a chain with digit $d$ takes $15-d$ steps, so the layer takes $S_i=C+\sum_{j=1}^{3}(15-c_j)$ steps, where $c_1c_2c_3$ are the hexadecimal digits of $C$. We treat the nodes as uniform and independent, as outputs of a hash function. Then the distribution of $S_i$ is a finite sum that can be computed exactly:
+\[ \mathbb{E}[S_i]=267.12,\quad \sigma(S_i)=30.25,\quad 45\le S_i\le 510,\qquad \mathbb{E}[S]=1{,}869.86,\quad \sigma(S)=80.03 . \]
+$S_i$ is always a multiple of~15, because $C$ and the sum of its hexadecimal digits agree modulo~15. With $\mathbb{E}[S]$ the calls of Equation~\eqref{eq:model} cost 443{,}447~gas. $S$ can be anything from 315 to 3{,}570, but 99.9\,\% of all signatures lie between 1{,}635 and 2{,}130. The highest value gives 3{,}825 calls, the same ceiling that the authors of EIP-8538~\cite{eip8538} give. The number of steps depends on randomness that the signer mixes into the digest, so nobody else can choose it. Whoever sends a worthless signature with many steps pays for them.
+
+\subsection{The implementation}
+
+The checker follows Algorithms 20 and~24 of FIPS~205 in 3{,}619~bytes of runtime code, almost all of it inline assembly. It reads the signature in place. The address structure that each hash contains is one 32-byte word, so a step of a chain is one memory write and one call, whose output lands where the next step reads its input. The low 16~bytes of each output fall beyond the 102~bytes that are hashed. Chains are unrolled in blocks of eight, four, two and one. A step takes about 265~gas, of which 208 are the call and the hash.
+
+The checker takes any message and context, also in the internal form that NIST's tests use, and answers through ERC-7913~\cite{erc7913}. It has no storage, no owner and no calls but those to the SHA-256 contract. A call that fails makes the signature invalid.
+
+\section{The client}\label{sec:client}
+
+The wallet is one HTML file without a server. It contains its own implementations of Keccak-256, SHA-256, SHAKE256, scrypt, SLH-DSA and secp256k1, loads nothing from other places, and its content security policy allows exactly one script by its hash. Its only connections are the nodes of the networks that the owner uses and, after a press on a button, two public lists of prices and networks. A command line program in Python with the same files and formats was written separately. The two check each other (Section~\ref{sec:evaluation}). Figure~\ref{fig:page} shows the page.
+
+\begin{figure}[t]\centering
+\newcommand{\phone}[1]{\begin{tikzpicture}\begin{scope}\clip[rounded corners=7pt] (0,0) rectangle (.305\linewidth,.61\linewidth);\node[anchor=south west,inner sep=0] at (0,0) {\includegraphics[width=.305\linewidth]{data/#1.jpg}};\end{scope}\draw[greyish!45,rounded corners=7pt] (0,0) rectangle (.305\linewidth,.61\linewidth);\end{tikzpicture}}%
+\phone{home}\hfill\phone{review}\hfill\phone{receive}
+\caption{The wallet page on a phone, in front of a local test chain. Left: the home screen. Middle: what the owner sees before signing an exchange (Section~\ref{sec:swaps}). Right: no address to receive with, as long as the wallet could be lost (see below).}\label{fig:page}
+\end{figure}
+
+\paragraph{Keys on the device.} The daily key of network $c$ is made from 48~bytes of $\mathrm{SHAKE256}$ over a tag, the seed and $c$. The gas account's key comes from the same seed through another tag, so one encrypted file holds both, and whoever breaks the gas account's elliptic curve key learns nothing about the seed. The seed is encrypted with the passphrase through scrypt~\cite{scrypt} ($N=2^{17}$, $r=8$, $p=1$) and authenticated with HMAC-SHA-256. The program offers a passphrase of seven random words, which is 77~bits.
+
+\paragraph{Offline signing.}\label{sec:offline} A request is a file with all signed fields. The device that signs computes the digest from the fields and shows what the same fields mean, so a file that was changed on the way cannot say one thing and do another. An offline device signs only for wallets whose public file it has, because otherwise it could not know whether the keys in the request are the owner's.
+
+\paragraph{What the papers can do.}\label{sec:papers} The three sheets hold the backup keys. They do not determine the address, because the address also contains the first daily keys. Two sheets can restore a wallet only together with the list of starting states. That list is in the wallet file, and it is in the transaction that opened the account for the first time. Finding it takes a node that still has the old block. The public nodes of some networks forget old blocks within hours, so the wallet asks a second node for them, and where none remembers, most explorers still name the transaction. Before that transaction exists the file is essential: whoever loses every copy of it loses the address. A lost passphrase is not as bad, because the public part of the file is enough to open the account, and two sheets can then set a new daily key. So the wallet shows the address for receiving only after the first opening, or after the owner has shown the saved file to the wallet. An owner should therefore keep the three sheets and, in another place, a copy of the wallet file, and should restore the wallet once on a clean device before anything of value is sent to it.
+
+Getting the wallet back is not the same as getting its records back. The keys give control at once, and the network knows the balances. The list of tokens and the history are on the device. So the backup file names the contracts of the tokens in the list, by address alone. Otherwise a restored wallet would show an empty list although all its tokens are there. The history comes from the network in pieces, and the page says from which block on it has it.
+
+\subsection{Exchanging tokens}\label{sec:swaps}
+
+The wallet page exchanges tokens through routers that others have installed: Uniswap's Universal Router~\cite{uniswaprouter} with pools of its versions 2, 3 and 4, the one of PancakeSwap, and the one of Aerodrome. The usual way to do this is an approval, with which the router takes the tokens. Often it is an unlimited one, so that it has to be given only once, and then it outlives the exchange. The contract does not allow that (Section~\ref{sec:reach}). The page uses another way that these routers offer. One payment has two calls: a plain transfer of the tokens to the router, and the order to exchange what the router holds and to send the result back to the one who called. Coins go with the call itself. So nobody gets a permission, and if less than the signed minimum would come out, the whole payment fails, the transfer included.
+
+The page asks the exchanges' own quoter contracts through the network's node, for a direct pool and for ways through one other token, at one exchange at a time and in a fixed list of fee tiers. It takes the route that gives the most among these, but prefers a direct pool: a way through another token costs more gas for its second pool, so it has to give more than 0.05\,\% more. Another exchange, or a route that it does not try, may give more than both. A node that lies can make it propose a bad price, and cannot make the router pay out less than the minimum that the owner has signed. Between the quote and the block others can trade first, up to the slippage that the owner accepts.
+
+What the owner signs is bytes. So the review does not repeat what the form said. It decodes the calls again, and shows an exchange only if they have exactly the form that the page makes: the transfer goes to the router, each step takes what the one before gave, and the last one pays this account. Everything else is shown call by call. The Python program decodes the same calls independently, and prints the same words. The service fee needs no rule of its own. The contract takes its share of the transfer or of the coins, once, and the result comes in from outside and is not charged.
+
+\section{Security}\label{sec:security}
+
+\paragraph{Assumptions.} SLH-DSA-SHA2-128s is existentially unforgeable under chosen messages. Keccak-256 is collision resistant, and second preimage resistant when it is cut to 160~bits. The network executes the EVM correctly and includes valid transactions in the end. The compiler has translated the contract correctly.
+
+\begin{claim}[Authorization] Once an account is open, it makes calls and writes to its own storage only through \code{execute}, \code{freeze} and \code{reset}, and each of them needs valid signatures over the values in Table~\ref{tab:digests}.\end{claim}
+\noindent\emph{Argument.} The account's code is a forwarder to PQ0X, and PQ0X has no other function that writes to an account's storage or calls out of it after \code{initialize}, which can run only once and only for the state that the address commits to. \code{simulate} always reverts. The digest of every request starts with a purpose that differs between requests. Whoever makes the account accept values that its keys have not signed has either forged an SLH-DSA signature or found two different inputs of Keccak-256 with the same output. Before an account is open, its address fixes its keys, and other keys for the same address would be a second preimage. The claim concerns what the account itself does: a token can still move what it holds for the account through an allowance that the account has given before (Section~\ref{sec:reach}).
+
+\begin{claim}[No replay] A signature is good for one network and one account, and each payment, freeze and reset works at most once.\end{claim}
+\noindent\emph{Argument.} Every digest contains the chain identifier and the account. A payment moves the nonce, and a change of keys moves the epoch and the backup nonce. A frozen account refuses a second freeze, and the reset that ends the freeze moves the backup nonce. Messages have no counter and are valid until their deadline, for one named contract if the signer chooses that.
+
+\begin{claim}[Recovery] On a network on which the account is open, whoever holds the daily key, or one backup key, cannot prevent or delay a reset that two other backup keys have signed.\end{claim}
+\noindent\emph{Argument.} \code{reset} depends on the backup nonce, the current backup keys, a deadline and the checker. All of them change only through another \code{reset}. A holder of one backup key can freeze, and that does not stop a reset. The claim is about control and not about assets: with the level Standard a holder of the daily key can pay until the account is frozen, and nothing brings back what has left by then.
+
+\begin{claim}[No custody] Neither the creator nor whoever gets the service fee can move assets, change or freeze accounts, or make a payment cost more than its signer has accepted.\end{claim}
+\noindent\emph{Argument.} Both appear only in the constructor and in two functions, which write into PQ0X's own storage: one stores another fee, within constant limits and with a delay of a day, and the other who gets it. Each payment compares the fee with the highest one in its signed terms, and a price with the token that its signer named, and reverts if they differ or the fee is higher.
+
+\begin{claim}[Bounded reach] Through \code{execute}, an open account never approves more of a token than it holds at the moment of the approval, by any of the nine functions of Section~\ref{sec:reach}. \code{isValidSignature} never says yes to a contract that reports more than 0~decimals.\end{claim}
+\noindent\emph{Argument.} \code{execute} and \code{simulate} check every call before it is made and revert on a larger approval, after the calls before it have changed the balance. \code{isValidSignature} asks its caller for its decimals before it looks at the signature. Here a token is a contract that names more than 0~decimals within 200{,}000~gas, as Sections~\ref{sec:reach} and~\ref{sec:fixed} say. ERC-20 makes \code{decimals} optional, so a token without it is outside the claim, and the claim relies on the token to report its balance and allowance truthfully. It says nothing about tokens with other functions for approvals, or about what a token does with its own records, and nothing about what is left of an allowance later, which the account no longer controls.
+
+\subsection{Machine-checked statements}\label{sec:proofs}
+
+We checked the claims with Halmos~\cite{halmos}, a symbolic prover that runs the compiled contract with unknown values and looks for any that breaks a statement. Table~\ref{tab:proofs} has the \proofCount{}~statements. All of them were proved for the contract as it is. The one that two backup keys are needed to set new keys went through 57{,}496~paths in 68~minutes, and the 18 others took five minutes together. In the place of the checker stands a contract that accepts a signature exactly if the statement has given the attacker that key. So they are about the rules of the wallet and say nothing about SLH-DSA or its verifier.
+
+\begin{table}[t]\centering\small
+\begin{tabularx}{\linewidth}{@{}>{\hsize=.62\hsize}Y>{\hsize=1.38\hsize}Y@{}}
+\toprule
+Whoever holds & \\
+\midrule
+all three backup keys (two statements, one for each level) & makes no payment without the daily key\\
+the daily key, level High & makes no payment without a backup key\\
+the daily key and one backup key, level High & makes a payment only with the number of that backup key\\
+the daily key & cannot freeze the account\\
+one backup key & can freeze the account and change nothing else\\
+the daily key and one backup key & cannot set new keys, and once the account is frozen neither pays nor signs a message (two statements)\\
+two backup keys & sets four different keys, none of them zero, and exactly the ones that were signed, and never one that was replaced before (two statements)\\
+no key & changes nothing in an account, through any function\\
+no key, or the service fee & changes nothing in PQ0X itself, except as the one who gets the fee, and then either the coming fee, within the limits and a day later, or the receiver, and never both; the price stays within 10 units of a token with 1 to 18~decimals; the first fee is the one that this paper names; without the creator there is none; and nobody can set one on GenesisL1 (five statements)\\
+the daily key & pays, for a payment of coins, at most what it sends, the share and the signed repayment\\
+the daily key & lets nobody take more of a token than the account holds, by any of the nine functions\\
+all keys & never gets a yes for a token\\
+\bottomrule
+\end{tabularx}
+\caption{What the prover confirms, for all callers, amounts, numbers and times within the bounds given in the text.}\label{tab:proofs}
+\end{table}
+
+The bounds are these. A payment has one call, data of any length is tried with 0 and with 65~bytes, and lists have one entry. The prover does not count gas, so the matters of Section~\ref{sec:fixed} are outside of what it sees. Three more statements say that the right keys do not work. They have to fail, and they do, which shows that the attacker of the proofs is not powerless for another reason. We wrote the statements ourselves, so they can miss what we have not thought of.
+
+To look further than one payment at a time, a random test does everything that can happen to an account in any order, with every signature that was ever made in everybody's hands, and compares the account with a model after each step. Three million steps showed no difference. To see whether this test would notice a mistake, we put 31~faults into the contract, one at a time, among them a payment that does not use up its number, a replaced key that comes back and a creator who can take the fee back. It noticed all of them. The checker itself refused each of the 62{,}848~variants of a signature that differ from a good one in a single bit, and the same for every bit of three keys and three messages.
+
+\subsection{Against a quantum computer}
+
+\begin{table}[t]\centering\small
+\begin{tabularx}{\linewidth}{@{}lcY@{}}
+\toprule
+Part & Post quantum & Why\\
+\midrule
+Payments, messages, changes of keys & yes & SLH-DSA-SHA2-128s, category~1\\
+Phrases on paper & yes & 256 random bits each\\
+Stored keys & as the passphrase & Grover's search over 77~bits has about $2^{38}$ rounds, each with all of scrypt and 128~MB in superposition, about $2^{61}$ steps of Salsa20/8 one after the other\\
+Address & yes & finding other keys for a given address takes about $2^{80}$ sequential evaluations with Grover's search\\
+Gas account, creator & \textbf{no} & ordinary accounts, without rights over a wallet\\
+The service fee, and the right to change it & as its holder & a PQ0X account that gets the fee changes it with its own signature, and the creator has no say then\\
+Consensus of the network & \textbf{no} & validators sign with elliptic curves\\
+Tokens, bridges, applications & \textbf{depends} & a token whose administrator uses an elliptic curve key is as strong as that key\\
+\bottomrule
+\end{tabularx}
+\caption{What a quantum computer could and could not attack.}\label{tab:quantum}
+\end{table}
+
+Table~\ref{tab:quantum} sums up what is protected. Two remarks on the address. First, 160~bits are a property of the EVM. For a \emph{given} address, finding another set of keys is harder than finding an AES-128 key. Second, whoever \emph{makes} an address can look for two different sets with the same address, which takes about $2^{80}$ classical evaluations, and fewer with quantum algorithms for collisions~\cite{collisions}. This cannot hurt the owner of a wallet. It matters only to someone who trusts a set of keys that another person shows for an address.
+
+An adversary who can forge the signatures of validators can rewrite the history of a network, and then no wallet helps. A post quantum account protects from adversaries who can forge single keys, which is the cheaper attack as long as a network has many validators. It also makes the owner independent of the day on which a network migrates.
+
+\subsection{What a thief can do}
+
+With a stolen \emph{daily key} a thief pays until the owner freezes the account with one sheet of paper. With the level High, the daily key alone is worth nothing. This holds as long as the backup phrase is typed on another device, one that is offline and that the thief does not control. Typed on the same device, it gives malware there both keys. \emph{One sheet} is enough to freeze the account again and again, until the owner replaces this key with the other two. \emph{Two sheets} are enough to take the account. The loss of any single key is harmless. Freezing stops new payments and signatures of the account. It does not change what token contracts have on record, so an allowance that the account gave before stays in force, also one that a thief has set up. Such an allowance is never larger than what the account held when it was given (Section~\ref{sec:reach}).
+
+\subsection{Limits of the implementation}
+
+The signers are not constant-time, and JavaScript cannot guarantee that secrets leave the memory. Whoever controls the website or the browser can change the program, so the wallet can be saved and checked by its hash. A dishonest node cannot sign, but it can hide payments or show wrong balances. The pages were tested in Chrome and in the engine of Safari, and not on real phones. The code has not been audited.
+
+\section{Evaluation}\label{sec:evaluation}
+
+\subsection{Method}\label{sec:method}
+
+All measurements of this section are ours. The makers of one of the four contracts in Section~\ref{sec:checkgas} made the comparison, and the authors of the other three had no part in it. The scripts, the inputs and the results come with this paper (Appendix~\ref{app:repeat}).
+
+\paragraph{How the contracts were built.} Table~\ref{tab:builds} has the settings. Every contract kept the optimizer settings of its own project, and nothing was tuned for the comparison. We compiled all of them with Solidity 0.8.26, the version of PQ0X. Two of the projects ask for 0.8.28, so we checked what that changes. The authors of Glaux have published the gas of their own build for \glauxOwnAll{} inputs. For the \glauxOwnFull{} that are checked to the end our build takes \glauxOwn{}~gas more, the same for each. For Qloak one input with its gas is published, and there our build takes \qloakOwn{}~gas more. Both are below one hundredth of a percent. PQ0X is compiled without the three optimizer steps that two known faults of this compiler concern.
+
+\begin{table}[t]\centering\small
+\begin{tabularx}{\linewidth}{@{}lllcl>{\raggedright\arraybackslash}X@{}}
+\toprule
+Contract & Version & Optimizer & Via IR & EVM version & What we changed\\
+\midrule
+PQ0X & 0.15 & 200 runs & yes & Paris & nothing\\
+Glaux~\cite{glaux} & 21f7cfa & 10{,}000 runs & no & Cancun & its source names 0.8.28 and its settings Prague, which 0.8.26 does not know\\
+Qloak~\cite{qloak} & d93cab9 & 10{,}000 runs & no & Shanghai & a library, called through the contract that its own tests use. Its settings name 0.8.28\\
+Sobol~\cite{sobol} & 868d1d1 & 200 runs & yes & Cancun & nothing\\
+\bottomrule
+\end{tabularx}
+\caption{How the four contracts of Table~\ref{tab:verifiers} were built, all with Solidity 0.8.26. The versions of the others are their newest commits on 20~December 2026.}\label{tab:builds}
+\end{table}
+
+\paragraph{The signatures.} There are 1{,}000, each one by another key over another message of 32~bytes, in the pure mode with an empty context. Keys and messages are hashes of the numbers 0 to 999. The signer adds fresh randomness to each signature, as FIPS~205 recommends, so nobody can make the same ones again, and the file with them belongs to the archive. All 1{,}000 went through all four contracts, and none was left out. The archive holds the results of every signature. For every row of Tables~\ref{tab:operations} and~\ref{tab:swaps} it has what the receipts said, and for each exchange also its way through the pools.
+
+\paragraph{Gas of a check.} We count what the call to a checker uses itself, with the decoding of its arguments. The 21{,}000~gas of a transaction, its calldata and the cost of the call are not in it, and they are nearly the same for all four. The numbers come from py-evm~0.12.1b1 under the rules of Cancun. Gas is counted and not timed, so a second run gives the same numbers. To see whether they depend on the program or on newer rules, we repeated all 4{,}000 checks in revm (anvil~1.7.1) under the rules of Osaka. Every one used exactly the same gas. The averages still depend on the sample, so we give their standard errors, and since every signature went through all four contracts, we compare them in pairs.
+
+\paragraph{Gas of a transaction.} Reserving a network and installing PQ0X happen once, and take the same gas every time, so these two rows of Table~\ref{tab:operations} are single transactions. Every other row is the mean of three transactions by different accounts. The first payment of an account, which costs 17{,}100~gas more because it writes a counter for the first time, is left out. The table has two figures for each operation. The \emph{observed} one is the mean of what the three transactions used. It depends on their signatures: in the sample of Section~\ref{sec:checkgas} the checks went from \pqBelowMost\,\% below the mean to \pqAboveMost\,\% above it. For the \emph{normalized} one we took the checks off, which leaves a part that is constant up to a few hundred gas, and put the mean of the model in Section~\ref{sec:checkgas} back for each check. The text uses the normalized figures.
+
+\paragraph{Changed contracts.} To see whether the tests would notice a mistake, we removed or altered the checks and state changes of the contract one at a time, \mutAll{}~times, and ran the tests of the part that was changed against each such contract. All of this was done with the contract as it is. We made the list of changes by going through the code, partly with a script that takes each condition out, and not with a standard tool. The list with the result of each one is in the archive.
+
+\subsection{Checking a signature}\label{sec:checkgas}
+
+\begin{figure}[t]\centering
+\begin{tikzpicture}
+\begin{axis}[name=dist,width=.47\linewidth,height=56mm,xlabel={chain steps $S$},ylabel={share of signatures},ymin=0,xmin=1590,xmax=2220,ytick={0,.05,.1,.15,.2},yticklabel style={/pgf/number format/fixed,font=\footnotesize},xticklabel style={font=\footnotesize,/pgf/number format/1000 sep={{,}}},label style={font=\small},axis lines=left,ybar interval=1,x tick label as interval=false,xtick={1600,1800,2000,2200},scaled y ticks=false,enlargelimits=false,grid=none]
+\addplot[fill=sky!45,draw=white] table[x=s,y=share,col sep=comma]{data/hist.csv};
+\addplot[sharp plot,ink,thick] table[x=s,y=model,col sep=comma]{data/model.csv};
+\end{axis}
+\begin{axis}[at={($(dist.east)+(19mm,0)$)},anchor=west,width=.47\linewidth,height=56mm,xlabel={chain steps $S$},ylabel={gas (thousands)},xmin=1640,xmax=2290,ymin=650,ymax=1230,xtick={1700,1900,2100},clip=false,yticklabel style={font=\footnotesize,/pgf/number format/1000 sep={{,}}},xticklabel style={font=\footnotesize,/pgf/number format/1000 sep={{,}}},label style={font=\small},axis lines=left]
+\addplot[only marks,mark=*,mark size=.8pt,greyish] table[x=s,y=sobol,col sep=comma]{data/points.csv};
+\addplot[only marks,mark=*,mark size=.8pt,amber] table[x=s,y=qloak,col sep=comma]{data/points.csv};
+\addplot[only marks,mark=*,mark size=.8pt,sky] table[x=s,y=glaux,col sep=comma]{data/points.csv};
+\addplot[only marks,mark=*,mark size=.8pt,ink] table[x=s,y=pq,col sep=comma]{data/points.csv};
+\node[anchor=south east,font=\footnotesize,text=greyish] at (axis cs:1960,1105) {Sobol};
+\node[anchor=south east,font=\footnotesize,text=amber] at (axis cs:1960,878) {Qloak};
+\node[anchor=north west,font=\footnotesize,text=sky] at (axis cs:2205,925) {Glaux};
+\node[anchor=north west,font=\footnotesize,text=ink] at (axis cs:1935,762) {PQ0X};
+\end{axis}
+\end{tikzpicture}
+\caption{Left: the number of chain steps in 1{,}000 signatures (bars) and its exact distribution (line), in classes of 45~steps. Right: gas of four verifiers for the same signatures, every fourth one shown.}\label{fig:gas}
+\end{figure}
+
+Figure~\ref{fig:gas} compares the model with the measurement. In the sample $S$ has the mean \sampleMean{} and the standard deviation \sampleSd{}. The gas of our checker is linear in $S$,
+\[ \textit{gas}=\pqA+\pqB\,S\qquad (R^2=\pqR,\ \text{standard deviation of the rest } \pqRes), \]
+so one check costs \pqMean{}~gas at $\mathbb{E}[S]$. The mean of the sample is \pqSample{}, with a standard error of \pqError{}, so the two agree. The lowest value was \pqMin{} and the highest \pqMax{}. Of the 1{,}000 values \pqFarBelow{} are more than 5\,\% below \pqMean{} and \pqFarAbove{} more than 5\,\% above it, so the mean alone is no gas limit. The calls of Equation~\eqref{eq:model} are 58.7\,\% of the mean. The rest is arithmetic, memory and the calls' own overhead.
+
+\begin{table}[t]\centering\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+ & Code & Fixed & Per & Mean at & Mean of & \multicolumn{2}{c}{More than PQ0X,}\\
+Verifier & (bytes) & part & step & $\mathbb{E}[S]$ & the sample & \multicolumn{2}{c}{in pairs}\\
+\midrule
+PQ0X & 3{,}619 & \pqA & \pqB & \pqMean & \pqSample\,$\pm$\,\pqError & & \\
+Glaux & 2{,}058 & \glauxA & \glauxB & \glauxMean & \glauxSample\,$\pm$\,\glauxError & \diffGlaux\,$\pm$\,\diffErrorGlaux & \moreGlaux\,\%\\
+Qloak & 4{,}373 & \qloakA & \qloakB & \qloakMean & \qloakSample\,$\pm$\,\qloakError & \diffQloak\,$\pm$\,\diffErrorQloak & \moreQloak\,\%\\
+Sobol & 1{,}910 & \sobolA & \sobolB & \sobolMean & \sobolSample\,$\pm$\,\sobolError & \diffSobol\,$\pm$\,\diffErrorSobol & \moreSobol\,\%\\
+\bottomrule
+\end{tabular}
+\caption{Gas of four contracts that check SLH-DSA-SHA2-128s, for the same 1{,}000 signatures and built as in Table~\ref{tab:builds}. What follows $\pm$ is the standard error. Every contract accepted all 1{,}000 signatures and refused all 50 that we had changed in one bit. The authors give figures for other inputs: 758{,}525 to 880{,}420~gas for Glaux, and 827{,}447 on average for Qloak.}\label{tab:verifiers}
+\end{table}
+
+Table~\ref{tab:verifiers} has the same measurement for three other public contracts. All four agree on every input. In these builds PQ0X took less gas than each of the others for every single signature, and the smallest difference was \leastDiff{}~gas. They differ in the price of a step, which is where the cost lies, and PQ0X pays for its cheaper steps with more code than two of them.
+
+\subsection{Using the wallet}
+
+\begin{table}[t]\centering\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & & Without & \multicolumn{2}{c@{}}{With the checks}\\
+Operation & Checks & them & observed & normalized\\
+\midrule
+Reserve a network (once per network and creator) & 0 & \reserve & \reserve & \reserve\\
+Install PQ0X (once per network and creator) & 0 & \install & \install & \install\\
+\midrule
+Open an account, listed network & 0 & \openRest & \openSeen & \openGas\\
+Open an account, other network & 2 & \unlistedRest & \unlistedSeen & \unlistedGas\\
+Send coins & 1 & \coinsRest & \coinsSeen & \coinsGas\\
+Send coins, and the account pays the gas back & 1 & \coinsBackRest & \coinsBackSeen & \coinsBackGas\\
+Send a token & 1 & \tokenRest & \tokenSeen & \tokenGas\\
+Send coins, level High & 2 & \highRest & \highSeen & \highGas\\
+Freeze & 1 & \freezeRest & \freezeSeen & \freezeGas\\
+Start again with the same keys & 2 & \unfreezeRest & \unfreezeSeen & \unfreezeGas\\
+Set a new daily key & 3 & \dailyRest & \dailySeen & \dailyGas\\
+Move to another checker & 6 & \checkerRest & \checkerSeen & \checkerGas\\
+Announce another service fee, as its receiver & 1 & \changeRest & \changeSeen & \changeGas\\
+Name another receiver of the fee, as its receiver & 1 & \passRest & \passSeen & \passGas\\
+\bottomrule
+\end{tabular}
+\caption{Gas of whole transactions. The first two are single transactions, the others means of three. Coins and tokens go to an address that has some already. PQ0X is installed by the creator here, with a price in wL1. Without a price that takes \installNoPrice{}~gas, and without a fee \installNoFee. Naming another receiver of the fee takes the creator \nameReceiver{}~gas once on each network. A service fee adds about \feeExtra{}~gas to a payment as a share, and about \priceExtra{} to a payment of a token that pays the price instead.}\label{tab:operations}
+\end{table}
+
+Table~\ref{tab:operations} shows whole transactions. A payment of coins has 8{,}644~bytes of calldata, nearly all of it the signature. Its gas consists of 21{,}000 for the transaction, about 129{,}000 for calldata, about 756{,}000 for the check and about 38{,}000 for the rules of the wallet and the transfer itself. If the account pays the gas back to the sender, as it does for the wallet's own gas account, the contract also has to compare and count the calldata and to make one more transfer. That takes about \backExtra. The sender gets all of it back but about 20{,}000~gas, and 22{,}000 with the level High (Section~\ref{sec:contracts}). The minimum price for calldata that Ethereum introduced with EIP-7623~\cite{eip7623} does not apply, because the computation costs more, and neither would the higher one that is planned~\cite{eip7976}. On rollups a fee for data comes on top, which the account does not pay back.
+
+\begin{table}[t]\centering\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & & Without & \multicolumn{2}{c@{}}{With the checks}\\
+Exchange & Checks & them & observed & normalized\\
+\midrule
+Uniswap v2, one pair & 1 & \swVtwoRest & \swVtwoSeen & \swVtwoGas\\
+Uniswap v3, one pool & 1 & \swVthreeRest & \swVthreeSeen & \swVthreeGas\\
+the same, and the price is paid as the fee & 1 & \swPriceRest & \swPriceSeen & \swPriceGas\\
+the same, level High & 2 & \swHighRest & \swHighSeen & \swHighGas\\
+Uniswap v4, one pool & 1 & \swVfourRest & \swVfourSeen & \swVfourGas\\
+Uniswap v4, two pools & 1 & \swVfourTwoRest & \swVfourTwoSeen & \swVfourTwoGas\\
+PancakeSwap v3, two pools & 1 & \swPancakeRest & \swPancakeSeen & \swPancakeGas\\
+Aerodrome, one concentrated pool & 1 & \swAeroRest & \swAeroSeen & \swAeroGas\\
+Aerodrome, a volatile and a concentrated pool & 1 & \swAeroMixedRest & \swAeroMixedSeen & \swAeroMixedGas\\
+Aerodrome, two concentrated pools & 1 & \swAeroTwoRest & \swAeroTwoSeen & \swAeroTwoGas\\
+\midrule
+For comparison: a token is sent, no fee & 1 & \tokenBackRest & \tokenBackSeen & \tokenBackGas\\
+\bottomrule
+\end{tabular}
+\caption{Gas of exchanging one token for another in one payment, on a local chain with the exchanges' own contracts, as means of three. A service fee of 0.1\,\% is taken, or the price of one token where it says so, and the account pays the gas back. Each account had exchanged the same way once before, every account began with the same pools, and the three of a row took the same way through them.}\label{tab:swaps}
+\end{table}
+
+Table~\ref{tab:swaps} has the exchanges of Section~\ref{sec:swaps}. The routers, pools and quoters are the published ones, compiled with the settings of their projects, and the pools hold what we put in. The rows differ in the direction, the tokens and the pools, so they show the order of size and do not rank the exchanges. The last two have the same tokens and the same amount: the first of them is what the page chose among all pools, and for the second we left out the pools of Aerodrome's older kind. Compared with a transfer of a token whose gas is paid back, the last row, the \swOneCheck{} exchanges with one check of a signature add between \swLeastExtra{} and \swMostExtra~gas, service fee included. The level High takes a second check: there the exchange through one pool of Uniswap v3 costs \swHighExtra~gas more than with one. The first exchange that an account makes, or the first time that it receives a token, costs more, because these write to new storage. These exchanges were made on a local chain, and we do not claim that this way is cheaper than others.
+
+An ordinary transfer costs 21{,}000~gas. So a payment from PQ0X costs about \timesTransfer~times as much. At the price of 56.25~gwei that GenesisL1 had on 18~December 2026 it would have been \coinsPrice~L1.
+
+Signing takes \signPage~s in the wallet page and \signProgram~s in the Python program. These are medians of 50~signatures on one core of a server (Intel Xeon, 2.1~GHz) with Chrome~158 and Python~3.13. In the page a check takes \checkPage~ms and a new key a tenth of a second. Its scrypt takes half a second, \scryptMs~ms as the median of ten runs. The whole time to unlock the wallet was not measured.
+
+\subsection{Correctness}
+
+The signers in Python and JavaScript make the same 10~key pairs and 28~signatures as NIST's sample data for this parameter set in the pure and the internal mode, and all implementations, the contract included, give the right answer for 56~signatures to check: NIST's 28~samples for checking, 4~good and 24~bad ones~\cite{acvp}, and the 28~signatures of the samples for signing, which are good. This is a comparison and no validation by NIST. The contract and an independent library, noble-post-quantum~\cite{noble}, agree on 120~random signatures.
+
+The contract also hashes what the standard says, and nothing else. We wrote down Algorithms 8, 11, 13, 17, 20 and~24 of FIPS~205 once more, step by step and without the code of the signers, and recorded every input that the contract gives to SHA-256. For the 1{,}000~signatures of Section~\ref{sec:checkgas}, and for 50 of them with one bit changed, the two lists of \inputsHashes{}~inputs are the same, in the same order. A test in the source code repeats this for two good signatures and four other inputs, and also watches the memory: the contract writes to none that is not its own.
+
+The public source code has \testCount{}~tests. They run the contract and the programs on local chains, with real signatures. They include theft and loss of each key, replay on other networks and accounts, changed requests, re-entry, gas starvation, refused repayments, faulty checkers, approvals beyond the balance, permissions without an amount, short approvals, permits and signed transfers of tokens, a price in a token that the payer did not sign, exchanges through the published contracts of Uniswap, PancakeSwap and Aerodrome, and the contract at the prices of Monad and Polygon. Of the \mutAll{} changed contracts (Section~\ref{sec:method}) the tests noticed \mutSeen{}. We looked at the \mutMissed{} others one by one. In \mutSecond{} of them a second check does the same work, in \mutNever{} the case cannot occur, \mutCost{} only change the cost, and one matters only under future gas rules, which were tested separately.
+
+All of this is our own work. PQ0X~0.15 has not been audited yet.
+
+\subsection{The nodes of real networks}\label{sec:public}
+
+The contract has also run on the nodes of all 11~networks of the wallet and of the test network Sepolia, without a transaction. A node can try out a call, and take some accounts for what they are not. On 22~December 2026 we did that with public test keys. On each network the deployer installed PQ0X with exactly the code of that day, an account opened, and it sent coins with a real signature.
+
+A day later we changed the parts of the contract that set the service fee (Section~\ref{sec:fee}): the constructor sets the first one, and two functions change it and name its receiver. The rest of the source is unchanged, and so is the checker, byte for byte. So Table~\ref{tab:nodes} belongs to an earlier contract than the rest of this paper. Its first column includes the constructor of that day, which is one of the parts that we changed. The other columns do not use these parts, because the experiment writes a fee into the storage of the pretended contract, where it looks the same as before.
+
+We have not repeated the experiment on the nodes with the new contract, whose code is 182~bytes longer. We have made the same calls on local chains with the 12~chain identifiers. There, installing the new contract takes \newerInstall{}~gas more, or \newerInstallFree{} with the identifier of GenesisL1, and opening an account takes \newerOpen{} more. The gas of the two payments cannot be compared in this way: another contract gives the account another address, so the signatures are others and take another number of hashes. Here somebody else than the creator installs PQ0X. Table~\ref{tab:operations} says what it takes the creator, who also sets the first fee.
+
+What came next depends on the tokens of a network. \nodesBothCount{} have both USDC and wL1 in this experiment: \nodesBoth. \nodesWloneCount{} have only wL1: \nodesWlone. \nodesUsdc{} has only USDC. On these 11 the account sent its tokens with a service fee, once as a share and once as a fixed amount, and paid the gas for a payment of coins back. An approval beyond the balance was refused, and so was a signed message for the token, which Arc's node could try only with wL1. The fixed amount was 1{,}000{,}000 base units of the token. That is 1~USDC, but only $10^{-12}$~wL1, so a price of one whole wL1 has been paid on local chains only. GenesisL1 has no service fee, and there the token was its wrapped coin.
+
+All of these results were those of the local chains. Table~\ref{tab:nodes} has the differences in gas.
+
+\begin{table}[t]\centering\footnotesize
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Node of & Install & Open & First payment & Coins, with a share\\
+\midrule
+\nodesRows
+\bottomrule
+\end{tabular}
+\caption{Gas on the nodes of real networks with the contract of 22~December 2026, less the gas of the same calls and signatures with the same contract on a local chain with the same chain identifier. The 2{,}800 come from how the node of GenesisL1 counts storage that is only pretended. \textsuperscript{a}\,\nodesSame. \textsuperscript{b}\,Without a service fee, so the coins of the last column are paid without a share.}\label{tab:nodes}
+\end{table}
+
+\subsection{The installations}\label{sec:installed}
+
+On 24~December 2026 PQ0X~0.15 was installed on the 11~networks and on Sepolia. The creator is \code{\creatorAddress}, so the addresses are the same everywhere:
+
+\begin{center}\footnotesize\begin{tabular}{@{}ll@{}}
+PQ0X & \code{\kernelAddress}\\
+Keccak-256 of its code & \code{\kernelHash}\\
+The signature checker & \code{\checkerAddress}\\
+Keccak-256 of its code & \code{\checkerHash}
+\end{tabular}\end{center}
+
+\noindent \code{CREATE2} derives the address of PQ0X from the code that creates it, so nothing else can be there. The two hashes follow from the source, and the code on GenesisL1 has them. The wallet page makes this comparison on every network before it uses PQ0X there. Table~\ref{tab:installed} has the transactions, as public explorers showed them on that day.
+
+\begin{table}[t]\centering\small
+\begin{tabular}{@{}lrlrr@{}}
+\toprule
+Network & Block & Transaction & Gas & More than on\\
+ & & & & a local chain\\
+\midrule
+\installedRows
+\bottomrule
+\end{tabular}
+\caption{The installations of PQ0X~0.15 on 24~December 2026. \textsuperscript{a}\,With the gas for publishing the data on Ethereum, \installedData, which the last column leaves out. \textsuperscript{b}\,Monad charges the gas limit and not what was used. \textsuperscript{c}\,Sepolia already has Ethereum's coming rules.}\label{tab:installed}
+\end{table}
+
+On GenesisL1, where there is no service fee, the installation took exactly as much gas as on our local chains. On the others the constructor also asks the wL1 of the network for its decimals. The real one takes more gas for the answer than the plain token on our local chains, and so the whole transaction took \installedLeast{} to \installedMost{} more. On Sepolia it took \installedSepolia{}~times as much as under today's rules, because EIP-8037~\cite{eip8037} makes new code and storage dearer.
+
+On the 11~networks that have a service fee the creator passed it on to a PQ0X account on the same day. Since then the creator's own key, which is an elliptic curve key, has no say over it (Section~\ref{sec:fee}).
+
+The first account on GenesisL1 was opened on the same day (\openRealLink) and made its first payment (\payRealLink). We sent both transactions once more on a local chain with the same chain identifier and the same data. Opening the account took \openReal{}~gas and the payment \payReal, each time the same as on GenesisL1, and the account was left with the same balance to the last unit. This is one payment on one network. All other costs of using the wallet in this paper are from local chains.
+
+\section{Related work}\label{sec:related}
+
+\paragraph{Verification in the EVM.} Kysil et al.~\cite{poqeth} implement four post quantum schemes, among them SPHINCS\textsuperscript{+} with Keccak, and conclude that checking them on chain is often too expensive, which leads them to optimistic proofs with additional trust. Their verifier for SPHINCS\textsuperscript{+} takes 11.6~million gas. Qloak~\cite{qloak}, Sobol~\cite{sobol} and Glaux~\cite{glaux} have published verifiers for the standardized set that we use, and Table~\ref{tab:verifiers} shows that it can be checked for less than a tenth of that. Sobol's project also has a wallet for a development network with EIP-8141. A proposal called SPHINCS minus~\cite{sphincsminus} reaches 94{,}000 to 276{,}000~gas by limiting the number of signatures per key and partly by using Keccak. Such sets are not in FIPS~205. NIST has a draft of sets with a limit of $2^{24}$ signatures~\cite{sp800230}. Sie~\cite{sie} compares lattice and hash based signatures for data that devices sign.
+
+\paragraph{Changes of the protocol.} EIP-8141~\cite{eip8141} lets contract code validate a transaction, which would make the gas account unnecessary. Drafts for precompiles exist for ML-DSA~\cite{eip8051,eip8355}, Falcon~\cite{eip8052} and SLH-DSA~\cite{eip8538}. With the last one the check of a signature would cost about 230{,}000~gas in place of 756{,}000. Lie and Marsh~\cite{lie} look at the signatures of validators, and find that no scheme of today can simply take their place on the large public networks.
+
+\paragraph{Smart contract wallets.} ERC-4337~\cite{erc4337} gives contract accounts a common way to pay for gas through other parties. PQ0X does not use it. The rules of its public mempool~\cite{erc7562} allow 500{,}000~gas for validation and 8{,}192~bytes for an operation. The signature alone has 7{,}856~bytes, and an operation that carries it is larger: with all its other variable fields empty it already has 8{,}288~bytes. Its check takes about 756{,}000~gas. So it exceeds both limits. Bundlers also sign with elliptic curves. Any account can submit a PQ0X request that names no submitter, and it is then not repaid. Only a request that names its submitter, with signed limits for the price and the amount, pays the gas back.
+
+\section{Discussion}\label{sec:discussion}
+
+\paragraph{Why SLH-DSA and nothing else.} The signatures of lattice based schemes are much smaller, but checking them on chain costs more. Sie~\cite{sie} measured 1.19 to 8.13~million gas for public verifiers of ML-DSA-44 and 1.55 to 4.82~million for Falcon-512. So of the contracts that were measured, those for the scheme with the largest signature were the cheapest ones to call. Hash based signatures also need the weakest assumption, which counts for a contract that nobody can change. The price is a signature of 7{,}856~bytes that takes a second to make.
+
+\paragraph{Category 1.} Larger sets would cost several times as much gas and protect from something that is out of reach for the small one as well. The EVM's addresses of 160~bits and digests of 256~bits also limit what they can add. What happens in practice is a stolen device. The level High answers that with a second signer on paper.
+
+\paragraph{The words belong to the security.} Many of the mistakes that we corrected while building the wallet were in what the programs said, and could have cost an owner everything: a screen that says \emph{ready} for an account that paper alone cannot restore, a screen that says that \emph{nothing can leave} a frozen account although tokens keep their allowances, a backup that is still called good after its key has been replaced, a request for a token that does not say which of two tokens with the same name it means, or a sum that leaves out the fee on the second transfer of a payment. We take from this that the interface of a wallet belongs to its security argument, and that a claim of the interface needs a test like any other claim. Each of these has one now.
+
+Another one came to light only when we wrote the instructions for a recovery and then let a test follow them on a device that had never seen the wallet. After the coins for the gas had arrived, the page had forgotten the key that it had just made, and asked for another one, again and again. Every part had been tested, and the way through all of them had not. Recovery is what people do once, in a hurry. So its instructions should be run like a program before every release.
+
+\paragraph{A question that no tool asks.} A fixed amount of gas that is too small for one network (Section~\ref{sec:fixed}) is a mistake of another kind. Tests, altered contracts, static analyzers and provers all pass over it, because each of them runs the contract at Ethereum's prices or does not count gas. It takes a question that no tool asks: what does each number in this contract assume about the networks on which it will run? We suggest to ask it of every contract that is meant for more than one network, and to run its tests at the prices of each.
+
+\paragraph{Where it does not work.} Of the 14~networks that we consider here, three are left out. On Linea a block may use 400~blocks of SHA-256, and one payment needs about 4{,}300. On HyperEVM the contract fits only into special large blocks, and Filecoin counts gas in units of its own. A proposal for Ethereum~\cite{eip8037} raises the price of new storage and code. Payments from PQ0X work under it, while installing becomes about seven times as expensive.
+
+\paragraph{Limits.} Each network is a world of its own: a key that was replaced on one is still valid on the others until it is replaced there. The creator's account is an elliptic curve account. Whoever forges its key can waste the first transaction on networks that were not reserved, and can take the service fee where the creator still gets it. Where the creator has named another receiver, its key is worth nothing. The right to change the fee is as safe as its receiver, and whoever has it can give it away at once and for good. So a thief needs only the daily key of a receiver with the level Standard, and a backup key as well with the level High. The ceiling of the price is ten units of whatever token the fee names, so its value depends on that token. A payer who does not choose the price pays the share alone, whose limit is fixed. The wallet chooses the price by itself only where both fees are in the same asset and the price is the lower maximum. And the network itself stays the weakest part until it migrates.
+
+\paragraph{What has to come next.} An audit has to cover the contract with its assembly and, with the same care, the browser client: how it handles keys, what it shows before somebody signs, how it reaches its users, and how a wallet is restored. The wallet has to be tried by people, on real phones and on a public test network, including recovery on a clean device. Until then PQ0X is no place for substantial amounts.
+
+\section{Conclusion}
+
+The authority over assets on an EVM network can rest on a standardized hash based signature today, for about a million gas per payment and without a change of the network. One signature scheme, one address for all networks and three sheets of paper are enough for an owner to regain control after the theft of a device or the loss of any one key, on every network where the account is already open. Before its first opening, the backup file is needed as well. Assets that a thief has already moved, and the security of the network itself, lie outside of what a wallet can do. The next steps are an audit and trials on real devices.
+
+\section*{Declarations}
+\paragraph{Author.} Decentralized Science Labs LLC is the author and answers for the content. Questions can be asked at \url{https://github.com/GenesisL1/PQ0X/issues}.
+\paragraph{Funding.} This work was funded by Decentralized Science Labs LLC, which also decided on its design, its analysis and its publication. There was no other funding.
+\paragraph{Competing interests.} Decentralized Science Labs LLC owns and licenses PQ0X, one of the four contracts that this paper compares, and the installations in Table~\ref{tab:installed} are its own. Whoever gets the service fee of an installation of PQ0X can charge one within the limits in Section~\ref{sec:contracts}, so the company can earn from its use. Nobody can charge one on GenesisL1.
+{\sloppy\paragraph{Data and code.} The scripts, the 1{,}000 signatures and all results are in the folder \code{paper/measurements} of the public repository \url{https://github.com/GenesisL1/PQ0X}. It also has the source code of the contracts and the wallet, the compiler settings, the tests and the source of this paper. All of this is under the PolyForm Noncommercial License 1.0.0, which lets everybody read, run and test it for noncommercial purposes, and which is no open source license. The three other verifiers belong to their authors and are public~\cite{glaux,qloak,sobol}.\par}
+\paragraph{Ethics.} No people took part in this work as subjects.
+
+\medskip\noindent{\small\copyright{} 2026 Decentralized Science Labs LLC.}
+
+\begingroup\footnotesize
+\begin{thebibliography}{99}\setlength{\itemsep}{1pt}\raggedright
+\bibitem{shor} P.~W. Shor. Polynomial-time algorithms for prime factorization and discrete logarithms on a quantum computer. \emph{SIAM J. Comput.} 26(5), 1484--1509, 1997.
+\bibitem{babbush} R.~Babbush, A.~Zalcman, C.~Gidney, M.~Broughton, T.~Khattar, H.~Neven, T.~Bergamaschi, J.~Drake, D.~Boneh. Securing elliptic curve cryptocurrencies against quantum vulnerabilities: Resource estimates and mitigations. \emph{PRX Quantum} 7, 031001, 2026. \href{https://doi.org/10.1103/j3xf-bw18}{doi:10.1103/j3xf-bw18}, \href{https://arxiv.org/abs/2603.28846}{arXiv:2603.28846}.
+\bibitem{haner} T.~H\"aner, F.~Tripier, J.~Young, M.~Naehrig, A.~Maksymov, S.~Alam, D.~Maslov, M.~Parrott, Y.~de~Sereville, J.~Sullivan, M.~Webster, N.~Delfosse, J.~Gamble, M.~Roetteler. Computing 256-bit elliptic curve discrete logarithms in 26~days on a fault-tolerant trapped-ion quantum computer with 20{,}000 qubits. Cryptology ePrint Archive, \href{https://eprint.iacr.org/2026/1916}{2026/1916}, 2026.
+\bibitem{eip8141} V.~Buterin, lightclient, F.~Lange, et al. EIP-8141: Frame transaction. Draft, 2026. \url{https://eips.ethereum.org/EIPS/eip-8141}
+\bibitem{eip8051} R.~Dubois, S.~Masson. EIP-8051: Precompile for ML-DSA signature verification. Draft, 2025. \url{https://eips.ethereum.org/EIPS/eip-8051}
+\bibitem{eip8052} R.~Dubois, S.~Masson, A.~Sanso, et al. EIP-8052: Precompile for Falcon support. Draft, 2025. \url{https://eips.ethereum.org/EIPS/eip-8052}
+\bibitem{eip8355} D.~Ferrin. EIP-8355: Precompiles for ML-DSA verification. Draft, 2026. \url{https://eips.ethereum.org/EIPS/eip-8355}
+\bibitem{eip8538} Quantova Inc. EIP-8538: Precompiles for SLH-DSA verification. Draft, 2026. \url{https://eips.ethereum.org/EIPS/eip-8538}
+\bibitem{poqeth} R.~Kysil, I.~A. Seres, P.~Kutas, N.~Kelecs\'enyi. poqeth: Efficient, post-quantum signature verification on Ethereum. In \emph{ASIA CCS~'25}, 2025. \href{https://doi.org/10.1145/3708821.3736193}{doi:10.1145/3708821.3736193}, Cryptology ePrint Archive, 2025/091.
+\bibitem{eip1014} V.~Buterin. EIP-1014: Skinny CREATE2. 2018. \url{https://eips.ethereum.org/EIPS/eip-1014}
+\bibitem{erc1271} F.~Giordano, M.~Condon, P.~Castonguay, et al. ERC-1271: Standard signature validation method for contracts. 2018. \url{https://eips.ethereum.org/EIPS/eip-1271}
+\bibitem{erc6492} I.~Georgiev, A.~Aguilar. ERC-6492: Signature validation for predeploy contracts. 2023. \url{https://eips.ethereum.org/EIPS/eip-6492}
+\bibitem{eip2612} M.~Lundfall. EIP-2612: Permit extension for EIP-20 signed approvals. 2020. \url{https://eips.ethereum.org/EIPS/eip-2612}
+\bibitem{eip3009} P.~J.~Kim, K.~Britz, D.~Knott. EIP-3009: Transfer with authorization. 2020. \url{https://eips.ethereum.org/EIPS/eip-3009}
+\bibitem{usdc22} Circle. Announcing: USDC v2.2. 9~November 2023. \url{https://www.circle.com/blog/announcing-usdc-v2-2}
+\bibitem{yellow} G.~Wood. Ethereum: A secure decentralised generalised transaction ledger. Yellow paper, \url{https://ethereum.github.io/yellowpaper/paper.pdf}
+\bibitem{grover} L.~K. Grover. A fast quantum mechanical algorithm for database search. In \emph{STOC~'96}, 212--219, 1996.
+\bibitem{zalka} C.~Zalka. Grover's quantum searching algorithm is optimal. \emph{Phys. Rev. A} 60(4), 2746--2751, 1999.
+\bibitem{fips205} National Institute of Standards and Technology. Stateless hash-based digital signature standard. FIPS~205, 2024. \href{https://doi.org/10.6028/NIST.FIPS.205}{doi:10.6028/NIST.FIPS.205}
+\bibitem{sphincsplus} D.~J. Bernstein, A.~H\"ulsing, S.~K\"olbl, R.~Niederhagen, J.~Rijneveld, P.~Schwabe. The SPHINCS\textsuperscript{+} signature framework. In \emph{CCS~'19}, 2129--2146, 2019. \href{https://doi.org/10.1145/3319535.3363229}{doi:10.1145/3319535.3363229}
+\bibitem{wotsplus} A.~H\"ulsing. W-OTS\textsuperscript{+}: Shorter signatures for hash-based signature schemes. In \emph{AFRICACRYPT 2013}, LNCS 7918, 173--188, 2013. \href{https://doi.org/10.1007/978-3-642-38553-7_10}{doi:10.1007/978-3-642-38553-7\_10}
+\bibitem{arachnid} N.~Johnson. Deterministic deployment proxy. \url{https://github.com/Arachnid/deterministic-deployment-proxy}
+\bibitem{erc7913} H.~Croubois, E.~Garc\'ia, F.~Giordano, A.~Greenberg. ERC-7913: Signature verifiers. 2025. \url{https://eips.ethereum.org/EIPS/eip-7913}
+\bibitem{scrypt} C.~Percival, S.~Josefsson. The scrypt password-based key derivation function. RFC~7914, 2016.
+\bibitem{collisions} A.~Chailloux, M.~Naya-Plasencia, A.~Schrottenloher. An efficient quantum collision search algorithm and implications on symmetric cryptography. In \emph{ASIACRYPT 2017}, LNCS 10625, 211--240, 2017.
+\bibitem{monad} Monad. Opcode pricing. Developer documentation, read on 21~December 2026. \url{https://docs.monad.xyz/developer-essentials/opcode-pricing}
+\bibitem{halmos} a16z crypto. Halmos: A symbolic testing tool for EVM smart contracts, version 0.3.3. \url{https://github.com/a16z/halmos}
+\bibitem{uniswaprouter} Uniswap. Universal Router, version 2.3.1. \url{https://github.com/Uniswap/universal-router}
+\bibitem{glaux} S.~Martinalli. GlauxSlhVerifier. \url{https://github.com/glaux-eth/slh-dsa-verifier}, commit 21f7cfa, with a benchmark at \url{https://github.com/glaux-eth/fips205-evm-bench}, commit 300ad4e. Discussed at \url{https://ethresear.ch/t/26347}, December 2026.
+\bibitem{qloak} Qloak. pq-verifiers. \url{https://github.com/Qloak-ai/pq-verifiers}, commit d93cab9.
+\bibitem{sobol} A.~Sobol. quantum-smart-wallet. \url{https://github.com/andreysobol/quantum-smart-wallet}, commit 868d1d1.
+\bibitem{eip7623} T.~Wahrst\"atter, V.~Buterin. EIP-7623: Increase calldata cost. 2024. \url{https://eips.ethereum.org/EIPS/eip-7623}
+\bibitem{eip7976} T.~Wahrst\"atter. EIP-7976: Increase calldata floor cost. Last call, 2025. \url{https://eips.ethereum.org/EIPS/eip-7976}
+\bibitem{acvp} National Institute of Standards and Technology. ACVP server, sample files for SLH-DSA. \url{https://github.com/usnistgov/ACVP-Server}
+\bibitem{noble} P.~Miller. noble-post-quantum, version 0.4.1. \url{https://github.com/paulmillr/noble-post-quantum}
+\bibitem{sphincsminus} nicocsgy. SPHINCS minus: Efficient stateless post-quantum signature verification on the EVM. \url{https://ethresear.ch/t/25165}, June 2026.
+\bibitem{sp800230} D.~Moody, Q.~Dang. Additional SLH-DSA parameter sets for limited signature use cases. NIST SP~800-230, initial public draft, April 2026.
+\bibitem{sie} M.-F. Sie. Post-quantum authentication of IoT data on Ethereum: Signatures, the calldata floor, and device-signed Merkle roots. \href{https://arxiv.org/abs/2611.08108}{arXiv:2611.08108}, 2026.
+\bibitem{lie} M.~Lie, B.~Marsh. Domain specific post quantum signatures for blockchains. \href{https://arxiv.org/abs/2609.24689}{arXiv:2609.24689}, 2026.
+\bibitem{erc4337} V.~Buterin, Y.~Weiss, D.~Tirosh, et al. ERC-4337: Account abstraction using alt mempool. 2021. \url{https://eips.ethereum.org/EIPS/eip-4337}
+\bibitem{erc7562} Y.~Weiss, D.~Tirosh, A.~Forshtat, S.~Nacson. ERC-7562: Account abstraction validation scope rules. 2023. \url{https://eips.ethereum.org/EIPS/eip-7562}
+\bibitem{eip8037} M.~Silva, C.~Perez, J.~Brouwer, et al. EIP-8037: State creation gas cost increase. Last call, 2025. \url{https://eips.ethereum.org/EIPS/eip-8037}
+\end{thebibliography}
+\endgroup
+
+\appendix
+\section{Formats}
+
+\paragraph{Digests.} With $\h$, $\enc$ and the tags of Section~\ref{sec:contracts}, $a$ the account, and the types in the notation of the ABI:
+{\small\begin{align*}
+\textit{open}&=\h(\enc(\langle\ptag{OPEN}\rangle,c,a,(\textit{daily},\textit{guarded}),\textit{deadline}))\\
+\textit{spend}&=\h(\enc(\langle\ptag{SPEND}\rangle,c,a,\textit{epoch},\textit{nonce},\h(\enc(\textit{calls})),\textit{terms}))\\
+\textit{message}&=\h(\enc(\langle\ptag{MESSAGE}\rangle,c,a,\textit{epoch},\textit{hash},\textit{caller},\textit{deadline}))\\
+\textit{freeze}&=\h(\enc(\langle\ptag{FREEZE}\rangle,c,a,\textit{backupNonce},\textit{deadline}))\\
+\textit{reset}&=\h(\enc(\langle\ptag{RESET}\rangle,c,a,\textit{backupNonce},\textit{keys})),\qquad \textit{accept}=\h(\enc(\langle\ptag{ACCEPT}\rangle,\textit{reset}))
+\end{align*}}%
+\noindent New keys sign \textit{accept}. The fields of the tuples, in this order:
+
+\medskip
+\noindent{\small\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+\textit{calls}, an array & \code{address target, uint256 value, bytes data, uint64 minGas}\\
+\textit{terms} & \code{uint64 deadline, address submitter, uint128 maxGasPrice, uint128 maxRefund, uint16 feeRate, address feeToken, uint96 feePrice}\\
+\textit{keys} & \code{bytes32 daily, bytes32[3] backups, bool guarded, address checker, uint64 deadline}\\
+\bottomrule
+\end{tabularx}}
+\medskip
+
+\paragraph{Keys.} With $\|$ for concatenation, the 48~bytes $\mathsf{SK.seed}\,\|\,\mathsf{SK.prf}\,\|\,\mathsf{PK.seed}$ of SLH-DSA are
+\begin{align*}
+\text{for a backup key:}\quad&\mathrm{SHAKE256}(\text{``\code{PQ0X/0.15/BACKUP}''}\,\|\,\mathtt{00}\,\|\,\textit{entropy}),\\
+\text{for a daily key:}\quad&\mathrm{SHAKE256}(\text{``\code{PQ0X/0.15/DAILY}''}\,\|\,\mathtt{00}\,\|\,\textit{seed}\,\|\,c),
+\end{align*}
+with 32~bytes for the entropy, the seed and $c$. The entropy of a backup key is written as 24~words with the list and the checksum of BIP-39. For a key that is longer than 32~bytes (Section~\ref{sec:migration}) the signature argument is the public key followed by the signature. The key of the gas account is the first 32~bytes of $\mathrm{SHAKE256}(\text{``\code{PQ0X/0.15/GAS}''}\,\|\,\mathtt{00}\,\|\,\textit{seed}\,\|\,i)$ for the smallest byte $i$ for which this is a valid key.
+
+\section{Reproducing the numbers}\label{app:repeat}
+
+{\sloppy The archive of this paper is the folder \code{paper/measurements} of the public source code. It holds the 1{,}000 signatures with their public keys and messages, the script \code{sign.py} that makes them, the scripts \code{steps.py} (the exact distribution), \code{build\_others.py} and \code{compare.py} (the four verifiers), \code{second\_evm.py} (the same checks in another EVM), \code{own\_builds.py} (our builds against those of the authors), \code{operations.py} and \code{parts.py} (whole transactions), \code{swaps.py} (exchanges), \code{approvals.py} (the cost of the limit on approvals), \code{speed.py} (signing times), \code{wide\_keys.py} (the move to longer keys), \code{replay.py} (the first payment on GenesisL1) and \code{make\_numbers.py} (the numbers and the figure of this paper), what each of them has given, the list of all changed contracts with the exact change in each (\code{mutations.csv}, \code{altered.json}), the script \code{altered.py} that makes any of them again, and what the prover and the tests said in these runs. It also says what is needed to run them again. \code{make\_numbers.py} makes the reported tables and plots out of these results. It also works out the hashes of the contract from the source code around it, and stops if a result is about another contract.\par}
+
+What the archive has is not the same for all of them. For Table~\ref{tab:verifiers} and Figure~\ref{fig:gas} it has the inputs themselves, so the gas of every single check can be measured again and comes out the same. The signatures are from 20~December 2026. Their keys and messages follow from the numbers 0 to~999, and the derivation of the keys has the label of version~0.9 of the contract, so later versions of the program give other keys for the same numbers. Each signature begins with 16~bytes that come from fresh randomness, and everything after them follows from the key, the message and these bytes. \code{sign.py check} works all 1{,}000 out again in this way, and every byte is the same. Reserving a network and installing PQ0X, the first two rows of Table~\ref{tab:operations}, are one transaction each. The contract checks no signature in them, so they take the same gas every time. All other rows of Tables~\ref{tab:operations} and~\ref{tab:swaps} are means of three transactions. Of these the archive has the hash, the gas, the gas of each check, the size of the calldata and, for an exchange, the route, but not the calldata. Their signatures are fresh ones in every run, so a new measurement differs by a few hundred gas besides the checks. Every value of Table~\ref{tab:nodes} is a single call to the contract of that day, and depends on the state of a real network at that time. What the same calls take with the contract as it is, on local chains, is in \code{present.json}. The archive has the day and the node of each, but not the block. The program for it, \code{tests/deep/networks.py}, now asks about one block of each network, with signatures that are the same in every run, and writes down the number and the hash of the block and every question. The cost of the limit on approvals is a mean of six payments, and the signing times are 50 of each kind, which also depend on the hardware. Table~\ref{tab:installed} is in \code{installed.json}, with the time of each transaction and the explorer that we read it from. The source code has the statements of Section~\ref{sec:proofs} in \code{tests/deep}, with the program that runs them. \code{tools/build.py -{}-check} compiles the contracts again and compares them byte for byte. The Keccak-256 of the creation code of PQ0X is
+\begin{center}\small\code{\creationHash},\end{center}
+and the one of the checker's runtime code
+\begin{center}\small\code{\checkerHash}.\end{center}
+\end{document}

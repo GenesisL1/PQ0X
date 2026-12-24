@@ -1,0 +1,12 @@
+__pycache__/
+.venv/
+/site/
+/tools/.solc/
+/tests/deep/.work/
+/PQ0X-v*.html
+/creator.json
+/paper/measurements/others.json
+/paper/tex/paper.aux
+/paper/tex/paper.log
+/paper/tex/paper.out
+/paper/tex/paper.pdf

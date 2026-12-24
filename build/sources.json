@@ -1,0 +1,14 @@
+{
+  "PQ0X": {
+    "input": "build/standard-input.json",
+    "compiler": "0.8.26+commit.8a97fa7a",
+    "contract": "src/PQ0X.sol:PQ0X",
+    "license": "PolyForm-Noncommercial-1.0.0"
+  },
+  "SLHDSA128sVerifier": {
+    "input": "build/standard-input.json",
+    "compiler": "0.8.26+commit.8a97fa7a",
+    "contract": "src/SLHDSA128s.sol:SLHDSA128sVerifier",
+    "license": "PolyForm-Noncommercial-1.0.0"
+  }
+}

@@ -1,0 +1,35 @@
+# What the prover said, 23 and 24 December 2026. src/PQ0X.sol, SHA-256: 7fee83003e83b2015e6e6c0efc0517f2ae84163e337f2a3d37b11aa070398ea5
+# Halmos 0.3.3, in the folder that `tests/deep/run.py proofs` of the release puts together and with its options, on a machine with two cores. The statement that new keys take two backup keys ran on its own, the others before it. The canaries say that the right keys do not work, so they have to fail.
+StandardProof [PASS] check_freezing_needs_a_backup_key(address,uint8,bool) (paths: 28, time: 1.30s, bounds: [])
+StandardProof [PASS] check_frozen_means_frozen(address,uint8) (paths: 6, time: 1.46s, bounds: [])
+StandardProof [PASS] check_one_backup_key_only_freezes(address,uint8,uint8) (paths: 27, time: 1.14s, bounds: [])
+StandardProof [PASS] check_spending_needs_the_daily_key(address,uint8,bool) (paths: 67, time: 4.42s, bounds: [])
+StandardProof Symbolic test result: 4 passed; 0 failed; time: 10.63s
+GuardedProof [PASS] check_the_backup_keys_alone_spend_nothing(address,uint8,bool) (paths: 67, time: 4.56s, bounds: [])
+GuardedProof [PASS] check_the_daily_key_alone_spends_nothing(address,uint8,bool) (paths: 352, time: 19.75s, bounds: [])
+GuardedProof [PASS] check_the_second_key_is_the_one_that_it_names(address,uint8,uint8,bool) (paths: 1342, time: 69.36s, bounds: [])
+GuardedProof Symbolic test result: 3 passed; 0 failed; time: 95.95s
+ResetProof [PASS] check_a_replaced_key_never_comes_back(uint8) (paths: 5, time: 0.28s, bounds: [])
+ResetProof [PASS] check_after_new_keys(address,bool,uint8) (paths: 146, time: 6.20s, bounds: [])
+ResetProof Symbolic test result: 2 passed; 0 failed; time: 8.62s
+KernelProof [PASS] check_only_who_gets_it_and_only_within_the_limits(address,uint8) (paths: 3770, time: 116.47s, bounds: [])
+KernelProof [PASS] check_the_first_fee(uint40) (paths: 2, time: 0.03s, bounds: [])
+KernelProof [PASS] check_the_price(uint16,uint96,uint256) (paths: 8, time: 0.15s, bounds: [])
+KernelProof Symbolic test result: 3 passed; 0 failed; time: 118.85s
+SomebodyProof [PASS] check_no_fee_without_the_creator(address,address,uint8) (paths: 604, time: 31.29s, bounds: [])
+SomebodyProof Symbolic test result: 1 passed; 0 failed; time: 31.31s
+GenesisProof [PASS] check_no_fee_on_genesis(address) (paths: 592, time: 19.32s, bounds: [])
+GenesisProof Symbolic test result: 1 passed; 0 failed; time: 21.64s
+NobodyProof [PASS] check_without_a_key_nothing_changes(address) (paths: 16, time: 2.31s, bounds: [])
+NobodyProof Symbolic test result: 1 passed; 0 failed; time: 4.63s
+TokenProof [FAIL] check_canary_no_permit(uint256) (paths: 2, time: 0.23s, bounds: [])
+TokenProof [PASS] check_no_approval_beyond_the_balance(uint8,uint256,uint256,uint256,uint256) (paths: 64, time: 2.53s, bounds: [])
+TokenProof [PASS] check_no_permit(uint256,uint256) (paths: 4, time: 0.32s, bounds: [])
+TokenProof Symbolic test result: 2 passed; 1 failed; time: 5.36s
+CostProof [PASS] check_coins(address,uint256,uint16,uint16,uint128,uint128) (paths: 205, time: 13.21s, bounds: [])
+CostProof Symbolic test result: 1 passed; 0 failed; time: 15.51s
+CanaryProof [FAIL] check_canary_execute(address) (paths: 98, time: 209.29s, bounds: [])
+CanaryProof [FAIL] check_canary_freeze(address) (paths: 4, time: 0.27s, bounds: [])
+CanaryProof Symbolic test result: 0 passed; 2 failed; time: 211.87s
+StandardProof [PASS] check_new_keys_need_two_backup_keys(address,uint8,uint8,uint8,bool,uint8) (paths: 57496, time: 4097.38s, bounds: [])
+StandardProof Symbolic test result: 1 passed; 0 failed; time: 4099.78s

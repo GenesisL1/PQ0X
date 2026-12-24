@@ -1,0 +1,139 @@
+{
+ "date": "2026-12-24",
+ "src/PQ0X.sol": "7fee83003e83b2015e6e6c0efc0517f2ae84163e337f2a3d37b11aa070398ea5",
+ "what": "The calls of networks.json with the contract as it is, on empty local chains (anvil 1.7.1, the rules of Osaka) with the same chain identifiers, made with `tests/deep/networks.py beside`. Nothing was asked on a real network. The gas is counted in the same way: from the call of the deployer, of PQ0X or of the account, without the 21,000 of a transaction and its data. `install` is by somebody else than the creator, as in networks.json. `install, by the creator` also sets the first service fee, and there a small stand-in that names 18 decimals stands at the address of wL1. The signatures of the two payments are others than in networks.json, because the account has another address, so only `install` and `open` can be compared.",
+ "networks": [
+  {
+   "id": 143,
+   "name": "Monad",
+   "gas on a local chain": {
+    "install": 4166976,
+    "install, by the creator": 4218197,
+    "open": 187632,
+    "first payment": 835347,
+    "coins with the share": 957449
+   }
+  },
+  {
+   "id": 29,
+   "name": "GenesisL1",
+   "gas on a local chain": {
+    "install": 4166714,
+    "install, by the creator": 4166714,
+    "open": 187632,
+    "first payment": 795632,
+    "coins with the share": 879609
+   }
+  },
+  {
+   "id": 8453,
+   "name": "Base",
+   "gas on a local chain": {
+    "install": 4166976,
+    "install, by the creator": 4217905,
+    "open": 187632,
+    "first payment": 828887,
+    "coins with the share": 881709
+   }
+  },
+  {
+   "id": 1,
+   "name": "Ethereum",
+   "gas on a local chain": {
+    "install": 4166976,
+    "install, by the creator": 4218109,
+    "open": 187632,
+    "first payment": 791768,
+    "coins with the share": 936776
+   }
+  },
+  {
+   "id": 137,
+   "name": "Polygon PoS",
+   "gas on a local chain": {
+    "install": 4166976,
+    "install, by the creator": 4218175,
+    "open": 187632,
+    "first payment": 824392,
+    "coins with the share": 934093
+   }
+  },
+  {
+   "id": 56,
+   "name": "BNB Smart Chain",
+   "gas on a local chain": {
+    "install": 4166976,
+    "install, by the creator": 4218153,
+    "open": 187632,
+    "first payment": 826222,
+    "coins with the share": 937345
+   }
+  },
+  {
+   "id": 42161,
+   "name": "Arbitrum One",
+   "gas on a local chain": {
+    "install": 4166976,
+    "install, by the creator": 4218219,
+    "open": 187632,
+    "first payment": 833027,
+    "coins with the share": 884870
+   }
+  },
+  {
+   "id": 10,
+   "name": "OP Mainnet",
+   "gas on a local chain": {
+    "install": 4166976,
+    "install, by the creator": 4218131,
+    "open": 187632,
+    "first payment": 798080,
+    "coins with the share": 909087
+   }
+  },
+  {
+   "id": 43114,
+   "name": "Avalanche C-Chain",
+   "gas on a local chain": {
+    "install": 4166976,
+    "install, by the creator": 4218241,
+    "open": 187632,
+    "first payment": 851960,
+    "coins with the share": 934268
+   }
+  },
+  {
+   "id": 4663,
+   "name": "Robinhood Chain",
+   "gas on a local chain": {
+    "install": 4166976,
+    "install, by the creator": 4217946,
+    "open": 187632,
+    "first payment": 784485,
+    "coins with the share": 926517
+   }
+  },
+  {
+   "id": 5042,
+   "name": "Arc",
+   "gas on a local chain": {
+    "install": 4166976,
+    "install, by the creator": 4217968,
+    "open": 187632,
+    "first payment": 832901,
+    "coins with the share": 880758
+   }
+  },
+  {
+   "id": 11155111,
+   "name": "Sepolia (test network)",
+   "gas on a local chain": {
+    "install": 4166976,
+    "install, by the creator": 4195796,
+    "open": 187632,
+    "first payment": 801426,
+    "coins with the share": 905515
+   }
+  }
+ ]
+}

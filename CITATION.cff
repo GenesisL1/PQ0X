@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: If PQ0X is part of your work, please cite the whitepaper.
+title: "PQ0X: post quantum, non-custodial web3 wallet"
+type: software
+version: 0.15.2-alpha
+date-released: "2026-12-24"
+license: PolyForm-Noncommercial-1.0.0
+repository-code: https://github.com/GenesisL1/PQ0X
+url: https://pq0x.com
+authors:
+  - name: Decentralized Science Labs LLC
+preferred-citation:
+  type: report
+  title: "PQ0X: Post Quantum Authorization for Non-Custodial Wallets on Unmodified EVM Networks"
+  authors:
+    - name: Decentralized Science Labs LLC
+  year: 2026
+  url: https://pq0x.com/whitepaper.pdf

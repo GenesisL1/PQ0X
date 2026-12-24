@@ -1,0 +1,51 @@
+{
+ "refused": {
+  "a move in which one new key does not sign": "InvalidProof",
+  "a move in which an old key signs for a new one": "InvalidSignature",
+  "a move with old keys that the new checker does not know": "InvalidSignature",
+  "the same payment again": "InvalidSignature",
+  "the old daily key": "InvalidSignature",
+  "another long key": "InvalidSignature",
+  "one bit of the long key changed": "InvalidSignature",
+  "one bit of the first signature changed": "InvalidSignature",
+  "one bit of the second signature changed": "InvalidSignature",
+  "a payment while it is frozen": "Frozen",
+  "going back to keys that were replaced": "InvalidKey"
+ },
+ "move to keys of 64 bytes": {
+  "gas": 8968721,
+  "bytes": 79716
+ },
+ "payment with a key of 64 bytes": {
+  "gas": 1879665,
+  "bytes": 16548
+ },
+ "freeze with a key of 64 bytes": {
+  "gas": 1809761,
+  "bytes": 16004
+ },
+ "move back to keys of 32 bytes": {
+  "gas": 7378223,
+  "bytes": 63908
+ },
+ "small step 1: the checker for both kinds, all keys stay": {
+  "gas": 5354727,
+  "bytes": 48100
+ },
+ "small step 2: the daily key": {
+  "gas": 3627989,
+  "bytes": 32196
+ },
+ "small step 3: backup key 1": {
+  "gas": 3638939,
+  "bytes": 32196
+ },
+ "small step 4: backup key 2": {
+  "gas": 4569915,
+  "bytes": 40100
+ },
+ "small step 5: backup key 3": {
+  "gas": 5351487,
+  "bytes": 48004
+ }
+}

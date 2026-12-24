@@ -1,0 +1,11 @@
+{
+ "client": "anvil/v1.7.1",
+ "rules": "osaka",
+ "signatures": 1000,
+ "gas for the call itself": {
+  "pq0x": 2619,
+  "glaux": 2619,
+  "qloak": 2619,
+  "sobol": 2619
+ }
+}

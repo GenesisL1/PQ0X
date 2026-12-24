@@ -1,0 +1,367 @@
+{
+ "date": "2026-12-22",
+ "contract": "the one of this day. After it only the parts that set the service fee were changed, which these calls do not use",
+ "what": "Read-only calls (eth_call) with accounts that are only pretended. Gas is counted from the call of the deployer, of PQ0X or of the account, without the 21,000 of a transaction and its data. The keys are public test keys. The program is tests/deep/networks.py of the release; for this run a web page made the same calls.",
+ "networks": [
+  {
+   "id": 143,
+   "name": "Monad",
+   "node": "https://rpc.monad.xyz",
+   "gas": {
+    "install": 4132577,
+    "open": 190721,
+    "first payment": 822957,
+    "coins with the share": 963839
+   },
+   "gas on a local chain": {
+    "install": 4129674,
+    "open": 187588,
+    "first payment": 809818,
+    "coins with the share": 925292
+   },
+   "gas paid back for the coins": 1071232,
+   "tokens": {
+    "0x754704Bc059F8C67012fEd69BC8A327a5aafb603": {
+     "with the share": 988962,
+     "with the price": 950804,
+     "an approval of more than there is": "refused, ApprovalTooLarge",
+     "a signed message, asked by the token and by another address": "ffffffff 1626ba7e"
+    },
+    "0xb7eD2A9fcEeB07eA8a933a9227bA3d7D0C534b85": {
+     "with the share": 918537,
+     "with the price": 911725,
+     "an approval of more than there is": "refused, ApprovalTooLarge",
+     "a signed message, asked by the token and by another address": "ffffffff 1626ba7e"
+    }
+   }
+  },
+  {
+   "id": 29,
+   "name": "GenesisL1",
+   "node": "https://rpc.genesisl1.org",
+   "gas": {
+    "install": 4129674,
+    "open": 187588,
+    "first payment": 808004,
+    "coins with the share": 882142
+   },
+   "gas on a local chain": {
+    "install": 4129674,
+    "open": 187588,
+    "first payment": 808004,
+    "coins with the share": 884942
+   },
+   "gas paid back for the coins": 1012602,
+   "tokens": {
+    "0x59a153c0fD47C6c1F305Abdb8030A90Aa3001fe2": {
+     "with the share": 826730,
+     "with the price": 848970,
+     "an approval of more than there is": "refused, ApprovalTooLarge",
+     "a signed message, asked by the token and by another address": "ffffffff 1626ba7e"
+    }
+   }
+  },
+  {
+   "id": 8453,
+   "name": "Base",
+   "node": "https://mainnet.base.org",
+   "gas": {
+    "install": 4129674,
+    "open": 187588,
+    "first payment": 844944,
+    "coins with the share": 943945
+   },
+   "gas on a local chain": {
+    "install": 4129674,
+    "open": 187588,
+    "first payment": 844944,
+    "coins with the share": 943945
+   },
+   "gas paid back for the coins": 1071581,
+   "tokens": {
+    "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913": {
+     "with the share": 860005,
+     "with the price": 854283,
+     "an approval of more than there is": "refused, ApprovalTooLarge",
+     "a signed message, asked by the token and by another address": "ffffffff 1626ba7e"
+    },
+    "0xE6522A891702Cd2E8CC2A5182638c9DA1DD44B22": {
+     "with the share": 852309,
+     "with the price": 830416,
+     "an approval of more than there is": "refused, ApprovalTooLarge",
+     "a signed message, asked by the token and by another address": "ffffffff 1626ba7e"
+    }
+   }
+  },
+  {
+   "id": 1,
+   "name": "Ethereum",
+   "node": "https://ethereum-rpc.publicnode.com",
+   "gas": {
+    "install": 4129674,
+    "open": 187588,
+    "first payment": 805695,
+    "coins with the share": 888196
+   },
+   "gas on a local chain": {
+    "install": 4129674,
+    "open": 187588,
+    "first payment": 805695,
+    "coins with the share": 888196
+   },
+   "gas paid back for the coins": 1015892,
+   "tokens": {
+    "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48": {
+     "with the share": 884652,
+     "with the price": 838881,
+     "an approval of more than there is": "refused, ApprovalTooLarge",
+     "a signed message, asked by the token and by another address": "ffffffff 1626ba7e"
+    },
+    "0xb7eD2A9fcEeB07eA8a933a9227bA3d7D0C534b85": {
+     "with the share": 921625,
+     "with the price": 836320,
+     "an approval of more than there is": "refused, ApprovalTooLarge",
+     "a signed message, asked by the token and by another address": "ffffffff 1626ba7e"
+    }
+   }
+  },
+  {
+   "id": 137,
+   "name": "Polygon PoS",
+   "node": "https://polygon.drpc.org",
+   "gas": {
+    "install": 4129674,
+    "open": 192628,
+    "first payment": 804758,
+    "coins with the share": 921606
+   },
+   "gas on a local chain": {
+    "install": 4129674,
+    "open": 187588,
+    "first payment": 791318,
+    "coins with the share": 902286
+   },
+   "gas paid back for the coins": 1046698,
+   "tokens": {
+    "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359": {
+     "with the share": 891836,
+     "with the price": 912750,
+     "an approval of more than there is": "refused, ApprovalTooLarge",
+     "a signed message, asked by the token and by another address": "ffffffff 1626ba7e"
+    },
+    "0xb7eD2A9fcEeB07eA8a933a9227bA3d7D0C534b85": {
+     "with the share": 877109,
+     "with the price": 880747,
+     "an approval of more than there is": "refused, ApprovalTooLarge",
+     "a signed message, asked by the token and by another address": "ffffffff 1626ba7e"
+    }
+   }
+  },
+  {
+   "id": 56,
+   "name": "BNB Smart Chain",
+   "node": "https://bsc-dataseed.bnbchain.org",
+   "gas": {
+    "install": 4129674,
+    "open": 187588,
+    "first payment": 862607,
+    "coins with the share": 884299
+   },
+   "gas on a local chain": {
+    "install": 4129674,
+    "open": 187588,
+    "first payment": 862607,
+    "coins with the share": 884299
+   },
+   "gas paid back for the coins": 1011923,
+   "tokens": {
+    "0xb7eD2A9fcEeB07eA8a933a9227bA3d7D0C534b85": {
+     "with the share": 876570,
+     "with the price": 822871,
+     "an approval of more than there is": "refused, ApprovalTooLarge",
+     "a signed message, asked by the token and by another address": "ffffffff 1626ba7e"
+    }
+   }
+  },
+  {
+   "id": 42161,
+   "name": "Arbitrum One",
+   "node": "https://arbitrum-one-rpc.publicnode.com",
+   "gas": {
+    "install": 4129674,
+    "open": 187588,
+    "first payment": 838037,
+    "coins with the share": 884384
+   },
+   "gas on a local chain": {
+    "install": 4129674,
+    "open": 187588,
+    "first payment": 838037,
+    "coins with the share": 884384
+   },
+   "gas paid back for the coins": 1011840,
+   "tokens": {
+    "0xaf88d065e77c8cC2239327C5EDb3A432268e5831": {
+     "with the share": 848588,
+     "with the price": 861203,
+     "an approval of more than there is": "refused, ApprovalTooLarge",
+     "a signed message, asked by the token and by another address": "ffffffff 1626ba7e"
+    },
+    "0xb7eD2A9fcEeB07eA8a933a9227bA3d7D0C534b85": {
+     "with the share": 849112,
+     "with the price": 882317,
+     "an approval of more than there is": "refused, ApprovalTooLarge",
+     "a signed message, asked by the token and by another address": "ffffffff 1626ba7e"
+    }
+   }
+  },
+  {
+   "id": 10,
+   "name": "OP Mainnet",
+   "node": "https://optimism-rpc.publicnode.com",
+   "gas": {
+    "install": 4129674,
+    "open": 187588,
+    "first payment": 817555,
+    "coins with the share": 903715
+   },
+   "gas on a local chain": {
+    "install": 4129674,
+    "open": 187588,
+    "first payment": 817555,
+    "coins with the share": 903715
+   },
+   "gas paid back for the coins": 1031411,
+   "tokens": {
+    "0x0b2C639c533813f4Aa9D7837CAf62653d097Ff85": {
+     "with the share": 861353,
+     "with the price": 871712,
+     "an approval of more than there is": "refused, ApprovalTooLarge",
+     "a signed message, asked by the token and by another address": "ffffffff 1626ba7e"
+    },
+    "0xb7eD2A9fcEeB07eA8a933a9227bA3d7D0C534b85": {
+     "with the share": 881645,
+     "with the price": 876968,
+     "an approval of more than there is": "refused, ApprovalTooLarge",
+     "a signed message, asked by the token and by another address": "ffffffff 1626ba7e"
+    }
+   }
+  },
+  {
+   "id": 43114,
+   "name": "Avalanche C-Chain",
+   "node": "https://api.avax.network/ext/bc/C/rpc",
+   "gas": {
+    "install": 4129674,
+    "open": 187588,
+    "first payment": 837582,
+    "coins with the share": 891759
+   },
+   "gas on a local chain": {
+    "install": 4129674,
+    "open": 187588,
+    "first payment": 837582,
+    "coins with the share": 891759
+   },
+   "gas paid back for the coins": 1019371,
+   "tokens": {
+    "0xB97EF9Ef8734C71904D8002F8b6Bc66Dd9c48a6E": {
+     "with the share": 900514,
+     "with the price": 893690,
+     "an approval of more than there is": "refused, ApprovalTooLarge",
+     "a signed message, asked by the token and by another address": "ffffffff 1626ba7e"
+    },
+    "0xb7eD2A9fcEeB07eA8a933a9227bA3d7D0C534b85": {
+     "with the share": 879483,
+     "with the price": 893832,
+     "an approval of more than there is": "refused, ApprovalTooLarge",
+     "a signed message, asked by the token and by another address": "ffffffff 1626ba7e"
+    }
+   }
+  },
+  {
+   "id": 4663,
+   "name": "Robinhood Chain",
+   "node": "https://rpc.mainnet.chain.robinhood.com",
+   "gas": {
+    "install": 4129674,
+    "open": 187588,
+    "first payment": 828096,
+    "coins with the share": 912616
+   },
+   "gas on a local chain": {
+    "install": 4129674,
+    "open": 187588,
+    "first payment": 828096,
+    "coins with the share": 912616
+   },
+   "gas paid back for the coins": 1040192,
+   "tokens": {
+    "0x48b14dC92A5EedC83270046FAfE4Ab0044e33F4E": {
+     "with the share": 873187,
+     "with the price": 836528,
+     "an approval of more than there is": "refused, ApprovalTooLarge",
+     "a signed message, asked by the token and by another address": "ffffffff 1626ba7e"
+    }
+   }
+  },
+  {
+   "id": 5042,
+   "name": "Arc",
+   "node": "https://rpc.mainnet.arc.io",
+   "gas": {
+    "install": 4129674,
+    "open": 187588,
+    "first payment": 862298,
+    "coins with the share": 901150
+   },
+   "gas on a local chain": {
+    "install": 4129674,
+    "open": 187588,
+    "first payment": 862298,
+    "coins with the share": 901150
+   },
+   "gas paid back for the coins": 1028750,
+   "tokens": {
+    "0x3600000000000000000000000000000000000000": {
+     "with the share": 911682,
+     "with the price": 886754,
+     "an approval of more than there is": "refused, ApprovalTooLarge",
+     "a signed message, asked by the token and by another address": "error -32603 Blocked address"
+    },
+    "0x48b14dC92A5EedC83270046FAfE4Ab0044e33F4E": {
+     "with the share": 881182,
+     "with the price": 869824,
+     "an approval of more than there is": "refused, ApprovalTooLarge",
+     "a signed message, asked by the token and by another address": "ffffffff 1626ba7e"
+    }
+   }
+  },
+  {
+   "id": 11155111,
+   "name": "Sepolia (test network)",
+   "node": "https://ethereum-sepolia-rpc.publicnode.com",
+   "gas": {
+    "install": 31377618,
+    "open": 683490,
+    "first payment": 951442,
+    "coins with the share": 1066169
+   },
+   "gas on a local chain": {
+    "install": 4129674,
+    "open": 187588,
+    "first payment": 789742,
+    "coins with the share": 916469
+   },
+   "gas paid back for the coins": 1183577,
+   "tokens": {
+    "0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238": {
+     "with the share": 1057674,
+     "with the price": 1060226,
+     "an approval of more than there is": "refused, ApprovalTooLarge",
+     "a signed message, asked by the token and by another address": "ffffffff 1626ba7e"
+    }
+   }
+  }
+ ]
+}

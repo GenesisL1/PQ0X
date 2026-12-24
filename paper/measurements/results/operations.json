@@ -1,0 +1,94 @@
+{
+ "reserve": 68137,
+ "install, by": {
+  "the creator, where the price is in wL1": 4571592,
+  "the creator, where there is no wL1": 4551439,
+  "the creator, on GenesisL1": 4520192,
+  "somebody else": 4520192
+ },
+ "the service fee, by the creator": {
+  "the first change of the fee": 102125,
+  "another one before it starts": 40575,
+  "a change after that": 50825,
+  "another receiver, with a change on its way": 38602,
+  "the first other receiver": 55702
+ },
+ "rows": {
+  "Open the account": {
+   "checks": 0,
+   "rest": 212078
+  },
+  "Send coins": {
+   "checks": 1,
+   "rest": 188072
+  },
+  "Send a token": {
+   "checks": 1,
+   "rest": 196454
+  },
+  "Send coins, the gas is paid back": {
+   "checks": 1,
+   "rest": 233475
+  },
+  "Send a token, the gas is paid back": {
+   "checks": 1,
+   "rest": 242240
+  },
+  "Send coins from a guarded account": {
+   "checks": 2,
+   "rest": 320664
+  },
+  "Send coins from a guarded account, the gas is paid back": {
+   "checks": 2,
+   "rest": 399610
+  },
+  "Freeze": {
+   "checks": 1,
+   "rest": 171247
+  },
+  "Unfreeze, all keys stay": {
+   "checks": 2,
+   "rest": 312486
+  },
+  "Set a new daily key": {
+   "checks": 3,
+   "rest": 469692
+  },
+  "Replace the signature checker": {
+   "checks": 6,
+   "rest": 865701
+  },
+  "Open on a chain that the address does not list": {
+   "checks": 2,
+   "rest": 478004
+  },
+  "Send coins, with a service fee": {
+   "checks": 1,
+   "rest": 208207
+  },
+  "Send a token, with a service fee": {
+   "checks": 1,
+   "rest": 215602
+  },
+  "Send a token, paying the price instead of the share": {
+   "checks": 1,
+   "rest": 213968
+  },
+  "Change the service fee": {
+   "checks": 1,
+   "rest": 249214
+  },
+  "Pass the service fee on": {
+   "checks": 1,
+   "rest": 204280
+  },
+  "Change the service fee from a guarded account": {
+   "checks": 2,
+   "rest": 381806
+  },
+  "Pass the service fee on from a guarded account": {
+   "checks": 2,
+   "rest": 336974
+  }
+ }
+}

@@ -1,0 +1,11 @@
+[
+{"file": "index", "name": "Get started", "title": "PQ0X documentation: get started", "text": "Make a post quantum wallet for any EVM network, write down its keys, activate it, receive and send. Step by step, with pictures."},
+{"file": "wallet", "name": "Use the wallet", "title": "Use the PQ0X wallet: pay, swap, NFTs, websites, contracts", "text": "How to pay, swap, send several payments at once, hold tokens and NFTs, sign in to websites, take back permissions and use contracts with PQ0X."},
+{"file": "keys", "name": "Keys and security", "title": "PQ0X keys and security: daily key, backup keys, freezing", "text": "What the daily key and the three backup keys of PQ0X can do, how to keep them offline, and what is safe from a quantum computer and what is not."},
+{"file": "recovery", "name": "Loss and theft", "title": "Lost or stolen: how to recover a PQ0X wallet", "text": "What to do when a device, a passphrase or a sheet of paper with a backup key of your PQ0X wallet is lost or stolen, step by step."},
+{"file": "help", "name": "Problems and answers", "title": "PQ0X: when something does not work", "text": "What the messages of the PQ0X wallet mean and what to do: no answer, coins that do not show, an empty gas account, a refused signature, a lost wallet."},
+{"file": "fees", "name": "Fees", "title": "PQ0X fees: network fee, gas account and service fee", "text": "What a payment with PQ0X costs: the gas in numbers, the small account that pays the network, and the service fee, which is none on GenesisL1."},
+{"file": "networks", "name": "Networks", "title": "PQ0X networks, exchanges and token addresses", "text": "The EVM networks on which PQ0X works, the exchanges that the wallet asks for swaps, and the addresses of USDC and wL1 on each network."},
+{"file": "limits", "name": "Limits and risks", "title": "PQ0X limits and risks: what can go wrong", "text": "What was checked in PQ0X and what was not, what can go wrong and what helps, what the wallet does not do, and what no wallet can protect."},
+{"file": "developers", "name": "For developers", "title": "PQ0X for developers: ERC-1271, payments, the contract", "text": "Check signatures of a PQ0X wallet with viem, ethers or Solidity, make payment requests, send signed payments for others, and read the contract."}
+]

@@ -1,0 +1,119 @@
+{
+ "halmos": "0.3.3",
+ "src/PQ0X.sol": "7fee83003e83b2015e6e6c0efc0517f2ae84163e337f2a3d37b11aa070398ea5",
+ "statements": 19,
+ "must fail": 3,
+ "holds": 19,
+ "each": {
+  "a replaced key never comes back": {
+   "holds": true,
+   "paths": 5,
+   "seconds": 0.3
+  },
+  "after new keys": {
+   "holds": true,
+   "paths": 146,
+   "seconds": 6.2
+  },
+  "canary execute": {
+   "holds": false,
+   "paths": 98,
+   "seconds": 209.3
+  },
+  "canary freeze": {
+   "holds": false,
+   "paths": 4,
+   "seconds": 0.3
+  },
+  "canary no permit": {
+   "holds": false,
+   "paths": 2,
+   "seconds": 0.2
+  },
+  "coins": {
+   "holds": true,
+   "paths": 205,
+   "seconds": 13.2
+  },
+  "freezing needs a backup key": {
+   "holds": true,
+   "paths": 28,
+   "seconds": 1.3
+  },
+  "frozen means frozen": {
+   "holds": true,
+   "paths": 6,
+   "seconds": 1.5
+  },
+  "new keys need two backup keys": {
+   "holds": true,
+   "paths": 57496,
+   "seconds": 4097.4
+  },
+  "no approval beyond the balance": {
+   "holds": true,
+   "paths": 64,
+   "seconds": 2.5
+  },
+  "no fee on genesis": {
+   "holds": true,
+   "paths": 592,
+   "seconds": 19.3
+  },
+  "no fee without the creator": {
+   "holds": true,
+   "paths": 604,
+   "seconds": 31.3
+  },
+  "no permit": {
+   "holds": true,
+   "paths": 4,
+   "seconds": 0.3
+  },
+  "one backup key only freezes": {
+   "holds": true,
+   "paths": 27,
+   "seconds": 1.1
+  },
+  "only who gets it and only within the limits": {
+   "holds": true,
+   "paths": 3770,
+   "seconds": 116.5
+  },
+  "spending needs the daily key": {
+   "holds": true,
+   "paths": 67,
+   "seconds": 4.4
+  },
+  "the backup keys alone spend nothing": {
+   "holds": true,
+   "paths": 67,
+   "seconds": 4.6
+  },
+  "the daily key alone spends nothing": {
+   "holds": true,
+   "paths": 352,
+   "seconds": 19.8
+  },
+  "the first fee": {
+   "holds": true,
+   "paths": 2,
+   "seconds": 0.0
+  },
+  "the price": {
+   "holds": true,
+   "paths": 8,
+   "seconds": 0.1
+  },
+  "the second key is the one that it names": {
+   "holds": true,
+   "paths": 1342,
+   "seconds": 69.4
+  },
+  "without a key nothing changes": {
+   "holds": true,
+   "paths": 16,
+   "seconds": 2.3
+  }
+ }
+}

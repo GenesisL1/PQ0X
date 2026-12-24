@@ -1,0 +1,22 @@
+{
+ "on a local chain, under the rules of": {
+  "shanghai": {
+   "opening the account": 227855,
+   "the first payment": 1013913,
+   "paid back to the sender": 55902656250000000,
+   "balance after the payment": 844097343750000000
+  },
+  "cancun": {
+   "opening the account": 227855,
+   "the first payment": 1013913,
+   "paid back to the sender": 55902656250000000,
+   "balance after the payment": 844097343750000000
+  },
+  "osaka": {
+   "opening the account": 227855,
+   "the first payment": 1013913,
+   "paid back to the sender": 55902656250000000,
+   "balance after the payment": 844097343750000000
+  }
+ }
+}

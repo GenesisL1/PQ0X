@@ -1,0 +1,375 @@
+{
+ "Uniswap v2, one pair": {
+  "route": "Uniswap: v2 0",
+  "checks": 1,
+  "rest": 360487,
+  "transactions": [
+   {
+    "transaction": "0x8b2619b6f0e6999515e1c76a5e7a4113a2a0ca36686b9655e056cedfe94b0e5f",
+    "route": "Uniswap: v2 0",
+    "calldata bytes": 9668,
+    "gas used": 1130789,
+    "checks": [
+     770230
+    ],
+    "rest": 360559
+   },
+   {
+    "transaction": "0x591489ea368fc0f8f8e075269998a8d9685fcb84431f891d3d0fca6f5f39490c",
+    "route": "Uniswap: v2 0",
+    "calldata bytes": 9668,
+    "gas used": 1122668,
+    "checks": [
+     762277
+    ],
+    "rest": 360391
+   },
+   {
+    "transaction": "0x4546474a4631196f46e9fb228b5c6a5f2c735237064d06e320add0d6c50925a1",
+    "route": "Uniswap: v2 0",
+    "calldata bytes": 9668,
+    "gas used": 1128885,
+    "checks": [
+     768374
+    ],
+    "rest": 360511
+   }
+  ]
+ },
+ "Uniswap v3, one pool": {
+  "route": "Uniswap: v3 500",
+  "checks": 1,
+  "rest": 367157,
+  "transactions": [
+   {
+    "transaction": "0x45b21f4cba310e3348cb402695b6eb4e187a073e1c2b0de158de158a3e86bc05",
+    "route": "Uniswap: v3 500",
+    "calldata bytes": 9668,
+    "gas used": 1121749,
+    "checks": [
+     754520
+    ],
+    "rest": 367229
+   },
+   {
+    "transaction": "0x422335865de2f38ec02c120e0cc36ecf3ac2248dc59496fb0db335a7db9bc7ad",
+    "route": "Uniswap: v3 500",
+    "calldata bytes": 9668,
+    "gas used": 1133281,
+    "checks": [
+     766136
+    ],
+    "rest": 367145
+   },
+   {
+    "transaction": "0x973f7d9f13ea430faf982ddf8a32f1d2e0832f192a78cabfc379aa85a01e180e",
+    "route": "Uniswap: v3 500",
+    "calldata bytes": 9668,
+    "gas used": 1105735,
+    "checks": [
+     738638
+    ],
+    "rest": 367097
+   }
+  ]
+ },
+ "Uniswap v3, one pool, the price as the fee": {
+  "route": "Uniswap: v3 500",
+  "checks": 1,
+  "rest": 372315,
+  "transactions": [
+   {
+    "transaction": "0xa3d03452d316c7e82c1f47d2f02c3a5ff2b633c79863fa440815da05fddd8bfc",
+    "route": "Uniswap: v3 500",
+    "calldata bytes": 9668,
+    "gas used": 1149843,
+    "checks": [
+     777484
+    ],
+    "rest": 372359
+   },
+   {
+    "transaction": "0x623b1cf6011e3cd24daf6c692bd065cd491f75d97ecc9a1b68f52ab1ddcb07a5",
+    "route": "Uniswap: v3 500",
+    "calldata bytes": 9668,
+    "gas used": 1137045,
+    "checks": [
+     764722
+    ],
+    "rest": 372323
+   },
+   {
+    "transaction": "0xd3acb08f5d0b89392825e4d72d4409e8e5425db29a19cbe35972411ec909cc68",
+    "route": "Uniswap: v3 500",
+    "calldata bytes": 9668,
+    "gas used": 1153724,
+    "checks": [
+     781461
+    ],
+    "rest": 372263
+   }
+  ]
+ },
+ "Uniswap v3, one pool, level High": {
+  "route": "Uniswap: v3 500",
+  "checks": 2,
+  "rest": 533421,
+  "transactions": [
+   {
+    "transaction": "0x7da83d78a2f4f487d046f9fc79a5e30b31d932f3156d142db43a40ac51b27866",
+    "route": "Uniswap: v3 500",
+    "calldata bytes": 17540,
+    "gas used": 2052045,
+    "checks": [
+     785555,
+     733013
+    ],
+    "rest": 533477
+   },
+   {
+    "transaction": "0x722deb24279559f007bf71f8b88ed06b9245a2eac206d1ba9d6ca734601c654f",
+    "route": "Uniswap: v3 500",
+    "calldata bytes": 17540,
+    "gas used": 2088652,
+    "checks": [
+     765183,
+     789980
+    ],
+    "rest": 533489
+   },
+   {
+    "transaction": "0xa82cd9b8717b6399c2e6aa5c84a43d017d2f3435feb811d830ee8897faf8e90a",
+    "route": "Uniswap: v3 500",
+    "calldata bytes": 17540,
+    "gas used": 2061712,
+    "checks": [
+     778973,
+     749442
+    ],
+    "rest": 533297
+   }
+  ]
+ },
+ "Uniswap v4, one pool": {
+  "route": "Uniswap: v4 500",
+  "checks": 1,
+  "rest": 344930,
+  "transactions": [
+   {
+    "transaction": "0x878bc74d396ab98822f57380a266e16a3c472e04b36f8113deae2b4db1996346",
+    "route": "Uniswap: v4 500",
+    "calldata bytes": 9956,
+    "gas used": 1095960,
+    "checks": [
+     751046
+    ],
+    "rest": 344914
+   },
+   {
+    "transaction": "0x63af62eee214fcbf8816926a3501284515e162955e6c1bee5a8760522a72368a",
+    "route": "Uniswap: v4 500",
+    "calldata bytes": 9956,
+    "gas used": 1122564,
+    "checks": [
+     777578
+    ],
+    "rest": 344986
+   },
+   {
+    "transaction": "0x571ee64038fced1fa814fd2067348795f83dedd2f553bb2dcd712e38f88fe06b",
+    "route": "Uniswap: v4 500",
+    "calldata bytes": 9956,
+    "gas used": 1121837,
+    "checks": [
+     776947
+    ],
+    "rest": 344890
+   }
+  ]
+ },
+ "Uniswap v4, two pools": {
+  "route": "Uniswap: v4 3000, v4 500",
+  "checks": 1,
+  "rest": 398133,
+  "transactions": [
+   {
+    "transaction": "0x4cd28ccad500c29f00632332c8bbc9c9101092a6e227e1f07b728d51f5570a47",
+    "route": "Uniswap: v4 3000, v4 500",
+    "calldata bytes": 10468,
+    "gas used": 1152612,
+    "checks": [
+     754427
+    ],
+    "rest": 398185
+   },
+   {
+    "transaction": "0x860153ef44bec736f7de763ab0f41a1bde1916441375b31c02642c214eb5d88b",
+    "route": "Uniswap: v4 3000, v4 500",
+    "calldata bytes": 10468,
+    "gas used": 1164758,
+    "checks": [
+     766693
+    ],
+    "rest": 398065
+   },
+   {
+    "transaction": "0xe118e783b5d789200aa89b7a4b5e04f74f0917bbaa59eb789b0bd244e7897d92",
+    "route": "Uniswap: v4 3000, v4 500",
+    "calldata bytes": 10468,
+    "gas used": 1128762,
+    "checks": [
+     730613
+    ],
+    "rest": 398149
+   }
+  ]
+ },
+ "PancakeSwap v3, two pools": {
+  "route": "PancakeSwap: v3 500, v3 2500",
+  "checks": 1,
+  "rest": 438430,
+  "transactions": [
+   {
+    "transaction": "0x3ebc240124d082fd1e44c5f905556e7dd419e28aa6927fb34da21af20fb63661",
+    "route": "PancakeSwap: v3 500, v3 2500",
+    "calldata bytes": 9348,
+    "gas used": 1192115,
+    "checks": [
+     753773
+    ],
+    "rest": 438342
+   },
+   {
+    "transaction": "0x4f9d799d42e63c2763e18320691c64a4303871dd97f01e73d3bf34c73904fc9f",
+    "route": "PancakeSwap: v3 500, v3 2500",
+    "calldata bytes": 9348,
+    "gas used": 1180191,
+    "checks": [
+     741717
+    ],
+    "rest": 438474
+   },
+   {
+    "transaction": "0x94f6844aa78cda3da99dd3c20f5b422f816280d48301db59c1e8d877a12297d9",
+    "route": "PancakeSwap: v3 500, v3 2500",
+    "calldata bytes": 9348,
+    "gas used": 1206478,
+    "checks": [
+     768004
+    ],
+    "rest": 438474
+   }
+  ]
+ },
+ "Aerodrome, one concentrated pool": {
+  "route": "Aerodrome: cl 100",
+  "checks": 1,
+  "rest": 376286,
+  "transactions": [
+   {
+    "transaction": "0x4280ceed08f292b91e0794cdd04e087713055269f2f7ebc05a95670f172bd13d",
+    "route": "Aerodrome: cl 100",
+    "calldata bytes": 9348,
+    "gas used": 1109987,
+    "checks": [
+     733613
+    ],
+    "rest": 376374
+   },
+   {
+    "transaction": "0x828f42e273d709dfd46b7d09d6a2ffeae886beda44f0e99e73a8c27028bf7736",
+    "route": "Aerodrome: cl 100",
+    "calldata bytes": 9348,
+    "gas used": 1149697,
+    "checks": [
+     773479
+    ],
+    "rest": 376218
+   },
+   {
+    "transaction": "0x16d5cb5736395c53106f213d504bda0c0a1393fb52d82f1b5b68987647cf7c9a",
+    "route": "Aerodrome: cl 100",
+    "calldata bytes": 9348,
+    "gas used": 1126848,
+    "checks": [
+     750582
+    ],
+    "rest": 376266
+   }
+  ]
+ },
+ "Aerodrome, a volatile pool and a concentrated one": {
+  "route": "Aerodrome: pool 0, cl 100",
+  "checks": 1,
+  "rest": 523046,
+  "transactions": [
+   {
+    "transaction": "0x5e652fbf3557f16f1232f282ba90534c9ec9327a75afae35cf888532f397b717",
+    "route": "Aerodrome: pool 0, cl 100",
+    "calldata bytes": 9988,
+    "gas used": 1308180,
+    "checks": [
+     785226
+    ],
+    "rest": 522954
+   },
+   {
+    "transaction": "0x5cbb405edcd9c39bf5f755ebfd20746586170dff0ac5e9a4c6788e736ce2a7f8",
+    "route": "Aerodrome: pool 0, cl 100",
+    "calldata bytes": 9988,
+    "gas used": 1281111,
+    "checks": [
+     758049
+    ],
+    "rest": 523062
+   },
+   {
+    "transaction": "0x6254b96b4ffec5a833ade32c367dcaef28f9a5e21d25fece8707eb70d2855fcf",
+    "route": "Aerodrome: pool 0, cl 100",
+    "calldata bytes": 9988,
+    "gas used": 1269765,
+    "checks": [
+     746643
+    ],
+    "rest": 523122
+   }
+  ]
+ },
+ "Aerodrome, two concentrated pools": {
+  "route": "Aerodrome: cl 524488, cl 100",
+  "checks": 1,
+  "rest": 484378,
+  "transactions": [
+   {
+    "transaction": "0x3a067b4076596bc24545df1c4fd6b3f06c6bbc012f36c2173218d93ea4e41811",
+    "route": "Aerodrome: cl 524488, cl 100",
+    "calldata bytes": 9668,
+    "gas used": 1257272,
+    "checks": [
+     772874
+    ],
+    "rest": 484398
+   },
+   {
+    "transaction": "0x885661d78ffb4ecf8ca80bcc2bdfe61e089e9c9325898e8985a0e90a40267c96",
+    "route": "Aerodrome: cl 524488, cl 100",
+    "calldata bytes": 9668,
+    "gas used": 1225610,
+    "checks": [
+     741248
+    ],
+    "rest": 484362
+   },
+   {
+    "transaction": "0x81fe17410b8ab76180aa557356d7fbc0f4c355da148bfc89d58c006d0ef5c691",
+    "route": "Aerodrome: cl 524488, cl 100",
+    "calldata bytes": 9668,
+    "gas used": 1254084,
+    "checks": [
+     769710
+    ],
+    "rest": 484374
+   }
+  ]
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "glaux": {
+  "inputs": 180,
+  "accepted": 32,
+  "their gas minus ours": {
+   "-41": 153,
+   "-8": 27
+  }
+ },
+ "qloak": {
+  "inputs": 1,
+  "theirs": 802947,
+  "ours": 802957
+ }
+}

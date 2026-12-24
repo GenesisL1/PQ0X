@@ -1,0 +1,181 @@
+{
+ "what": "The installations of PQ0X 0.15, as public explorers showed them on 24 December 2026. Monad charges the gas limit of a transaction and not what it uses. Sepolia has Ethereum's coming rules already. On the 11 networks that have a service fee the creator has passed it on to a PQ0X account on the same day",
+ "creator": "0x5406C4a847E5F0764F08465eDf1E3f0ACD40B859",
+ "deployer": "0x946dc5Bd0ad3a332066f1c4be25aBa42EdB662F0",
+ "PQ0X": "0x2560e1634Eb821E601C70fd5DD166BC59284a708",
+ "the checker": "0x898D58244c9759D4b824D755312E5667f628c0EC",
+ "Keccak-256 of the code": {
+  "Deployer": "0x2fa86add0aed31f33a762c9d88e807c475bd51d0f52bd0955754b2608f7e4989",
+  "PQ0X": "0xe5c099fef7603c2601fcd9933e8a6996cb968b12dbdb0b0d1f2472c743cbb2bd",
+  "SLHDSA128sVerifier": "0xee9e9858ec93a9a3b4ddfbcca06a65c145ff943fdd06542fc7a144e1ee66b600"
+ },
+ "networks": [
+  {
+   "id": 29,
+   "name": "GenesisL1",
+   "block": 14269934,
+   "transaction": "0x39ba7091dc93ea2d18155c66c29e1d54a53516efeb09cee2f1d8d0445af11b67",
+   "time": "2026-12-24T10:05:10Z",
+   "gas": 4520192,
+   "price of a unit of gas, in wei": 56250000000,
+   "read at": "gl1x.com"
+  },
+  {
+   "id": 8453,
+   "name": "Base",
+   "block": 74581855,
+   "transaction": "0x64b76b12ed0928a7c5e885e97c1f90d4460e69adc31a7f724a7e6cf489ddca7a",
+   "time": "2026-12-24T10:05:46Z",
+   "gas": 4578716,
+   "price of a unit of gas, in wei": 6003588,
+   "besides the gas for publishing the data on Ethereum, in wei": 183515914016,
+   "read at": "basescan.org",
+   "passing the service fee on": {
+    "block": 74592417,
+    "transaction": "0x369deb6374bd64089b87faf7e38e5e30df746bd516a9a1c4c5e326b09d08dc37"
+   }
+  },
+  {
+   "id": 1,
+   "name": "Ethereum",
+   "block": 26699543,
+   "transaction": "0x8d4733ae4fac71f52fbd6b4553a665329f7ec8704f31f23c7d517a895e29b359",
+   "time": "2026-12-24T10:08:47Z",
+   "gas": 4576594,
+   "price of a unit of gas, in wei": 113659221,
+   "read at": "eth.blockscout.com",
+   "passing the service fee on": {
+    "block": 26699704,
+    "transaction": "0x4daa3c1555b8159ea1179fe09889930065b3d1b0bc3e0de2d85d8c83376e5864"
+   }
+  },
+  {
+   "id": 56,
+   "name": "BNB Smart Chain",
+   "block": 141197832,
+   "transaction": "0x96b2febb048262a9f683eb0d45761b5c306a0b6b2a52d76a6a76c7322060ced9",
+   "time": "2026-12-24T10:07:07Z",
+   "gas": 4576638,
+   "price of a unit of gas, in wei": 50000000,
+   "read at": "bsctrace.com",
+   "passing the service fee on": {
+    "block": 141202388,
+    "transaction": "0x26f566b1dd611f1aa3c4571bfbcbfbe6fbd03dc484a01d2bd74e54fe1c5005f6"
+   }
+  },
+  {
+   "id": 137,
+   "name": "Polygon PoS",
+   "block": 99600905,
+   "transaction": "0x2329aa2fe065e0086c360b93812dd944aa540afc7aa69794bd0cd41df61a0c3d",
+   "time": "2026-12-24T10:08:06Z",
+   "gas": 4584220,
+   "price of a unit of gas, in wei": 280000000000,
+   "read at": "polygon.blockscout.com",
+   "passing the service fee on": {
+    "block": 99602237,
+    "transaction": "0x50b87d834f97e7a46c01d4d2e4bfa24e6567ad5539c890e5bed2e80e4fe15bba"
+   }
+  },
+  {
+   "id": 42161,
+   "name": "Arbitrum One",
+   "block": 536252044,
+   "transaction": "0x69ef64ab0c9d5f2361cd357720e0509e5934fbebd92fa59746a3d90f1fae3249",
+   "time": "2026-12-24T10:09:19Z",
+   "gas": 4608668,
+   "of it for publishing the data on Ethereum": 31964,
+   "price of a unit of gas, in wei": 20104000,
+   "read at": "arbitrum.blockscout.com",
+   "passing the service fee on": {
+    "block": 536259333,
+    "transaction": "0x8e63b8f9e1c7758b3f4236d1c48b4765dc412c0cc2c6e463baf364994357d4c1"
+   }
+  },
+  {
+   "id": 10,
+   "name": "OP Mainnet",
+   "block": 161254163,
+   "transaction": "0xdb84c98e21803562e676052b3d6cc19a3f2f12db66670fa35257a6393fdaf306",
+   "time": "2026-12-24T10:11:43Z",
+   "gas": 4576616,
+   "price of a unit of gas, in wei": 1009234,
+   "read at": "explorer.optimism.io",
+   "passing the service fee on": {
+    "block": 161255158,
+    "transaction": "0xdc3c047f46b60c99587fd953892ecb0262df4ebb62461b784dce079b9b187bdd"
+   }
+  },
+  {
+   "id": 43114,
+   "name": "Avalanche C-Chain",
+   "block": 103965736,
+   "transaction": "0xb0ca77aec0279d41dcf5e39636944609c098010818fe90af5dfcc2a53ec5b685",
+   "time": "2026-12-24T10:11:17Z",
+   "gas": 4576726,
+   "price of a unit of gas, in wei": 20000000150,
+   "read at": "api.routescan.io",
+   "passing the service fee on": {
+    "block": 103968027,
+    "transaction": "0xc5233e35da1abc63b7922d146d4714183da3cf4fd15c220f1795ca879fa1248d"
+   }
+  },
+  {
+   "id": 4663,
+   "name": "Robinhood Chain",
+   "block": 145563062,
+   "transaction": "0xc44a0d10f45c9a1d49e79de345906fbb1d7193e3c064cd13d1f3199af110c09e",
+   "time": "2026-12-24T10:10:52Z",
+   "gas": 4613304,
+   "of it for publishing the data on Ethereum": 36873,
+   "price of a unit of gas, in wei": 20006000,
+   "read at": "robinhoodchain.blockscout.com",
+   "passing the service fee on": {
+    "block": 145581541,
+    "transaction": "0x0a162d8686e907a3f962e83003eb20ac58a851299a3ece255012d16489c45759"
+   }
+  },
+  {
+   "id": 143,
+   "name": "Monad",
+   "block": 133559466,
+   "transaction": "0xacf77a31d95e8c90e171bc3ef3ac7c563a9da63ff9da1880669d3217a23a61dc",
+   "time": "2026-12-24T10:10:18Z",
+   "gas": 5028975,
+   "price of a unit of gas, in wei": 102000000000,
+   "read at": "monadvision.com",
+   "passing the service fee on": {
+    "block": 133566773,
+    "transaction": "0x84d78bbb80c984d8c8cd90231d7ada7def2b0e89f860fab59470cd4310833d3d"
+   }
+  },
+  {
+   "id": 5042,
+   "name": "Arc",
+   "block": 38027657,
+   "transaction": "0x7d8d2e296997e8ff27825614f411cb8abc9911debc0951de66833e6a4ae3fb25",
+   "time": "2026-12-24T10:09:55Z",
+   "gas": 4576453,
+   "price of a unit of gas, in wei": 25000000000,
+   "read at": "explorer.arc.io",
+   "passing the service fee on": {
+    "block": 38032117,
+    "transaction": "0x729ba21ef8fbb374b929e6a562f5b03de1a1aeb3bd359b6621b8be6183a3cbab"
+   }
+  },
+  {
+   "id": 11155111,
+   "name": "Sepolia (test network)",
+   "block": 12402285,
+   "transaction": "0x30a729a981bd5c452fc77259cdc9e410a950eb6d5c27c999da47373854b4be30",
+   "time": "2026-12-24T10:07:48Z",
+   "gas": 32123734,
+   "price of a unit of gas, in wei": 10922100,
+   "read at": "eth-sepolia.blockscout.com",
+   "passing the service fee on": {
+    "block": 12402468,
+    "transaction": "0x5fea9d04e37db15b9edb254fb514d04d65195d69da262405c5e3002c92fb6b01"
+   }
+  }
+ ]
+}

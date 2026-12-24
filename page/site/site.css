@@ -1,0 +1,115 @@
+/* ---- only on the website: what stands below the start page, and the pages that are just text */
+.own .intro,.own #about{visibility:hidden}
+footer a{display:flex;align-items:center;text-decoration:none}
+footer a:hover{text-decoration:underline}
+/* The start page ends where its words end, and the next part begins one step below it, however tall the window is. */
+#content:has(.intro){min-height:0;padding-bottom:0}
+#content .intro{min-height:0;padding:40px 0 52px}
+#about section{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:34px 64px;padding:52px 0;border-top:1px solid var(--line)}
+#about h2{font-size:clamp(1.75rem,2.9vw,2.25rem);letter-spacing:-.048em;line-height:1.08;text-wrap:balance}
+#about h2+a{display:inline-block;margin-top:14px;color:var(--link);font-weight:500}
+#about h3{font-size:1.14rem;letter-spacing:-.03em;margin-bottom:7px}
+.points-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 44px}
+.points-two p{color:var(--ink-2)}
+.places{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:24px 18px;font-weight:500}
+.places li{display:flex;align-items:center;gap:12px;min-width:0}
+.places .coin{width:34px;height:34px}
+.asks .fold:first-child{border-top:0}
+.asks .fold>summary{min-height:60px;font-size:1.05rem;letter-spacing:-.02em}
+.asks .fold:first-child>summary{min-height:0;padding-bottom:18px}
+.asks .fold:first-child[open]>summary{padding-bottom:10px}
+.asks p{color:var(--ink-2);padding-right:2.4rem;max-width:62ch}
+.asks .fold[open]{padding-bottom:22px}
+.plain{padding-bottom:0}
+.plain .bar .page{justify-content:space-between}
+.plain main.doc{width:min(680px,100% - 4rem);margin-inline:auto;gap:16px;min-height:0;padding-bottom:20px}
+.plain main.doc h1{font-size:clamp(2.3rem,5vw,3.1rem);letter-spacing:-.055em;margin:34px 0 14px;color:var(--ink)}
+.plain main.doc h2{font-size:1.3rem;letter-spacing:-.032em;color:var(--ink);margin-top:26px}
+.plain main.doc a{color:var(--link)}
+.plain main.stats #stats{margin-top:12px}
+.plain main.stats #again{margin-top:20px}
+.plain main.stats .tally{margin-top:14px;color:var(--ink)}
+.plain main.lost{display:grid;place-content:center;justify-items:center;gap:26px;text-align:center}
+.plain main.lost h1{font-size:clamp(2.1rem,6vw,3.1rem);letter-spacing:-.052em}
+.source{border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.source[open]{width:min(1080px,100vw - 4rem);margin-left:50%;transform:translateX(-50%)}
+.source>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:62px;padding:0 24px;font-weight:550;color:var(--ink)}
+.source pre{margin:0;padding:20px 24px 26px;overflow:auto;background:var(--fill);font:.8rem/1.62 var(--mono);letter-spacing:-.01em;color:var(--ink);tab-size:4;max-height:74vh}
+.source i{font-style:normal;color:var(--ink-3)}
+/* the documentation: its pages at the left, the text next to them */
+.plain main.docs{display:grid;grid-template-columns:216px minmax(0,1fr);gap:0 76px;align-items:start;padding-top:0}
+.docs a{color:var(--link)}
+.docs article{min-width:0;max-width:720px;padding:30px 0 0;color:var(--ink-2);line-height:1.62}
+.docs article>*+*{margin-top:16px}
+.docs h1{font-size:clamp(2.3rem,5vw,3.1rem);letter-spacing:-.055em;color:var(--ink);margin-bottom:26px}
+.docs h2{font-size:1.5rem;letter-spacing:-.036em;line-height:1.2;color:var(--ink)}
+.docs article>h2{margin-top:52px}
+.docs h3{font-size:1.1rem;letter-spacing:-.024em;color:var(--ink)}
+.docs article>h3{margin-top:32px}
+.docs :is(h2,h3)+*{margin-top:12px}
+.docs strong{color:var(--ink)}
+.docs .dots,.docs .numbers{gap:10px;padding:0 0 0 1.35rem;color:inherit}
+.docs li>*+*{margin-top:8px}
+.docs li::marker{color:var(--ink-3)}
+.docs .note{padding:18px 22px;font-size:1rem;line-height:1.55;border-radius:20px}
+.docs .note a{color:inherit}
+.docs code{color:var(--ink);background:var(--fill);border-radius:6px;padding:.12em .36em;font-size:.86em}
+.docs pre{padding:18px 22px;border-radius:20px;background:var(--fill);overflow:auto;font:.84rem/1.62 var(--mono);letter-spacing:-.02em;tab-size:2}
+.docs pre code{padding:0;background:none;font:inherit;overflow-wrap:normal}
+.docs .table{margin-top:20px}
+.docs table{width:100%;border-collapse:collapse;font-size:.95rem;line-height:1.5}
+.docs :is(th,td){padding:12px 22px 12px 0;text-align:left;vertical-align:top;border-top:1px solid var(--line)}
+.docs :is(th,td):last-child{padding-right:0}
+.docs thead :is(th,td){border-top:0;padding-top:0;font-weight:500;font-size:.88rem;color:var(--ink-3)}
+.docs .n{text-align:right;font-variant-numeric:tabular-nums}
+.docs td.n{white-space:nowrap}
+.docs td code{overflow-wrap:anywhere}
+.docs figure{margin:30px 0 34px;padding:34px 24px 22px;border-radius:26px;background:var(--fill);text-align:center}
+.docs figure img{display:block;margin:0 auto;width:min(330px,100%);height:auto;border-radius:22px;box-shadow:0 0 0 1px var(--line),0 18px 50px -20px #0f1c3033}
+.docs figcaption{margin-top:18px;font-size:.92rem;line-height:1.45;color:var(--ink-3);text-wrap:balance}
+.docs .turn{display:flex;justify-content:space-between;gap:20px;margin-top:64px;padding-top:22px;border-top:1px solid var(--line)}
+.docs .turn a{font-weight:550;text-decoration:none}
+.docs .turn a:hover{text-decoration:underline}
+.docs .turn a+a,.docs .turn span+a{text-align:right}
+.docs .turn small{display:block;font-size:.86rem;font-weight:400;color:var(--ink-3)}
+.toc{position:sticky;top:78px;max-height:calc(100dvh - 78px);overflow:auto;padding:40px 0 34px;scrollbar-width:thin;font-size:.95rem}
+.docs :is(.toc,.pages) a{display:block;padding:6px 0;color:var(--ink-2);text-decoration:none;line-height:1.35}
+.docs :is(.toc,.pages) a:hover{color:var(--ink)}
+.docs :is(.toc,.pages) a[aria-current]{color:var(--link);font-weight:600}
+.docs :is(.toc,.pages) ul ul{margin:2px 0 10px;padding-left:14px;border-left:1px solid var(--line);font-size:.88rem}
+.docs :is(.toc,.pages) ul ul a{padding:4px 0;color:var(--ink-3)}
+.docs .pages{display:none}
+.hashes{display:grid;gap:14px}
+.hashes div{overflow-wrap:anywhere}
+@media (max-width:960px){
+  #content .intro{padding:0 0 36px}
+  #about section{grid-template-columns:minmax(0,1fr);gap:26px;padding:36px 0}
+  .plain main.doc{width:calc(100% - 40px)}
+  .plain main.docs{display:block}
+  .docs .toc{display:none}
+  .docs article{max-width:none;padding-top:0}
+  .docs .pages{display:block;margin:0 0 30px;border-bottom:1px solid var(--line)}
+  .docs .pages[open]{padding-bottom:16px}
+  .docs .pages>summary{display:flex;align-items:center;justify-content:space-between;min-height:50px;font-weight:500;color:var(--ink)}
+  .docs .pages .down{width:1rem;height:1rem;color:var(--ink-3)}
+  .docs .pages[open] .down{transform:rotate(180deg)}
+  .source[open]{width:calc(100vw - 40px)}
+  .source pre{padding:16px 16px 20px}
+}
+@media (max-width:640px){
+  .points-two{grid-template-columns:minmax(0,1fr);gap:28px}
+  .places{grid-template-columns:repeat(2,minmax(0,1fr));justify-content:stretch;gap:18px 10px;font-size:.95rem}
+  .asks p{padding-right:0}
+  .docs .wide{overflow-x:auto;margin-inline:-20px;padding-inline:20px}
+  .docs .wide table{min-width:660px}
+  .docs figure{margin-inline:-20px;border-radius:0;padding-inline:20px}
+  .docs :is(th,td){padding-right:14px}
+  .docs .stack thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  .docs .stack :is(tbody,tr,td){display:block}
+  .docs .stack tr{padding:15px 0;border-top:1px solid var(--line)}
+  .docs .stack td{padding:0;border:0}
+  .docs .stack td:first-child{color:var(--ink);font-weight:500}
+  .docs .stack td+td{margin-top:7px}
+  .docs .stack td:empty{display:none}
+  .docs .stack [data-label]::before{content:attr(data-label);display:block;font-size:.82rem;color:var(--ink-3)}
+}

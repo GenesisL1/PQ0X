@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<!--
+PQ0X {{VERSION}} wallet. One file: no library, no tracker, nothing loaded from another site. Your keys stay on this device.
+It talks to the nodes that its network settings name and, only if you press their buttons, to Chainlist and CoinGecko. Subject to security audit.
+{{ORIGIN}}
+
+SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+Required Notice: Copyright 2026 Decentralized Science Labs LLC
+License terms: https://polyformproject.org/licenses/noncommercial/1.0.0
+Parts by others keep their own licenses. The page shows them under More, Parts by others.
+-->
+<html lang="en" data-theme="light" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="pq0x-creator" content="">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src '{{SCRIPT-HASH}}'; worker-src blob:; style-src 'unsafe-inline'; img-src {{IMAGES}}data: blob:; font-src data:; connect-src https: http://localhost:* http://127.0.0.1:*; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="google" content="notranslate">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#ffffff">
+<meta name="author" content="Decentralized Science Labs LLC">
+<meta name="description" content="{{DESCRIPTION}}">
+<title>{{TITLE}}</title>{{HEAD}}
+<link rel="icon" href="data:image/svg+xml,{{ICON}}">
+<style>
+@font-face{font-family:Geist;font-weight:100 900;font-display:swap;src:url(data:font/woff2;base64,{{FONT}}) format("woff2")}
+@font-face{font-family:"Geist Mono";font-weight:100 900;font-display:swap;src:url(data:font/woff2;base64,{{FONT-MONO}}) format("woff2")}
+{{STYLE}}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip navigation</a>
+<header class="bar">
+  <div class="page">
+    <a class="brand" href="#" data-view="wallet" aria-label="PQ0X, home">PQ0X</a>
+    <nav aria-label="Main">
+      <a href="#" data-view="wallet">{{I-HOME}}Home</a>
+      <a href="#keys" data-view="keys">{{I-KEY}}Keys</a>
+      <a href="#swap" data-view="swap">{{I-SWAP}}Swap</a>
+      <a href="#networks" data-view="networks">{{I-NETWORK}}Networks</a>
+      <a href="#contracts" data-view="contracts">{{I-CODE}}Contracts</a>
+      <button type="button" id="more" data-view="more" aria-haspopup="dialog">{{I-MORE}}More</button>
+    </nav>
+    <button type="button" class="chip" id="net" aria-haspopup="dialog"></button>
+    <button type="button" class="round" id="lock" aria-label="Unlock the wallet" hidden></button>
+  </div>
+</header>
+<main class="page" id="content" tabindex="-1">{{START}}</main>
+<noscript><p class="page note warn">This wallet needs JavaScript. A file preview on a phone has none, so open the page in a browser there. Allow JavaScript only for a copy that you trust.</p></noscript>{{ABOUT}}
+<footer class="page"><div><span>© 2026 Decentralized Science Labs LLC</span><span>The source code is public. Anyone can read, check and run it, free for noncommercial use.</span><span>PQ0X {{LABEL}}. Experimental scientific software, subject to security audit. It comes as is, without warranty of any kind, and can have bugs and security flaws, even after audits. Use it at your own risk, with test amounts only.</span><span class="fees">Service fee: none on GenesisL1. On every other network, 0.1% of the amount or 1 wL1 per transaction.</span><span class="fees" id="fee-now" aria-live="off"></span><span class="fees">The PQ0X protocol uses <a href="https://www.coingecko.com/en/coins/genesisl1" target="_blank" rel="noopener noreferrer">wL1 coins</a> across EVM networks to lower service fees.</span></div>{{FOOT}}<button type="button" id="risks">Risks</button><button type="button" id="f-license">License</button><button type="button" id="local">Run locally</button></footer>
+<div id="toast" role="status" popover="manual" hidden></div>
+<script type="application/json" id="data">{{DATA}}</script>
+<script>{{SCRIPT}}</script>
+</body>
+</html>
